@@ -8,6 +8,7 @@ size: '约 212 GB'
 version: ''
 updated: 2026-12-02
 featured: false
+cover: '/covers/gta6.jpg'
 downloads: []
   # 下面这段是网盘模板，去掉 # 就能用。
   # disk 填 src/config/netdisks.ts 里的 key（baidu / quark / aliyun / 123pan / lanzou …）
