@@ -251,6 +251,13 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-02 — 清空示例内容，新增 GTA 6
+
+- 删除全部 10 个示例条目（`0ad` / `wesnoth` / `openttd` / `cdda` / `luanti` / `veloren` / `supertuxkart` / `powdertoy` / `godot` / `unciv`），需要找回用 `git checkout <删除前的提交> -- src/content/games/`
+- 新增 `gta6.md`：以信息页形态呈现（发售信息、平台、PC 版状态），`downloads` 留空，网盘模板以注释形式写在 frontmatter 里
+- `content.config.ts`：`tags` / `platforms` / `downloads` 改为 `nullish().transform(v => v ?? [])`。原因：YAML 里写 `downloads:` 后面全是注释时会被解析成 `null`，旧写法 `.default([])` 只兜底 `undefined`，会导致构建失败
+- ⚠️ 内容方向变了：当前首页文案（`SITE.hero`）仍是「免费、开源」，与 GTA 6 这种商业付费游戏不匹配，需要时改 `src/config/site.ts`
+
 ### 2026-12-02 — 维护页支持删除与下架
 
 - `src/content.config.ts`：新增 `draft` 字段（默认 false）

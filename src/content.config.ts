@@ -31,8 +31,8 @@ const games = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    tags: z.array(z.string()).default([]),
-    platforms: z.array(z.string()).default([]),
+    tags: z.array(z.string()).nullish().transform((v) => v ?? []),
+    platforms: z.array(z.string()).nullish().transform((v) => v ?? []),
     license: z.string().default(''),
     size: z.string().default(''),
     version: z.string().default(''),
@@ -44,7 +44,10 @@ const games = defineCollection({
     cover: z.string().optional(),
     /** 卡片上显示的额外角标，比如「已汉化」「免安装」 */
     badge: z.string().optional(),
-    downloads: z.array(downloadSchema).default([]),
+    downloads: z
+      .array(downloadSchema)
+      .nullish()
+      .transform((v) => v ?? []),
   }),
 });
 
