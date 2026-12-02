@@ -147,6 +147,7 @@ size: '约 500 MB'               # 可选，默认 ''
 version: '1.4'                  # 可选，默认 ''
 updated: 2026-12-02             # 可选，Date，影响首页「精选」排序和维护页
 featured: false                 # 可选，默认 false，true 进首页「精选推荐」
+draft: false                    # 可选，默认 false，true = 下架：不生成页面、不进首页/sitemap
 cover: 'https://.../cover.jpg'  # 可选，不填则用标题哈希生成的渐变色块
 badge: '已汉化'                 # 可选，卡片/封面左上角角标
 downloads:                      # 可选，默认 []
@@ -249,6 +250,13 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 ## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-02 — 维护页支持删除与下架
+
+- `src/content.config.ts`：新增 `draft` 字段（默认 false）
+- `index.astro` / `game/[slug].astro`：过滤 `draft: true` 的条目，不生成页面、不进首页
+- `manage.astro`：新增「删除」链接（跳 GitHub `/{owner}/{repo}/delete/{branch}/{path}`）、下架条目置灰加标签、统计卡增加「已下架」
+- 说明：静态站无法真正「删除」，删除 = 在仓库删掉 .md 并触发一次构建。维护页只提供跳转入口
 
 ### 2026-12-02 — 给维护页加账号密码
 

@@ -40,18 +40,25 @@ const rows = games
       tags: d.tags,
       updated: d.updated,
       bodyLength,
+      draft: Boolean(d.draft),
       score: RULES.length - missing.length,
       total: RULES.length,
       missing,
     };
   })
-  .sort((a, b) => a.score - b.score || a.title.localeCompare(b.title, 'zh-CN'));
+  .sort(
+    (a, b) =>
+      Number(a.draft) - Number(b.draft) ||
+      a.score - b.score ||
+      a.title.localeCompare(b.title, 'zh-CN')
+  );
 
 const totalGames = rows.length;
 const avgScore = totalGames ? (rows.reduce((s, r) => s + r.score, 0) / totalGames).toFixed(1) : '0';
 const needWork = rows.filter((r) => r.score < r.total).length;
 const noDownload = rows.filter((r) => r.missing.includes('下载链接')).length;
 const noCover = rows.filter((r) => r.missing.includes('封面')).length;
+const draftCount = rows.filter((r) => r.draft).length;
 
 const fmt = (d?: Date) =>
   d ? d.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }) : '—';
@@ -86,6 +93,10 @@ const fmt = (d?: Date) =>
         <b>{noCover}</b>
         <span>用色块占位</span>
       </div>
+      <div class="stat">
+        <b>{draftCount}</b>
+        <span>已下架</span>
+      </div>
     </div>
 
     <div class="actions">
@@ -115,7 +126,12 @@ const fmt = (d?: Date) =>
                 </span>
               </td>
               <td class="c-title">
-                <a class="t-title" href={`/game/${r.id}/`}>{r.title}</a>
+                {r.draft ? (
+                  <span class="t-title muted">{r.title}</span>
+                ) : (
+                  <a class="t-title" href={`/game/${r.id}/`}>{r.title}</a>
+                )}
+                {r.draft && <span class="badge-draft">已下架</span>}
                 <span class="t-slug">{r.id}.md</span>
               </td>
               <td class="c-missing">
@@ -128,7 +144,8 @@ const fmt = (d?: Date) =>
               <td class="c-date">{fmt(r.updated)}</td>
               <td class="c-act">
                 <a href={`${repoUrl}/edit/${branch}/src/content/games/${r.id}.md`} target="_blank" rel="noopener">编辑</a>
-                <a href={`/game/${r.id}/`} target="_blank" rel="noopener">查看</a>
+                {!r.draft && <a href={`/game/${r.id}/`} target="_blank" rel="noopener">查看</a>}
+                <a class="danger" href={`${repoUrl}/delete/${branch}/src/content/games/${r.id}.md`} target="_blank" rel="noopener">删除</a>
               </td>
             </tr>
           ))}
@@ -140,6 +157,8 @@ const fmt = (d?: Date) =>
       <h2>怎么改</h2>
       <ol>
         <li>点某一行的「编辑」，直接在 GitHub 网页上改 Markdown，提交后 Cloudflare 会自动重新构建（约 2 分钟）。</li>
+        <li>「删除」会跳到 GitHub 的删文件页，确认提交后文件从仓库移除，页面也随之消失。<b>这个操作不可撤销</b>（除非回滚提交）。</li>
+        <li>只想暂时不让人看到、又想留着文案：在 frontmatter 里加一行 <code>draft: true</code>，页面会 404、从首页和下架列表外全部消失，改回 <code>false</code> 就恢复。</li>
         <li>新增条目点上面的「新建条目」，文件名就是 URL：<code>hollow-knight.md</code> → <code>/game/hollow-knight/</code>。</li>
         <li>网盘 key 写在 <code>src/config/netdisks.ts</code>，游戏里用 <code>disk: baidu</code> 引用。</li>
         <li>每一项的具体字段说明见仓库根目录的 <code>AGENTS.md</code>。</li>
@@ -334,19 +353,43 @@ const fmt = (d?: Date) =>
   }
 
   .c-act {
-    width: 110px;
+    width: 152px;
     white-space: nowrap;
   }
 
   .c-act a {
-    margin-right: 12px;
+    margin-right: 10px;
     font-size: 12.5px;
     color: var(--accent-text);
+  }
+
+  .c-act a:last-child {
+    margin-right: 0;
+  }
+
+  .c-act a.danger {
+    color: var(--status-danger);
   }
 
   .c-act a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .t-title.muted {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .badge-draft {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    vertical-align: middle;
+    color: var(--status-danger);
+    background: color-mix(in srgb, var(--status-danger) 13%, transparent);
   }
 
   .tips {

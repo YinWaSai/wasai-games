@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import GameCard from '../components/GameCard.astro';
 import { SITE } from '../config/site';
 
-const games = await getCollection('games');
+const allGames = await getCollection('games');
+const games = allGames.filter((g) => !g.data.draft);
 
 const byDate = (a: (typeof games)[number], b: (typeof games)[number]) => {
   const ta = a.data.updated ? a.data.updated.getTime() : 0;

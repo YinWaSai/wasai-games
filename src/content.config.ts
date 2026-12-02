@@ -38,6 +38,8 @@ const games = defineCollection({
     version: z.string().default(''),
     updated: z.coerce.date().optional(),
     featured: z.boolean().default(false),
+    /** 下架：文件保留但不生成页面、不进首页、不进 sitemap */
+    draft: z.boolean().default(false),
     /** 自定义封面图地址，留空则用标题哈希生成的渐变色块 */
     cover: z.string().optional(),
     /** 卡片上显示的额外角标，比如「已汉化」「免安装」 */

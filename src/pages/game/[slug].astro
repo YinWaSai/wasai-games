@@ -7,7 +7,8 @@ import { SITE } from '../../config/site';
 import { resolveDisk } from '../../config/netdisks';
 
 export async function getStaticPaths() {
-  const games = await getCollection('games');
+  const all = await getCollection('games');
+  const games = all.filter((game) => !game.data.draft);
   return games.map((game) => ({
     params: { slug: game.id },
     props: { game, games },
