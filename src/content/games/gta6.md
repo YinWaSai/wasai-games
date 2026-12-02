@@ -21,6 +21,4 @@ downloads: []
   #   label: '游戏本体（备用）'
 ---
 
-## 是什么
-
 《Grand Theft Auto VI》是 Rockstar Games 开发的开放世界动作游戏，故事舞台回到以佛罗里达为原型的雷奥尼达州，主线围绕一对搭档展开。它是 GTA V 之后该系列的正统续作，开发周期超过十年。
