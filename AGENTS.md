@@ -29,7 +29,9 @@
 | 构建 | Node 22（见 `.nvmrc`） | 低于 18.17 会构建失败 |
 | 托管 | Cloudflare Pages | 构建命令 `npm run build`，输出 `dist` |
 
-**架构铁律：不要引入后端。** 没有数据库、没有 API 路由、没有 SSR。所有动态感的东西都用客户端 JS 在静态 HTML 上实现（搜索、筛选、主题切换、复制提取码、评论 iframe）。
+**架构铁律：不要引入后端。** 没有数据库、没有 API、没有 SSR。所有动态感的东西都用客户端 JS 在静态 HTML 上实现（搜索、筛选、主题切换、复制提取码、评论 iframe）。
+
+**唯一例外**：`functions/manage/_middleware.js` 是一个 Pages Function，只负责给 `/manage` 加 HTTP Basic Auth。它作用域被限制在 `/manage` 子树，**不影响普通页面的请求**——普通页面仍然由静态资源直接返回，不消耗函数额度。不要往 `functions/` 里加别的东西。
 
 ---
 
@@ -56,6 +58,8 @@ npm run new       # 交互式生成一个新条目的 .md 骨架
 ├── .gitattributes               统一 LF，避免 Windows 换行污染
 ├── public/favicon.svg
 ├── scripts/new-game.mjs         交互式新建条目
+├── functions/
+│   └── manage/_middleware.js    /manage 的 Basic Auth 中间件（唯一一处服务端代码）
 └── src/
     ├── config/
     │   ├── site.ts              ★ 站点全局配置（改文案/域名/导航/评论都在这）
@@ -230,9 +234,28 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 ---
 
-## 10. 变更记录
+## 10. 访问控制（/manage）
+
+`/manage` 用 HTTP Basic Auth 保护，实现是 `functions/manage/_middleware.js`。
+
+- 凭据存在 Cloudflare Pages 的环境变量里：`MANAGE_USER` / `MANAGE_PASS`（Production 与 Preview 都要配）
+- **凭据缺失时返回 503 拒绝访问**，不会退化成公开。这是刻意设计的 fail-closed，别改成 fail-open
+- 密码建议只用英文数字，避免 Basic Auth 的编码歧义
+- 比较用了常数时间算法，别简化成 `===`
+- 中间件只拦 `/manage` 前缀，其它路径直接 `next()` 放行
+- 本地 `astro preview` **不会**执行 Functions，想看效果要用 `npx wrangler pages dev dist`
+- 想升级成正规身份管理（邮箱一次性验证码、Google/GitHub SSO、按人授权、访问日志），用 Cloudflare Zero Trust 的 Access，给路径 `/manage*` 建一条策略即可，免费额度 50 个用户
+
+## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-02 — 给维护页加账号密码
+
+- 新增 `functions/manage/_middleware.js`：`/manage` 及其子路径的 HTTP Basic Auth
+- 凭据走环境变量 `MANAGE_USER` / `MANAGE_PASS`，未配置时 fail-closed 返回 503
+- `.gitignore` 增加 `.dev.vars`
+- 作用域刻意限制在子目录，避免根级中间件把每次页面访问都算成一次函数调用
 
 ### 2026-12-02 — 加评论、维护面板、本文档
 
