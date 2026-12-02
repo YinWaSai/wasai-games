@@ -1,6 +1,6 @@
 ---
 title: 'GTA 6'
-summary: 'Rockstar 的开放世界新作，2026 年 11 月 19 日主机首发，PC 版目前尚未公布。'
+summary: 'Rockstar 的开放世界新作。'
 tags: ['开放世界', '动作']
 platforms: ['PS5', 'Xbox Series X|S']
 license: '商业发行（付费）'
