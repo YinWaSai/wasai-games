@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="关于本站 · 哇噻游戏库" description="哇噻游戏库的定位、收录原则与免责说明。">
+  <div class="wrap detail">
+    <a class="back" href="/">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      返回首页
+    </a>
+
+    <article class="prose">
+      <h1>关于本站</h1>
+      <p>哇噻游戏库是一个个人维护的资源索引站，只做一件事：把散落在各处的<b>免费、开源、可自由分发</b>的游戏和工具，整理成一份能用的清单。</p>
+
+      <h2>收录原则</h2>
+      <ul>
+        <li>只收录官方渠道可免费获取的内容，不做破解、不做搬运。</li>
+        <li>本站<b>不托管任何游戏文件</b>，所有下载链接直接指向开发者的官网或官方发布页。</li>
+        <li>标注每一项的授权协议，方便判断能否二次分发或商用。</li>
+        <li>失效或转向付费的条目会及时下架，避免误导。</li>
+      </ul>
+
+      <h2>技术说明</h2>
+      <p>本站是纯静态站点，由 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 在构建时生成 HTML，托管于 Cloudflare 的免费额度。没有数据库，没有后端服务器，页面在 CDN 边缘直接返回。</p>
+
+      <h2>免责声明</h2>
+      <p>本站仅提供信息索引，不存储、不分发任何第三方软件。下载、安装与使用产生的后果由用户自行承担，请遵守相应软件的授权协议与所在地法律法规。若权利方认为某条链接不当，可通过站点邮箱联系下架。</p>
+    </article>
+  </div>
+</Base>

@@ -1,0 +1,66 @@
+/**
+ * 站点全局配置
+ * 改这里就能改全站文案、导航、主题，不用动组件代码。
+ */
+export const SITE = {
+  /** 站点地址，必须和最终域名一致，影响 canonical / sitemap / og 标签 */
+  url: 'https://wasai.dpdns.org',
+
+  /** 全站标题后缀 */
+  name: '哇噻游戏库',
+  /** 首页 title 用的一句话定位 */
+  tagline: '免费开源游戏资源',
+  /** 顶栏缩写 */
+  shortName: 'wasai.games',
+  /** 顶栏 logo 字母 */
+  brandLetter: 'W',
+  lang: 'zh-CN',
+
+  /** 默认描述，页面没单独指定时使用 */
+  description: '收录免费、开源、可自由分发的游戏与工具，不托管任何文件。',
+
+  /** 作者名，用于 about 页与结构化数据 */
+  author: '哇噻',
+  /** 联系邮箱，留空则不显示 */
+  email: '',
+
+  /** 首页大标题 */
+  hero: {
+    title: '免费、开源、',
+    accent: '装了就能玩',
+    text: '收录可自由分发与试玩的开源游戏、独立作品、模组与实用工具。所有资源均为官方出处，不托管任何文件。',
+  },
+
+  /** 顶部导航 */
+  nav: [
+    { href: '/', label: '首页' },
+    { href: '/#all', label: '全部资源' },
+    { href: '/about/', label: '关于' },
+  ],
+
+  /** 首页区块标题 */
+  sections: {
+    featured: '精选推荐',
+    featuredNote: '编辑挑了这几个',
+    all: '全部资源',
+  },
+
+  /** 页脚 */
+  footer: {
+    copyright: '收录免费与开源资源，不托管任何游戏文件',
+    links: [
+      { href: '/about/', label: '关于本站' },
+      { href: '/sitemap-index.xml', label: '站点地图' },
+    ],
+  },
+
+  /** 主题：auto 跟随系统，dark 强制深色，light 强制浅色 */
+  theme: {
+    default: 'auto' as 'auto' | 'dark' | 'light',
+  },
+
+  /** 首页每张卡片最多显示几个标签 */
+  tagsPerCard: 3,
+};
+
+export type SiteConfig = typeof SITE;

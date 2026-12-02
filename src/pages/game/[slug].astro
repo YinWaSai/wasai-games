@@ -1,0 +1,156 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import GameCard from '../../components/GameCard.astro';
+import { SITE } from '../../config/site';
+import { resolveDisk } from '../../config/netdisks';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({
+    params: { slug: game.id },
+    props: { game, games },
+  }));
+}
+
+const { game, games } = Astro.props;
+const { Content } = await render(game);
+
+const { title, summary, tags, platforms, license, size, version, updated, downloads, cover, badge } =
+  game.data;
+const hue = [...title].reduce((acc, c) => acc + c.charCodeAt(0), 0) % 360;
+
+const items = downloads.map((d) => ({
+  ...d,
+  disk: resolveDisk(d.disk, d.name),
+  label: d.label || d.name || resolveDisk(d.disk, d.name).name,
+}));
+
+const related = games
+  .filter((g) => g.id !== game.id && g.data.tags.some((t) => tags.includes(t)))
+  .slice(0, 3);
+
+const dateLabel = updated
+  ? updated.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' })
+  : '';
+---
+
+<Base title={`${title} · ${SITE.name}`} description={summary}>
+  <div class="wrap detail">
+    <a class="back" href="/">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+      返回全部资源
+    </a>
+
+    <div class="detail-head">
+      <div class="detail-cover" style={cover ? undefined : `--h:${hue}`} aria-hidden="true">
+        {cover ? (
+          <img src={cover} alt="" />
+        ) : (
+          <span class="cover-letter cover-letter-lg">{title.slice(0, 1)}</span>
+        )}
+        {badge && <span class="card-badge">{badge}</span>}
+      </div>
+
+      <div>
+        <h1>{title}</h1>
+        <p class="detail-summary">{summary}</p>
+
+        <div class="meta">
+          {version && <span class="meta-item">版本 <b>{version}</b></span>}
+          {size && <span class="meta-item">体积 <b>{size}</b></span>}
+          {license && <span class="meta-item">授权 <b>{license}</b></span>}
+          {dateLabel && <span class="meta-item">更新 <b>{dateLabel}</b></span>}
+          {platforms.map((p) => <span class="meta-item">{p}</span>)}
+        </div>
+
+        {items.length > 0 && (
+          <div class="dl-block">
+            <p class="dl-title">获取方式</p>
+            <div class="dl-list">
+              {items.map((d) => (
+                <div class="dl-item" style={`--c:${d.disk.color}`}>
+                  <span class="dl-dot" />
+                  <div class="dl-main">
+                    <div class="dl-name">{d.label}</div>
+                    <div class="dl-sub">
+                      <span>{d.disk.name}</span>
+                      {d.size && <span>· {d.size}</span>}
+                    </div>
+                  </div>
+                  {d.code && (
+                    <button class="code-btn" data-copy={d.code} title="点击复制提取码">
+                      提取码 <code>{d.code}</code>
+                    </button>
+                  )}
+                  <a class="dl-go" href={d.url} target="_blank" rel="noopener nofollow">打开</a>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <article class="prose">
+      <Content />
+    </article>
+
+    {related.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>你可能还想玩</h2>
+        </div>
+        <div class="grid">
+          {related.map((g) => <GameCard game={g} />)}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script is:inline>
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      var text = btn.getAttribute('data-copy') || '';
+
+      function done() {
+        if (btn.getAttribute('data-orig') === null) {
+          btn.setAttribute('data-orig', btn.innerHTML);
+        }
+        var original = btn.getAttribute('data-orig');
+        btn.classList.add('copied');
+        btn.textContent = '已复制';
+        clearTimeout(Number(btn.dataset.timer || 0));
+        btn.dataset.timer = String(
+          setTimeout(function () {
+            btn.classList.remove('copied');
+            btn.innerHTML = original;
+          }, 1400)
+        );
+      }
+
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  </script>
+</Base>

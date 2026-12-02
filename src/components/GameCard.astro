@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SITE } from '../config/site';
+
+interface Props {
+  game: CollectionEntry<'games'>;
+}
+
+const { game } = Astro.props;
+const { title, summary, tags, cover, badge } = game.data;
+const hue = [...title].reduce((acc, c) => acc + c.charCodeAt(0), 0) % 360;
+const haystack = [title, summary, ...tags].join(' ').toLowerCase();
+---
+
+<article class="card" data-card data-search={haystack} data-tags={tags.join('|')}>
+  <a
+    class="card-cover"
+    href={`/game/${game.id}/`}
+    style={cover ? undefined : `--h:${hue}`}
+    tabindex="-1"
+    aria-hidden="true"
+  >
+    {cover ? (
+      <img src={cover} alt="" loading="lazy" decoding="async" />
+    ) : (
+      <span class="cover-letter">{title.slice(0, 1)}</span>
+    )}
+    {badge && <span class="card-badge">{badge}</span>}
+  </a>
+  <div class="card-body">
+    <h3 class="card-title"><a href={`/game/${game.id}/`}>{title}</a></h3>
+    <p class="card-summary">{summary}</p>
+    <div class="chips">
+      {tags.slice(0, SITE.tagsPerCard).map((tag) => <span class="chip-static">{tag}</span>)}
+    </div>
+  </div>
+</article>

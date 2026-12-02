@@ -1,0 +1,129 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import GameCard from '../components/GameCard.astro';
+import { SITE } from '../config/site';
+
+const games = await getCollection('games');
+
+const byDate = (a: (typeof games)[number], b: (typeof games)[number]) => {
+  const ta = a.data.updated ? a.data.updated.getTime() : 0;
+  const tb = b.data.updated ? b.data.updated.getTime() : 0;
+  return tb - ta;
+};
+
+const featured = games.filter((g) => g.data.featured).sort(byDate);
+const all = [...games].sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-CN'));
+
+const tagCount = new Map<string, number>();
+for (const g of games) {
+  for (const t of g.data.tags) tagCount.set(t, (tagCount.get(t) ?? 0) + 1);
+}
+const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<Base title={`${SITE.name} · ${SITE.tagline}`}>
+  <div class="wrap">
+    <section class="hero">
+      <h1>{SITE.hero.title}<em>{SITE.hero.accent}</em></h1>
+      <p>{SITE.hero.text}</p>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16.5 16.5 4 4" />
+        </svg>
+        <input type="search" id="search" placeholder="搜索游戏名、标签…" autocomplete="off" />
+      </div>
+      <div class="tag-row" id="tag-row">
+        <button class="chip" data-tag="" aria-pressed="true">全部</button>
+        {tags.map(([tag, count]) => (
+          <button class="chip" data-tag={tag} aria-pressed="false">{tag} {count}</button>
+        ))}
+      </div>
+    </div>
+
+    {featured.length > 0 && (
+      <section id="featured">
+        <div class="section-head">
+          <h2>{SITE.sections.featured}</h2>
+          <span>{SITE.sections.featuredNote}</span>
+        </div>
+        <div class="grid">
+          {featured.map((game) => <GameCard game={game} />)}
+        </div>
+      </section>
+    )}
+
+    <section id="all">
+      <div class="section-head">
+        <h2>{SITE.sections.all}</h2>
+        <span id="count">{all.length} 个条目</span>
+      </div>
+      <div class="grid" id="grid">
+        {all.map((game) => <GameCard game={game} />)}
+      </div>
+      <div class="empty" id="empty" hidden>没有匹配的结果，换个关键词试试。</div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById('search');
+      var grid = document.getElementById('grid');
+      var empty = document.getElementById('empty');
+      var countEl = document.getElementById('count');
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-card]'));
+      var chips = Array.prototype.slice.call(document.querySelectorAll('#tag-row [data-tag]'));
+      var state = { q: '', tag: '' };
+
+      function apply() {
+        var q = state.q.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (card) {
+          var okText = !q || (card.getAttribute('data-search') || '').indexOf(q) > -1;
+          var okTag = !state.tag || (card.getAttribute('data-tags') || '').indexOf(state.tag) > -1;
+          var visible = okText && okTag;
+          card.style.display = visible ? '' : 'none';
+          if (visible) shown++;
+        });
+        empty.hidden = shown !== 0;
+        countEl.textContent = shown + ' 个条目';
+        var url = new URL(location.href);
+        state.q ? url.searchParams.set('q', state.q) : url.searchParams.delete('q');
+        state.tag ? url.searchParams.set('tag', state.tag) : url.searchParams.delete('tag');
+        history.replaceState(null, '', url);
+      }
+
+      input.addEventListener('input', function () {
+        state.q = input.value;
+        apply();
+      });
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.tag = chip.getAttribute('data-tag') || '';
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', String(c === chip));
+          });
+          apply();
+        });
+      });
+
+      var params = new URLSearchParams(location.search);
+      if (params.get('q')) {
+        state.q = params.get('q');
+        input.value = state.q;
+      }
+      if (params.get('tag')) {
+        state.tag = params.get('tag');
+        chips.forEach(function (c) {
+          c.setAttribute('aria-pressed', String(c.getAttribute('data-tag') === state.tag));
+        });
+      }
+      if (state.q || state.tag) apply();
+    })();
+  </script>
+</Base>
