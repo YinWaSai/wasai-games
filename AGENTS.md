@@ -1,0 +1,254 @@
+# AGENTS.md — 哇噻游戏库
+
+> **给所有接手这个项目的 AI 的强制规则**
+>
+> 1. 动手前先把这个文件读完，不要靠猜。
+> 2. **每次改动完成后，必须在文末「变更记录」追加一条**，写清日期、改了什么、为什么改、动了哪些文件。不写等于没做完。
+> 3. 改配置优先于改组件。文案、域名、导航、网盘这类东西都在 `src/config/`，不要硬编码进模板。
+> 4. 改完必须本地跑一次 `npm run build`，构建不通过不要提交。
+
+---
+
+## 1. 这是什么
+
+一个纯静态的游戏资源索引站。收录免费 / 开源 / 可自由分发的游戏与工具，**不托管任何文件**，下载链接指向官方渠道或网盘。
+
+- 生产地址：https://wasai.dpdns.org
+- Pages 地址：https://wasai-games.pages.dev
+- 仓库：https://github.com/YinWaSai/wasai-games（公开）
+- 语种：简体中文，只在 `zh-CN` 下维护
+
+### 技术栈
+
+| 层 | 选型 | 版本约束 |
+|---|---|---|
+| 框架 | Astro | 5.x（`src/content.config.ts` + `glob()` loader，**不是** Astro 4 的 `src/content/config.ts` + `type: content`） |
+| 内容 | Markdown + Zod schema | — |
+| 样式 | 原生 CSS + CSS 变量，无 Tailwind | — |
+| 运行时 | 无后端、无数据库、无 SSR | — |
+| 构建 | Node 22（见 `.nvmrc`） | 低于 18.17 会构建失败 |
+| 托管 | Cloudflare Pages | 构建命令 `npm run build`，输出 `dist` |
+
+**架构铁律：不要引入后端。** 没有数据库、没有 API 路由、没有 SSR。所有动态感的东西都用客户端 JS 在静态 HTML 上实现（搜索、筛选、主题切换、复制提取码、评论 iframe）。
+
+---
+
+## 2. 快速开始
+
+```bash
+npm install       # 首次
+npm run dev       # 开发服务器 http://localhost:4321
+npm run build     # 构建到 dist/
+npm run preview   # 预览构建产物（必须先 build）
+npm run new       # 交互式生成一个新条目的 .md 骨架
+```
+
+---
+
+## 3. 目录结构与职责
+
+```
+.
+├── AGENTS.md                    ← 本文件
+├── astro.config.mjs             site/集成/sitemap 配置，site 从 SITE.url 读取
+├── package.json                 scripts: dev / build / preview / new
+├── .nvmrc                       22，Cloudflare Pages 靠它选 Node 版本
+├── .gitattributes               统一 LF，避免 Windows 换行污染
+├── public/favicon.svg
+├── scripts/new-game.mjs         交互式新建条目
+└── src/
+    ├── config/
+    │   ├── site.ts              ★ 站点全局配置（改文案/域名/导航/评论都在这）
+    │   └── netdisks.ts          ★ 网盘清单（加一个网盘只需加一行）
+    ├── content.config.ts        ★ Zod schema，所有 frontmatter 字段的真相来源
+    ├── content/games/*.md       ★ 内容，一个文件 = 一个条目 = 一个页面
+    ├── layouts/Base.astro       <html>/<head>/主题初始化/Header/Footer
+    ├── components/
+    │   ├── Header.astro         顶栏 + 深浅色切换按钮
+    │   ├── Footer.astro         页脚
+    │   ├── GameCard.astro       首页卡片（哈希渐变封面 / 自定义封面 / 角标）
+    │   └── Comments.astro       Giscus 评论区（读 SITE.comments）
+    ├── pages/
+    │   ├── index.astro          首页：搜索 + 标签筛选（纯 DOM 过滤）
+    │   ├── game/[slug].astro    条目详情页：元信息 + 下载列表 + 正文 + 评论
+    │   ├── manage.astro         维护面板（noindex，不进 sitemap）
+    │   ├── about.astro          关于页（静态文案，手改）
+    │   └── 404.astro
+    └── styles/global.css        ★ 全站样式 + 深浅色变量
+```
+
+---
+
+## 4. 配置层
+
+### 4.1 `src/config/site.ts`
+
+改全站只需要动这一个文件，`Header` / `Footer` / `index` / `Base` / `astro.config.mjs` 全部从它读。
+
+| 字段 | 作用 |
+|---|---|
+| `url` | 站点正式地址。**同时决定** canonical、og:url、sitemap 里的域名。换域名只改这里 |
+| `name` / `shortName` / `brandLetter` | 站名、顶栏缩写、logo 字母 |
+| `tagline` | 首页 `<title>` 的后缀 |
+| `lang` | `<html lang>` |
+| `description` | 默认 meta description |
+| `author` / `email` | 作者信息（email 留空则不渲染） |
+| `hero` | 首页大标题三段：`title` + `accent`（渐变字）+ `text` |
+| `nav` | 顶部导航数组 `{ href, label }` |
+| `sections` | 首页区块标题：`featured` / `featuredNote` / `all` |
+| `footer` | `copyright` 文案 + `links` 数组 |
+| `theme.default` | `'auto' \| 'dark' \| 'light'`，写入 `<html data-theme-default>` |
+| `tagsPerCard` | 卡片上最多显示几个标签 |
+| `repo` | `{ owner, name, branch }`，维护页拼 GitHub 编辑/新建链接用 |
+| `comments` | `{ enabled, repoId, category, categoryId, mapping, reactions, inputPosition }` |
+
+### 4.2 `src/config/netdisks.ts`
+
+网盘清单。**加一个网盘 = 在 `NETDISKS` 数组里加一行**，不用改任何组件：
+
+```ts
+{ key: 'pikpak', name: 'PikPak', color: '#7b5cff' }
+```
+
+已内置：`baidu` `quark` `aliyun` `123pan` `lanzou` `xunlei` `onedrive` `gdrive` `mega` `github` `official` `other`
+
+`resolveDisk(key, fallbackName)` 负责把 key 解析成 `{ name, color }`。key 写错只在构建时 `console.warn`，并回退成灰色 `#6b7280`，**不会让构建失败**——这是有意为之，别改成抛错。
+
+---
+
+## 5. 内容层
+
+### 5.1 新增一个条目
+
+在 `src/content/games/` 下新建 `xxx.md`。**文件名就是 slug，就是 URL**：
+
+```
+src/content/games/hollow-knight.md  →  https://wasai.dpdns.org/game/hollow-knight/
+```
+
+⚠️ 文件名只用小写字母、数字、短横线。中文标题必须自己指定英文 slug，否则 URL 会出现百分号编码。
+
+也可以用 `npm run new` 交互式生成。
+
+### 5.2 Frontmatter 全字段
+
+```yaml
+---
+title: '游戏名'                 # 必填
+summary: '一句话介绍'            # 必填，卡片上显示，建议 ≤ 45 字（超出会被 2 行截断）
+tags: ['开源游戏', '策略']       # 可选，默认 []，驱动标签筛选
+platforms: ['Windows', 'macOS', 'Linux']   # 可选，默认 []
+license: 'GPL v3'               # 可选，默认 ''
+size: '约 500 MB'               # 可选，默认 ''
+version: '1.4'                  # 可选，默认 ''
+updated: 2026-12-02             # 可选，Date，影响首页「精选」排序和维护页
+featured: false                 # 可选，默认 false，true 进首页「精选推荐」
+cover: 'https://.../cover.jpg'  # 可选，不填则用标题哈希生成的渐变色块
+badge: '已汉化'                 # 可选，卡片/封面左上角角标
+downloads:                      # 可选，默认 []
+  - disk: baidu                 # 网盘 key，见 netdisks.ts
+    url: 'https://pan.baidu.com/s/xxxx'   # 必填，且必须是合法 URL
+    code: 'abcd'                # 可选，提取码，渲染成点击复制的按钮
+    label: '游戏本体'            # 可选，主文案，不填用网盘名
+    size: '2.3 GB'              # 可选
+  - name: '官网直链'             # 备选写法：不查网盘表，直接给名字
+    url: 'https://example.com/download'
+---
+```
+
+正文是标准 Markdown，支持标题 / 列表 / 表格 / 引用 / 代码块 / 链接，样式在 `global.css` 的 `.prose` 下。
+
+### 5.3 列表页 / 详情页不要写死的地方
+
+- **标签没有独立路由**。为了规避中文 URL 编码问题，标签筛选走首页的 query 参数 `/?tag=开源游戏`，由 `index.astro` 里的客户端 JS 处理。**不要新加 `/tag/[tag]/` 路由**，会踩编码坑。
+- **搜索也是纯 DOM 过滤**，不是全文索引。卡片上有 `data-search`（标题+简介+标签小写拼接）和 `data-tags`（`|` 分隔）。条目过千再考虑换 Pagefind。
+- **封面**：`GameCard.astro` 里 `hue = 标题字符码之和 % 360`，配合 `--h` CSS 变量生成渐变。同一标题永远同一颜色，不依赖图片，永不裂图。
+
+---
+
+## 6. 样式约定
+
+- 所有颜色走 `src/styles/global.css` 顶部的 CSS 变量，**不要在组件里写死色值**。
+- 深浅色靠 `<html data-theme="dark|light">` 切换，变量在 `:root` 和 `html[data-theme='dark']` 两处定义，**新增颜色必须两处都加**。
+- 语义色：`--status-success` / `--status-warning` / `--status-danger` / `--status-warning-surface`。
+- 卡片类通用样式（`.card` `.chip` `.btn` `.grid`）是全局的，页面级样式写在各自 `<style>` 里（Astro 默认 scoped）。
+- 断点：主用 `max-width: 560px`（窄屏）和 `max-width: 720px`（表格）。
+
+---
+
+## 7. 部署链路
+
+```
+本地 git commit  →  GitHub main  →  Cloudflare Pages 构建  →  CDN  →  wasai.dpdns.org
+                     (公开仓库)      npm run build → dist      SSL 自动
+```
+
+- **推 `main` 就自动部署**，约 2 分钟。Cloudflare 后台 Deployments 可回滚。
+- 域名 NS 在 Cloudflare（`chloe.ns.cloudflare.com` / `roan.ns.cloudflare.com`），来自 DigitalPlat 的免费二级域名 `wasai.dpdns.org`。
+- 免费额度：无限带宽、无限请求、每月 500 次构建。
+- **改 `SITE.url` 后必须重新部署**，否则 canonical 和 sitemap 还是旧域名。
+
+---
+
+## 8. 已知坑
+
+| 坑 | 说明 |
+|---|---|
+| Astro 版本差异 | 本项目用 Astro 5 的 `src/content.config.ts` + `glob()` + `import { render } from 'astro:content'`。照抄 Astro 4 教程会构建失败 |
+| Node 版本 | Cloudflare Pages 必须用 Node ≥ 18.17，已在 `.nvmrc` 写死 22。若仍报错，去后台加环境变量 `NODE_VERSION=22` |
+| 中文标签路由 | 见 5.3，标签不生成路由 |
+| `astro.config.mjs` 导入 TS | 直接 `import { SITE } from './src/config/site'`（不带扩展名）是可行的，别再改成重复定义域名 |
+| 本机 git 代理 | 这台机器全局配了 `http.proxy=127.0.0.1:7890` 但实际监听 7897，已在仓库内用 `git config --local http.proxy ""` 覆盖。新克隆要注意 |
+| 本机 DNS | Clash fake-ip 会把查询劫持成 `198.18.x.x`。查真实解析用 DoH：`curl --noproxy '*' -H "accept: application/dns-json" "https://cloudflare-dns.com/dns-query?name=X&type=A"` |
+| Cloudflare 建站入口 | 新版控制台「创建应用」默认进 **Workers** 流程（有 `wrangler deploy` 字段）。静态站必须点底部「**前往旧版 Pages**」，那个表单才有「构建输出目录」 |
+
+---
+
+## 9. 评论系统（Giscus）
+
+评论存在 GitHub Discussions，仓库必须**公开**才能让访客匿名读取。
+
+当前配置（`src/config/site.ts` → `comments`）：
+
+| 项 | 值 |
+|---|---|
+| repo | `YinWaSai/wasai-games` |
+| repoId | `R_kgDOWD65Ew` |
+| category | `Announcements` |
+| categoryId | `DIC_kwDOWD65E84DMeVx` |
+| mapping | `pathname`（一条讨论对应一个页面路径） |
+| lang | `zh-CN` |
+
+换仓库时用这两条重新取 ID：
+
+```bash
+gh api repos/OWNER/REPO --jq .node_id
+gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionCategories(first:25){nodes{id name}}}}'
+```
+
+`Comments.astro` 是**客户端注入** giscus script（不是 SSR 拼标签），目的是让主题能跟随站点深浅色切换 —— 通过 `MutationObserver` 监听 `data-theme`，再 `postMessage` 给 iframe。改这块时别退化成静态 script 标签。
+
+---
+
+## 10. 变更记录
+
+> 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-02 — 加评论、维护面板、本文档
+
+- 新增 `src/components/Comments.astro`：Giscus 客户端注入 + 深浅色联动。挂在 `game/[slug].astro` 底部
+- 新增 `src/pages/manage.astro`：内容维护面板，按「完整度 7 项」排序，每行给 GitHub 编辑直链。`noindex`，已从 sitemap 过滤
+- 新增 `AGENTS.md`：本文件
+- `src/config/site.ts`：新增 `repo` 和 `comments` 两段配置；页脚加「内容维护」入口
+- `src/layouts/Base.astro`：新增 `noindex` prop
+- `src/styles/global.css`：补 `--status-*` 语义色（深浅两套），维护页用到
+- `astro.config.mjs`：sitemap 过滤 `/manage/`
+- 仓库由私有转为**公开**（Giscus 硬性要求），同时开启 Discussions
+
+### 2026-12-02 — 首次上线
+
+- 从零搭 Astro 静态站：首页（搜索 + 标签筛选）、详情页、关于、404
+- 建 `src/config/site.ts` 与 `src/config/netdisks.ts` 两层配置
+- `downloads` 支持网盘 key + 提取码一键复制
+- 接入 GitHub（`YinWaSai/wasai-games`）与 Cloudflare Pages，绑定 `wasai.dpdns.org`
+- 加 `.nvmrc` 锁 Node 22

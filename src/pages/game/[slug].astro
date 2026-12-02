@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import GameCard from '../../components/GameCard.astro';
+import Comments from '../../components/Comments.astro';
 import { SITE } from '../../config/site';
 import { resolveDisk } from '../../config/netdisks';
 
@@ -108,6 +109,8 @@ const dateLabel = updated
         </div>
       </section>
     )}
+
+    <Comments />
   </div>
 
   <script is:inline>

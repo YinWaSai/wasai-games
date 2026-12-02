@@ -24,6 +24,29 @@ export const SITE = {
   /** 联系邮箱，留空则不显示 */
   email: '',
 
+  /** GitHub 仓库，维护页的「编辑」「新建」按钮靠它拼链接 */
+  repo: {
+    owner: 'YinWaSai',
+    name: 'wasai-games',
+    branch: 'main',
+  },
+
+  /** 评论：giscus，评论存在 GitHub Discussions 里 */
+  comments: {
+    enabled: true,
+    /** 仓库的 node_id，换仓库时用 gh api repos/OWNER/REPO --jq .node_id 获取 */
+    repoId: 'R_kgDOWD65Ew',
+    /** 讨论分类名与分类 node_id */
+    category: 'Announcements',
+    categoryId: 'DIC_kwDOWD65E84DMeVx',
+    /** 讨论与页面的对应方式：pathname | url | title | og:title */
+    mapping: 'pathname' as 'pathname' | 'url' | 'title' | 'og:title',
+    /** 是否开启表情回应 */
+    reactions: true,
+    /** 评论框位置：top | bottom */
+    inputPosition: 'top' as 'top' | 'bottom',
+  },
+
   /** 首页大标题 */
   hero: {
     title: '免费、开源、',
@@ -50,6 +73,7 @@ export const SITE = {
     copyright: '收录免费与开源资源，不托管任何游戏文件',
     links: [
       { href: '/about/', label: '关于本站' },
+      { href: '/manage/', label: '内容维护' },
       { href: '/sitemap-index.xml', label: '站点地图' },
     ],
   },

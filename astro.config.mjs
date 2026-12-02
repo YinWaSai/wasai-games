@@ -4,7 +4,11 @@ import { SITE } from './src/config/site';
 
 export default defineConfig({
   site: SITE.url,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/manage/'),
+    }),
+  ],
   build: {
     format: 'directory',
   },

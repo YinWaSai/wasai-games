@@ -1,0 +1,98 @@
+---
+import { SITE } from '../config/site';
+
+const { comments, repo } = SITE;
+const enabled = comments.enabled && !!comments.repoId && !!comments.categoryId;
+
+const cfg = {
+  repo: `${repo.owner}/${repo.name}`,
+  repoId: comments.repoId,
+  category: comments.category,
+  categoryId: comments.categoryId,
+  mapping: comments.mapping,
+  reactions: comments.reactions,
+  inputPosition: comments.inputPosition,
+};
+---
+
+{
+  enabled && (
+    <section class="comments" id="comments">
+      <div class="section-head">
+        <h2>评论</h2>
+        <span>用 GitHub 账号登录后发言，也会同步到仓库的 Discussions</span>
+      </div>
+      <div class="giscus-host" data-giscus={JSON.stringify(cfg)} />
+    </section>
+  )
+}
+
+<style>
+  .comments {
+    margin-top: 56px;
+    padding-top: 34px;
+    border-top: 1px solid var(--border);
+    max-width: 780px;
+  }
+
+  .giscus-host {
+    min-height: 180px;
+  }
+
+  .giscus-host :global(.giscus) {
+    margin-top: 4px;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var host = document.querySelector('[data-giscus]');
+    if (!host || host.getAttribute('data-giscus-loaded') === '1') return;
+    host.setAttribute('data-giscus-loaded', '1');
+
+    var cfg = JSON.parse(host.getAttribute('data-giscus') || '{}');
+
+    function currentTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+
+    var script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+
+    var attrs = {
+      'data-repo': cfg.repo,
+      'data-repo-id': cfg.repoId,
+      'data-category': cfg.category,
+      'data-category-id': cfg.categoryId,
+      'data-mapping': cfg.mapping,
+      'data-strict': '0',
+      'data-reactions-enabled': cfg.reactions ? '1' : '0',
+      'data-emit-metadata': '0',
+      'data-input-position': cfg.inputPosition,
+      'data-theme': currentTheme(),
+      'data-lang': 'zh-CN',
+      'data-loading': 'lazy',
+    };
+    Object.keys(attrs).forEach(function (k) {
+      script.setAttribute(k, attrs[k]);
+    });
+    host.appendChild(script);
+
+    function syncTheme() {
+      var frame = document.querySelector('iframe.giscus-frame');
+      if (!frame || !frame.contentWindow) return;
+      frame.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: currentTheme() } } },
+        'https://giscus.app'
+      );
+    }
+
+    window.addEventListener('load', syncTheme);
+    new MutationObserver(syncTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  })();
+</script>
