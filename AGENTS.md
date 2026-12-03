@@ -261,6 +261,14 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — 新增赛博朋克2077
+
+- 新增 `src/content/games/cyberpunk-2077.md`：中字国语 V2.5Hix，含《往日之影》+ 全 DLC + 「边缘行者 2」内容 + 修改器，支持手柄；正文含最低/推荐配置对照表、故事、资料片、6 张截图
+- 新增 `public/cyberpunk-2077/`：`00-cover`（边缘行者 2 主视觉）、`01-header`（中文 logo 头图）、`02~07-shot` 共 8 张
+- frontmatter：`unzipPassword: 'laoquzhang.com'`、夸克 `pan.quark.cn/s/753fa49d55e9`、提取码 `FycR`、`badge: '全 DLC'`
+- 原文页的「关于此游戏」区块只有 6 个自动播放的 Steam 宣传视频，**没有任何文字**。故事与资料片两节是按公开设定补写的，不是从原文抄的；以后遇到视频占位的条目，正文要自己补
+- 条目数到 3 个，首页标签筛选：开放世界 3 / 动作 3 / 角色扮演 1 / 冒险 1 / PC 移植 1
+
 ### 2026-12-03 — 新增荒野大镖客2
 
 - 新增 `src/content/games/rdr2.md`：官方中文 Build.22073296，全 DLC + 预购特典 + 终极版奖励解锁 + 「是小姐姐呐」MOD + 线下内置修改器；正文含最低配置表、故事、PC 版画面改进、在线模式、5 张截图
