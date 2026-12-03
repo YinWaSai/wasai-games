@@ -261,6 +261,11 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — 首页 Hero 背景衔接优化
+
+- `src/styles/global.css`：移除 Hero 内被容器边缘截断的装饰光斑，保留全页渐变背景，消除首屏左上角的矩形色差
+- 原因：让 Hero 与页面背景自然过渡，避免内容区边缘看起来像突兀的色块
+
 ### 2026-12-03 — 重做品牌标志与首页视觉
 
 - `public/favicon.svg`、`src/components/Header.astro`：新增几何 W 与索引方块组成的原创标志，并接入站点顶栏和 favicon

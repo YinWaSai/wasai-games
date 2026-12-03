@@ -980,32 +980,6 @@ body {
   padding: 22px 0;
 }
 
-.hero::before,
-.hero::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: 260px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(1px);
-  pointer-events: none;
-}
-
-.hero::before {
-  top: -100px;
-  left: -170px;
-  width: 380px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 8%, transparent), transparent 68%);
-}
-
-.hero::after {
-  right: -210px;
-  bottom: -220px;
-  width: 430px;
-  background: radial-gradient(circle, color-mix(in srgb, var(--glow) 10%, transparent), transparent 68%);
-}
-
 .hero h1 {
   position: relative;
   max-width: 620px;
