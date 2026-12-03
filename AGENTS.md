@@ -251,6 +251,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — GTA6 加夸克网盘下载链接
+
+- `gta6.md`：`downloads` 新增夸克条目 `https://pan.quark.cn/s/5adaabd6751c`，提取码 `p4ng`，label「游戏本体」
+- 原 Switch520 原文页降为备用，label 由「获取游戏本体」改为「原文页」
+- 坑：改完第一次 build 报 `Duplicate id "gta6" found`，这是 `.astro` 下的内容缓存残留（每次 merge 完容易出现），`rm -rf .astro` 后重建立刻恢复，不是内容目录里真有重复文件
+
 ### 2026-12-03 — 页脚只留版权行
 
 - `Footer.astro`：版权行改为 `© {year} {SITE.name}`，当 `SITE.footer.copyright` 为空时不再渲染「 · xxx」后缀
