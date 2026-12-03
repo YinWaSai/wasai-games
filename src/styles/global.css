@@ -559,6 +559,11 @@ html[data-theme='dark'] .cover-letter {
   gap: 9px;
 }
 
+.dl-pass {
+  display: flex;
+  margin-top: 10px;
+}
+
 .dl-item {
   display: flex;
   align-items: center;

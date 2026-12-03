@@ -44,6 +44,8 @@ const games = defineCollection({
     cover: z.string().optional(),
     /** 卡片上显示的额外角标，比如「已汉化」「免安装」 */
     badge: z.string().optional(),
+    /** 整包共用的解压密码，填写后会在「获取方式」下方渲染成点击复制的按钮 */
+    unzipPassword: z.string().optional(),
     downloads: z
       .array(downloadSchema)
       .nullish()

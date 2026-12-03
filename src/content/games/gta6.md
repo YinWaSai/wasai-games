@@ -10,6 +10,7 @@ updated: 2026-12-03
 featured: false
 badge: 'PC 移植'
 cover: '/gta6/00-cover.jpg'
+unzipPassword: 'laoquzhang.com'
 downloads:
   - disk: quark
     url: 'https://pan.quark.cn/s/5adaabd6751c'
@@ -36,10 +37,6 @@ downloads:
 > 显卡来到 4 系，再加上适当设置，帧数可以轻松到 30 帧以上。
 
 ## 包里都有什么
-
-> **解压密码：`laoquzhang.com`**
->
-> GAME 里的游戏本体和 PLAY 里的启动器，解压都要用这个密码。
 
 ### GAME —— 游戏本体
 

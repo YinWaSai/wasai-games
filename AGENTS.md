@@ -150,6 +150,7 @@ featured: false                 # 可选，默认 false，true 进首页「精�
 draft: false                    # 可选，默认 false，true = 下架：不生成页面、不进首页/sitemap
 cover: 'https://.../cover.jpg'  # 可选，不填则用标题哈希生成的渐变色块
 badge: '已汉化'                 # 可选，卡片/封面左上角角标
+unzipPassword: 'laoquzhang.com' # 可选，整包共用的解压密码，渲染在「获取方式」下方，点击复制
 downloads:                      # 可选，默认 []
   - disk: baidu                 # 网盘 key，见 netdisks.ts
     url: 'https://pan.baidu.com/s/xxxx'   # 必填，且必须是合法 URL
@@ -259,6 +260,14 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 ## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-03 — 解压密码挪到获取方式区，支持点击复制
+
+- `content.config.ts`：新增可选字段 `unzipPassword`，注释写明用途
+- `game/[slug].astro`：在 `.dl-list` 下方渲染「解压密码」按钮，复用 `.code-btn` 和 `data-copy`，跟提取码共用页面底部那套点击复制逻辑（含 execCommand 降级）
+- `global.css`：新增 `.dl-pass`，只负责 `margin-top: 10px`
+- `gta6.md`：frontmatter 加 `unzipPassword: 'laoquzhang.com'`，同时删掉正文「包里都有什么」里的密码提示块，避免同一信息出现两次
+- 做成字段而不是写死模板：以后别的条目带密码，frontmatter 填一行就生效
 
 ### 2026-12-03 — GTA6 补解压密码
 

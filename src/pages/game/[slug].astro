@@ -18,7 +18,7 @@ export async function getStaticPaths() {
 const { game, games } = Astro.props;
 const { Content } = await render(game);
 
-const { title, summary, tags, platforms, license, size, version, updated, downloads, cover, badge } =
+const { title, summary, tags, platforms, license, size, version, updated, downloads, cover, badge, unzipPassword } =
   game.data;
 const hue = [...title].reduce((acc, c) => acc + c.charCodeAt(0), 0) % 360;
 
@@ -91,6 +91,13 @@ const dateLabel = updated
                 </div>
               ))}
             </div>
+            {unzipPassword && (
+              <div class="dl-pass">
+                <button class="code-btn" data-copy={unzipPassword} title="点击复制解压密码">
+                  解压密码 <code>{unzipPassword}</code>
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
