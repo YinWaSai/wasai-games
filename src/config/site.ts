@@ -6,10 +6,10 @@ export const SITE = {
   /** 站点地址，必须和最终域名一致，影响 canonical / sitemap / og 标签 */
   url: 'https://wasai.dpdns.org',
 
-  /** 全站标题后缀 */
-  name: '哇噻游戏库',
+  /** 站名 */
+  name: '哇噻库',
   /** 首页 title 用的一句话定位 */
-  tagline: '免费开源游戏资源',
+  tagline: 'PC 游戏资源索引',
   /** 顶栏缩写 */
   shortName: 'wasai.games',
   /** 顶栏 logo 字母 */
@@ -17,7 +17,7 @@ export const SITE = {
   lang: 'zh-CN',
 
   /** 默认描述，页面没单独指定时使用 */
-  description: '收录免费、开源、可自由分发的游戏与工具，不托管任何文件。',
+  description: '把散落各处的好游戏整理到一起，挑一款就能开玩。',
 
   /** 作者名，用于 about 页与结构化数据 */
   author: '哇噻',
@@ -49,9 +49,9 @@ export const SITE = {
 
   /** 首页大标题 */
   hero: {
-    title: '免费、开源、',
+    title: '好游戏，',
     accent: '装了就能玩',
-    text: '收录可自由分发与试玩的开源游戏、独立作品、模组与实用工具。所有资源均为官方出处，不托管任何文件。',
+    text: '逛一圈，挑一款，今晚就不缺游戏玩了。',
   },
 
   /** 顶部导航 */
@@ -70,7 +70,8 @@ export const SITE = {
 
   /** 页脚 */
   footer: {
-    copyright: '收录免费与开源资源，不托管任何游戏文件',
+    /** 版权行后缀，留空则只显示「© 年份 站名」 */
+    copyright: '',
     links: [
       { href: '/about/', label: '关于本站' },
       { href: '/manage/', label: '内容维护' },

@@ -767,6 +767,16 @@ html[data-theme='dark'] .cover-letter {
   padding: 0;
 }
 
+.prose img {
+  width: auto;
+  max-width: 100%;
+  max-height: 540px;
+  margin: 6px auto 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
 .prose blockquote {
   margin: 0 0 16px;
   padding: 2px 0 2px 16px;

@@ -7,7 +7,7 @@ const links = SITE.footer.links;
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>© {year} {SITE.name} · {SITE.footer.copyright}</div>
+    <div>© {year} {SITE.name}{SITE.footer.copyright && ` · ${SITE.footer.copyright}`}</div>
     <div class="footer-links">
       <a href={SITE.url} target="_blank" rel="noopener">{SITE.url.replace(/^https?:\/\//, '')}</a>
       {links.map((l) => <a href={l.href}>{l.label}</a>)}

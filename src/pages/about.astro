@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
 ---
 
-<Base title="关于本站 · 哇噻游戏库" description="哇噻游戏库的定位、收录原则与免责说明。">
+<Base title={`关于本站 · ${SITE.name}`} description={`${SITE.name}的定位、收录原则与免责说明。`}>
   <div class="wrap detail">
     <a class="back" href="/">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -13,12 +14,12 @@ import Base from '../layouts/Base.astro';
 
     <article class="prose">
       <h1>关于本站</h1>
-      <p>哇噻游戏库是一个个人维护的资源索引站，只做一件事：把散落在各处的<b>免费、开源、可自由分发</b>的游戏和工具，整理成一份能用的清单。</p>
+      <p>{SITE.name}是一个个人维护的资源索引站，只做一件事：把散落在各处的<b>游戏、社区移植包和实用工具</b>，整理成一份能用的清单。</p>
 
       <h2>收录原则</h2>
       <ul>
-        <li>只收录官方渠道可免费获取的内容，不做破解、不做搬运。</li>
-        <li>本站<b>不托管任何游戏文件</b>，所有下载链接直接指向开发者的官网或官方发布页。</li>
+        <li>只做信息整理，不托管、不转存、不二次打包任何文件。</li>
+        <li>本站<b>不托管任何游戏文件</b>，下载链接指向原始发布页或作者指定的渠道。</li>
         <li>标注每一项的授权协议，方便判断能否二次分发或商用。</li>
         <li>失效或转向付费的条目会及时下架，避免误导。</li>
       </ul>

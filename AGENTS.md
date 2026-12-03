@@ -251,6 +251,38 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — 页脚只留版权行
+
+- `Footer.astro`：版权行改为 `© {year} {SITE.name}`，当 `SITE.footer.copyright` 为空时不再渲染「 · xxx」后缀
+- `site.ts`：`footer.copyright` 置空；`description` 改为「把散落各处的好游戏整理到一起，挑一款就能开玩。」
+- 原因：页脚不再挂定位说明，只保留版权。以后想加回后缀，填 `footer.copyright` 即可，模板不用动
+
+### 2026-12-03 — 站名改「哇噻库」，首页副标题重写
+
+- `site.ts`：`name` 由「哇噻游戏库」改为「哇噻库」，影响顶栏、页脚、`<title>`、`og:site_name`
+- `hero.text` 换成「逛一圈，挑一款，今晚就不缺游戏玩了。」，首页不再罗列「PC 游戏、社区移植、模组与工具」这类清单式表述
+- `description` 改为「哇噻库是一个游戏资源索引站，整理游戏的获取方式与相关信息，不托管任何文件。」（只进 meta，页面不可见）
+- `about.astro` / `404.astro`：原先硬编码的站名改为读 `SITE.name`，以后改名不会再漏改
+- 已确认 `src/` 与 `dist/` 中均无「哇噻游戏库」残留
+
+### 2026-12-03 — 首页与关于页文案去掉「免费开源」
+
+- `src/config/site.ts`：`tagline` 改「PC 游戏资源索引」；`description` 与 `hero.text` 统一为「PC 游戏、社区移植、模组与工具，只做索引，不托管任何文件」；`hero.title` 改「好游戏，」（`accent` 仍为「装了就能玩」）；`footer.copyright` 改「只做资源索引，不托管任何游戏文件」
+- `src/pages/about.astro`：第一段去掉「免费、开源、可自由分发」；收录原则第 1 条原为「只收录官方渠道可免费获取的内容，不做破解、不做搬运」，与站内 GTA6 移植包**直接矛盾**，改为「只做信息整理，不托管、不转存、不二次打包任何文件」；第 2 条的下载链接说明改为「原始发布页或作者指定的渠道」
+- 原因：站点定位和实际内容脱节。原来的「免费、开源、所有资源均为官方出处」在挂上商业游戏的社区移植包之后三条全部不成立
+- 首页副标题刻意压到一行（34 字），断成两行时最后一行只剩半句，观感很差
+- ⚠️ 遗留：about 页「标注每一项的授权协议」一条对移植类条目并不适用（这类资源没有可标注的授权协议），后续可能要改成「标注来源与授权情况」
+
+### 2026-12-03 — GTA6 换成 PC 移植整合版内容
+
+- 重写 `src/content/games/gta6.md`：标题改「侠盗猎车手6 完整版」，内容换成 PC 移植整合包形态——12.3 更新说明、GAME／PLAY 目录说明、Foxhound 与 Mandy 两个社区重编译项目对比、三步启动流程、游戏简介、游戏截图
+- `downloads` 新增一条指向 Switch520 原文页（`name` 写法，不走网盘表），因为真正的网盘链接在原文页里
+- frontmatter 同步调整：`platforms: ['Windows']`、`license: '社区移植（非官方）'`、`version: 'v0.2.1'`、`badge: 'PC 移植'`、`cover: '/gta6/00-cover.jpg'`；`size` 留空（原文没给体积，不要沿用旧的主机版 212 GB）
+- 新增 `public/gta6/`：`00-cover` `01-fps-test` `02~07-shot` 共 8 张图，正文用绝对路径 `/gta6/xxx.jpg` 引用
+- `global.css`：新增 `.prose img` 规则（居中、圆角 10px、1px 边框、`max-height: 540px`）。此前正文图片只有全局 `max-width:100%`，多图页面会贴边堆叠
+- 旧封面 `public/covers/gta6.jpg`（自建插画）**保留未删**，要回退封面只需把 `cover` 改回 `/covers/gta6.jpg`
+- ⚠️ 新封面与截图均来自 Switch520 原文，属 Rockstar 官方 key art 与游戏画面，与下文 2026-12-02 那条「不要把官方美术塞进仓库」的约定**直接冲突**。仓库是公开的，有被 DMCA 投诉的风险，需要自行决定是否保留
+
 ### 2026-12-02 — GTA 6 封面
 
 - 新增 `public/covers/gta6.jpg`（1536×930，约 395 KB）
