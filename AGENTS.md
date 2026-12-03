@@ -261,6 +261,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — 首页与卡片视觉升级
+
+- `src/styles/global.css`：统一浅色与深色主题的海松绿配色，强化首页 Hero、搜索筛选区、资源卡片和详情页层次，并改善窄屏卡片与标签浏览体验
+- `src/pages/index.astro`：新增站点定位眉题、资源/标签统计和跳转到全部资源的按钮，数量随内容更新
+- 原因：提升首页第一屏的视觉辨识度和资源浏览效率，同时保持现有搜索、标签筛选及主题切换行为
+
 ### 2026-12-03 — 新增潜水员戴夫
 
 - 新增 `src/content/games/dave-the-diver.md`：含「丛林」内容包，正文分「白天潜水，晚上开店」「丛林内容包」两节，6 张截图

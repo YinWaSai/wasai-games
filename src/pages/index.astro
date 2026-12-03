@@ -15,6 +15,7 @@ const byDate = (a: (typeof games)[number], b: (typeof games)[number]) => {
 
 const featured = games.filter((g) => g.data.featured).sort(byDate);
 const all = [...games].sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-CN'));
+const allNavLabel = SITE.nav.find((item) => item.href === '/#all')?.label ?? SITE.sections.all;
 
 const tagCount = new Map<string, number>();
 for (const g of games) {
@@ -26,8 +27,21 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
 <Base title={`${SITE.name} · ${SITE.tagline}`}>
   <div class="wrap">
     <section class="hero">
+      <div class="hero-kicker"><span class="hero-kicker-dot" aria-hidden="true"></span>{SITE.tagline}</div>
       <h1>{SITE.hero.title}<em>{SITE.hero.accent}</em></h1>
       <p>{SITE.hero.text}</p>
+      <div class="hero-actions">
+        <a class="btn hero-cta" href="#all">
+          {allNavLabel}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+      <div class="hero-stats" aria-label="资源统计">
+        <span><b>{games.length}</b> 条资源</span>
+        <span><b>{tags.length}</b> 个标签</span>
+      </div>
     </section>
 
     <div class="toolbar">
