@@ -261,6 +261,14 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — 新增荒野大镖客2
+
+- 新增 `src/content/games/rdr2.md`：官方中文 Build.22073296，全 DLC + 预购特典 + 终极版奖励解锁 + 「是小姐姐呐」MOD + 线下内置修改器；正文含最低配置表、故事、PC 版画面改进、在线模式、5 张截图
+- 新增 `public/rdr2/`：`00-cover.jpg`（横版 key art）、`01-header.jpg`、`02~06-shot.jpg` 共 7 张
+- frontmatter：`unzipPassword: 'laoquzhang.com'`、夸克 `pan.quark.cn/s/e1077f4e229d`、提取码 `19KX`、`badge: '全 DLC'`
+- 按 5.4 规则，正文和 `downloads` 都没写来源、原文链接、原作者
+- 坑：原始页面存档的 `_files` 目录里混着推荐位的其他游戏封面，`6958fa…jpg` 是《ENTROPY EFFECT》的封面、`0ac5696a…jpg` 来路不明，**都不是本作截图**。取图前要确认它出现在 `entry-content` 区间内
+
 ### 2026-12-03 — 解压密码挪到获取方式区，支持点击复制
 
 - `content.config.ts`：新增可选字段 `unzipPassword`，注释写明用途
