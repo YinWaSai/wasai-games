@@ -15,9 +15,6 @@ downloads:
     url: 'https://pan.quark.cn/s/5adaabd6751c'
     code: 'p4ng'
     label: '游戏本体'
-  - name: 'Switch520 原文页'
-    label: '原文页'
-    url: 'https://www.gamer520.com/126537.html'
 ---
 
 《侠盗猎车手6》（Grand Theft Auto VI）是 Rockstar Games 的开放世界动作冒险游戏，也是系列的全新正统续作。官方目前只公布了 PS5 / Xbox Series X\|S 版本，**没有 PC 版**。
@@ -112,6 +109,3 @@ downloads:
 
 ![游戏截图：过场动画](/gta6/07-shot.jpg)
 
----
-
-*内容整理自 Switch520（gamer520.com）原文：<https://www.gamer520.com/126537.html>，原作者「老区长」。*
