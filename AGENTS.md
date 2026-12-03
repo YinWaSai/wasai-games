@@ -261,6 +261,14 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — 重做品牌标志与首页视觉
+
+- `public/favicon.svg`、`src/components/Header.astro`：新增几何 W 与索引方块组成的原创标志，并接入站点顶栏和 favicon
+- `src/config/site.ts`、`src/pages/index.astro`：标题恢复为「好游戏，装了就能玩」，补充站点内容说明和游戏库入口；首页改为文案与真实游戏封面并列的发现式布局，封面按更新时间稳定展示
+- `src/styles/global.css`：调整为靛蓝/青色品牌色，加入封面拼贴、精致按钮和焦点状态；平板与手机端改为文案在上、封面横滑，避免窄屏封面遮挡和拥挤
+- `src/pages/game/[slug].astro`：详情页返回入口直达首页资源列表，并改为更醒目的胶囊按钮样式
+- 原因：让首页更有游戏内容吸引力，恢复用户认可的主张，同时让品牌识别和详情页导航更清晰
+
 ### 2026-12-03 — 首页与卡片视觉升级
 
 - `src/styles/global.css`：统一浅色与深色主题的海松绿配色，强化首页 Hero、搜索筛选区、资源卡片和详情页层次，并改善窄屏卡片与标签浏览体验

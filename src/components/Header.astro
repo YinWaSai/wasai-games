@@ -7,9 +7,14 @@ const links = SITE.nav;
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/">
-      <span class="brand-mark">{SITE.brandLetter}</span>
-      <span>{SITE.name}</span>
+    <a class="brand" href="/" aria-label={SITE.name}>
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="brand-symbol" width="26" height="26" viewBox="0 0 40 40" fill="none" focusable="false">
+          <path d="M3 11h6l4.6 14.5L18 15h4l4.4 10.5L31 11h6l-7.4 22h-5.8L20 24.5 16.2 33h-5.8L3 11Z" fill="currentColor" />
+          <rect x="29" y="2" width="6" height="6" rx="1.5" fill="var(--brand-detail, currentColor)" />
+        </svg>
+      </span>
+      <span class="brand-name">{SITE.name}</span>
       <span class="brand-sub">{SITE.shortName}</span>
     </a>
 

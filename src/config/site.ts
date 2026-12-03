@@ -9,7 +9,7 @@ export const SITE = {
   /** 站名 */
   name: '哇噻库',
   /** 首页 title 用的一句话定位 */
-  tagline: 'PC 游戏资源索引',
+  tagline: '发现下一款想玩的游戏',
   /** 顶栏缩写 */
   shortName: 'wasai.games',
   /** 顶栏 logo 字母 */
@@ -17,7 +17,7 @@ export const SITE = {
   lang: 'zh-CN',
 
   /** 默认描述，页面没单独指定时使用 */
-  description: '把散落各处的好游戏整理到一起，挑一款就能开玩。',
+  description: 'PC 游戏、社区移植与实用工具的资源索引，挑一款喜欢的，直达获取方式。',
 
   /** 作者名，用于 about 页与结构化数据 */
   author: '哇噻',
@@ -51,7 +51,8 @@ export const SITE = {
   hero: {
     title: '好游戏，',
     accent: '装了就能玩',
-    text: '逛一圈，挑一款，今晚就不缺游戏玩了。',
+    text: 'PC 游戏、社区移植与实用工具，挑一款喜欢的，直达获取方式。',
+    action: '逛逛游戏库',
   },
 
   /** 顶部导航 */

@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6d8cff"/>
-      <stop offset="100%" stop-color="#35d0ba"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <path d="M17 20l6.5 19L30 25l6.5 14L43 20" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M47 20v19" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+  <style>
+    :root { --brand-background: #151927; --brand-symbol: #f5f6ff; --brand-detail: #8d9eff; }
+  </style>
+  <rect width="64" height="64" rx="18" fill="var(--brand-background)" />
+  <g transform="translate(8 8) scale(1.2)">
+    <path d="M3 11h6l4.6 14.5L18 15h4l4.4 10.5L31 11h6l-7.4 22h-5.8L20 24.5 16.2 33h-5.8L3 11Z" fill="var(--brand-symbol)" />
+    <rect x="29" y="2" width="6" height="6" rx="1.5" fill="var(--brand-detail)" />
+  </g>
 </svg>
