@@ -11,8 +11,12 @@ featured: false
 badge: 'PC 移植'
 cover: '/gta6/00-cover.jpg'
 downloads:
+  - disk: quark
+    url: 'https://pan.quark.cn/s/5adaabd6751c'
+    code: 'p4ng'
+    label: '游戏本体'
   - name: 'Switch520 原文页'
-    label: '获取游戏本体'
+    label: '原文页'
     url: 'https://www.gamer520.com/126537.html'
 ---
 
