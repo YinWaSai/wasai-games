@@ -37,6 +37,10 @@ downloads:
 
 ## 包里都有什么
 
+> **解压密码：`laoquzhang.com`**
+>
+> GAME 里的游戏本体和 PLAY 里的启动器，解压都要用这个密码。
+
 ### GAME —— 游戏本体
 
 建议**优先下载**。解压后得到「Grand Theft Auto VI」文件夹，就是完整游戏本体。

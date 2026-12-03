@@ -260,6 +260,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — GTA6 补解压密码
+
+- `gta6.md`：「包里都有什么」开头加了解压密码 `laoquzhang.com`，用 blockquote 突出，并注明 GAME 与 PLAY 都要用
+- 正文里的 `<code>` 是纯文本，没有 `data-copy`，手机上靠长按复制。`data-copy` 那套点击复制只对 `downloads` 渲染出的按钮生效
+- 遗留：`01-fps-test.jpg` 截图里有明显的 GAMER520 启动器 branding 和 laoquzhang 水印，和 5.4「不写来源」在观感上冲突，要不要打码或换图待定
+
 ### 2026-12-03 — 条目去掉来源标注，新增 5.4 规则
 
 - `gta6.md`：删掉正文末尾「内容整理自 Switch520（gamer520.com）…原作者『老区长』」整段（连带上面的分隔线）
