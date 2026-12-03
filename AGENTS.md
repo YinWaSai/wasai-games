@@ -261,6 +261,15 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-03 — 新增潜水员戴夫
+
+- 新增 `src/content/games/dave-the-diver.md`：含「丛林」内容包，正文分「白天潜水，晚上开店」「丛林内容包」两节，6 张截图
+- 新增 `public/dave-the-diver/`：`00-cover`（丛林 DLC 封面）、`01-header`（经典蓝底封面）、`02~07-shot`
+- frontmatter：`unzipPassword: 'laoquzhang.com'`、夸克 `pan.quark.cn/s/240b06963697`、提取码 `ctKB`、`badge: '含丛林 DLC'`；`version` 留空（原文没给版本号）
+- 原文页**没有系统需求区块**，这次就没做配置表。别照着前几个条目硬套，没有就不写
+- 原文正文塞了 15 张截图 + 9 张 capsule/header，只挑了 6 张有代表性的入库。这类 Steam 长文页要学会砍，不然正文会长得没法看
+- 条目数 4，首页标签：开放世界 3 / 动作 3 / 冒险 2 / PC 移植 1 / 角色扮演 1 / 休闲 1 / 模拟 1
+
 ### 2026-12-03 — 新增赛博朋克2077
 
 - 新增 `src/content/games/cyberpunk-2077.md`：中字国语 V2.5Hix，含《往日之影》+ 全 DLC + 「边缘行者 2」内容 + 修改器，支持手柄；正文含最低/推荐配置对照表、故事、资料片、6 张截图
