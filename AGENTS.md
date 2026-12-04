@@ -261,6 +261,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-04 — 修复手机详情页返回入口间距
+
+- `src/styles/global.css`：容器左右留白与详情页上下留白改用独立的逻辑属性，避免手机端 `.wrap` 把详情页顶部间距清零；桌面详情页也与导航内容恢复对齐
+- 手机详情页在导航下方保留 20px 留白，返回按钮高度调整为 44px、下方间距调整为 20px，让返回入口与封面排布更均衡
+- 原因：修复返回按钮紧贴导航栏的视觉问题，同时保留直达全部资源的原有行为
+
 ### 2026-12-04 — 下架战神4
 
 - `src/content/games/god-of-war.md`：`featured: false` 下加 `draft: true`

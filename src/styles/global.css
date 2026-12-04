@@ -107,7 +107,7 @@ img {
   width: 100%;
   max-width: var(--max);
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: 24px;
 }
 
 /* ---------- header ---------- */
@@ -493,7 +493,7 @@ html[data-theme='dark'] .cover-letter {
 /* ---------- detail ---------- */
 
 .detail {
-  padding: 44px 0 20px;
+  padding-block: 44px 20px;
 }
 
 .back {
@@ -901,7 +901,16 @@ html[data-theme='dark'] .cover-letter {
 
 @media (max-width: 560px) {
   .wrap {
-    padding: 0 18px;
+    padding-inline: 18px;
+  }
+  .detail {
+    padding-top: 20px;
+  }
+  .detail .back {
+    display: flex;
+    width: fit-content;
+    min-height: 44px;
+    margin-bottom: 20px;
   }
   .hero {
     padding: 48px 0 30px;
