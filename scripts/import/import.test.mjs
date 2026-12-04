@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { join, dirname, basename, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { validateNewShare, validateShareContents, validateFileTrees, publicationDecision, snapshotShare, sourceFingerprint, validateSourceBinding, parseImportArgs, validateManifest, bindBatchState, validateManifestTargets } from '../import-games.mjs';
+import { validateNewShare, validateShareContents, validateFileTrees, publicationDecision, snapshotShare, sourceFingerprint, validateSourceBinding, parseImportArgs, validateManifest, bindBatchState, validateManifestTargets, sumFileBytes, capacityPreflight, transferOne } from '../import-games.mjs';
 import { getTransferredFids, runQuark } from './quark.mjs';
 import { renderGame } from './render.mjs';
 import { collectGame } from './collector.mjs';
@@ -120,6 +120,60 @@ test('full share inspection follows subfolders and catches empty games', async (
     : [{ fid: 'part', filename: 'part01.rar', file_type: '1', size: 42 }] } });
   assert.deepEqual(await snapshotShare(run, source.downloads[0].url), [{ path: 'Game', type: '0', size: 0 }, { path: 'Game/part01.rar', type: '1', size: 42 }]);
   await assert.rejects(snapshotShare(async () => ({ code: 0, data: { files: [] } }), source.downloads[0].url), /no nonempty files/);
+});
+
+test('file byte totals reject unknown sizes and ignore directory aggregate sizes', async () => {
+  assert.equal(sumFileBytes([{ type: '0', size: 900 }, { type: '1', size: 40 }, { type: '1', size: 2 }]), 42);
+  for (const size of [undefined, null, NaN, Infinity, -1, 1.5, '42', Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(() => sumFileBytes([{ type: '1', size }]), /safe integer/);
+    await assert.rejects(snapshotShare(async () => ({ code: 0, data: { files: [{ fid: 'part', filename: 'part.rar', file_type: '1', size }] } }), source.downloads[0].url), /safe integer/);
+  }
+  assert.throws(() => sumFileBytes([{ type: '1', size: Number.MAX_SAFE_INTEGER }, { type: '1', size: 1 }]), /safe integer range/);
+});
+
+test('capacity checks use exact remaining bytes and reject invalid account quotas', () => {
+  const quota = (capacity, used) => ({ code: 0, data: { vipInfo: { capacity, used } } });
+  assert.equal(capacityPreflight(quota(100, 60), 40).bytes, 40);
+  assert.throws(() => capacityPreflight(quota(100, 60), 41), { code: 'CAPACITY_PREFLIGHT' });
+  assert.equal(capacityPreflight(quota(Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER - 1), 1).used, Number.MAX_SAFE_INTEGER - 1);
+  for (const result of [quota(undefined, 0), quota('100', 0), quota(100, '0'), quota(100, -1), quota(100, 101), quota(100, NaN), quota(Infinity, 0), { code: 1 }]) {
+    assert.throws(() => capacityPreflight(result, 1), { code: 'CAPACITY_PREFLIGHT' });
+  }
+});
+
+test('transfer preflight refreshes the source and blocks insufficient capacity before pending or saveas', async (t) => {
+  const temporaryRoot = await mkdtemp(join(tmpdir(), 'wasai-capacity-test-'));
+  t.after(async () => {
+    if (dirname(temporaryRoot) !== resolve(tmpdir()) || !basename(temporaryRoot).startsWith('wasai-capacity-test-')) throw new Error('Unexpected test cleanup directory.');
+    await rm(temporaryRoot, { recursive: true, force: true });
+  });
+  const game = { ...source, id: '123', version: '1.0' };
+  const files = [{ path: 'part.rar', type: '1', size: 42 }];
+  const entry = { slug: editorial.slug, status: 'prepared', sourceFingerprint: sourceFingerprint(game), sourceUrl: source.downloads[0].url, sourceDetail: {}, sourceFiles: files };
+  const state = { version: 1, games: { 123: entry } };
+  const statePath = join(temporaryRoot, 'state.json');
+  const calls = [];
+  const quark = {
+    options: {},
+    runQuark: async (args) => {
+      calls.push(args[0]);
+      if (args[0] === 'share-detail') return { result: { code: 0, data: { files: [{ fid: 'part', filename: 'part.rar', file_type: '1', size: 42 }] } } };
+      assert.equal(args[0], 'get-user-info');
+      return { result: { code: 0, data: { vipInfo: { capacity: 100, used: 60 } } } };
+    },
+  };
+  await assert.rejects(transferOne(editorial, game, entry, state, quark, statePath), { code: 'CAPACITY_PREFLIGHT' });
+  assert.deepEqual(calls, ['share-detail', 'get-user-info']);
+  assert.equal(entry.pending, undefined);
+  assert.equal(entry.transfer, undefined);
+  const saved = JSON.parse(await readFile(statePath, 'utf8')).games[123];
+  assert.equal(saved.pending, undefined);
+  assert.deepEqual({ ...saved.capacityPreflight, checkedAt: '' }, { bytes: 42, used: 60, capacity: 100, checkedAt: '' });
+  assert.ok(!Number.isNaN(Date.parse(saved.capacityPreflight.checkedAt)));
+  calls.length = 0;
+  entry.sourceFiles = [{ ...files[0], size: 43 }];
+  await assert.rejects(transferOne(editorial, game, entry, state, quark, statePath), /directory structure differ/);
+  assert.deepEqual(calls, ['share-detail']);
 });
 
 test('rerunning publication preserves manual edits and downlisting', () => {

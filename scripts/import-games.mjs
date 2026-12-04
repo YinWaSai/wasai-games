@@ -137,6 +137,35 @@ export function publicationDecision(existing, expectedHash, generated) {
   return 'update';
 }
 
+function fileBytes(value) {
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error('File size must be a nonnegative safe integer in bytes.');
+  return value;
+}
+
+export function sumFileBytes(files) {
+  if (!Array.isArray(files)) throw new TypeError('File tree must be an array.');
+  let total = 0;
+  for (const file of files) {
+    if (!file || !['0', '1'].includes(file.type)) throw new Error('Unexpected file tree entry type.');
+    if (file.type !== '1') continue;
+    total += fileBytes(file.size);
+    if (!Number.isSafeInteger(total)) throw new Error('Total file size exceeds the safe integer range.');
+  }
+  return total;
+}
+
+export function capacityPreflight(userInfo, bytes) {
+  const { capacity, used } = userInfo?.data?.vipInfo ?? {};
+  const error = (reason) => Object.assign(new Error(`CAPACITY_PREFLIGHT: ${reason}`), { code: 'CAPACITY_PREFLIGHT' });
+  if (userInfo?.code !== 0 || !Number.isSafeInteger(capacity) || capacity <= 0 || !Number.isSafeInteger(used) || used < 0 || used > capacity) {
+    throw error('The account did not return valid capacity and used byte counts.');
+  }
+  if (!Number.isSafeInteger(bytes) || bytes < 0) throw error('The source byte count is invalid.');
+  const preflight = { bytes, used, capacity, checkedAt: new Date().toISOString() };
+  if (bytes > capacity - used) throw Object.assign(error(`Need ${bytes} bytes, but only ${capacity - used} bytes remain; no transfer was submitted.`), { capacityPreflight: preflight });
+  return preflight;
+}
+
 export async function snapshotShare(run, url) {
   const files = [], queue = [{ fid: '0', path: '', depth: 0 }], seen = new Set();
   while (queue.length) {
@@ -151,14 +180,14 @@ export async function snapshotShare(run, url) {
       for (const child of children) {
         if (!child.filename || !child.fid || !['0', '1'].includes(child.file_type) || child.filename.includes('/')) throw new Error('Unexpected share file metadata.');
         const path = folder.path ? `${folder.path}/${child.filename}` : child.filename;
-        files.push({ path, type: child.file_type, size: Number(child.size) || 0 });
+        files.push({ path, type: child.file_type, size: child.file_type === '1' ? fileBytes(child.size) : 0 });
         if (child.file_type === '0') queue.push({ fid: child.fid, path, depth: folder.depth + 1 });
       }
       if (children.length < 100) break;
       if (++page > 20) throw new Error('Share has too many pages for this pilot.');
     }
   }
-  if (!files.some((file) => file.type === '1' && file.size > 0)) throw new Error('Share has no nonempty files.');
+  if (sumFileBytes(files) === 0) throw new Error('Share has no nonempty files.');
   return files.sort((a, b) => a.path.localeCompare(b.path));
 }
 
@@ -166,7 +195,7 @@ export function validateFileTrees(actual, expected) {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error('Transferred file names, sizes or directory structure differ from the source.');
 }
 
-async function transferOne(item, game, entry, state, quark, statePath) {
+export async function transferOne(item, game, entry, state, quark, statePath) {
   const run = async (args) => (await quark.runQuark(args, quark.options)).result;
   if (entry.pending) throw new Error(`${item.title}: previous ${entry.pending} outcome is unknown; inspect it before resubmitting.`);
   if (!entry.sourceFingerprint && !entry.transfer) {
@@ -191,6 +220,19 @@ async function transferOne(item, game, entry, state, quark, statePath) {
     await saveJson(statePath, state);
   }
   if (!entry.transfer) {
+    const currentSourceFiles = await snapshotShare(run, entry.sourceUrl);
+    validateFileTrees(currentSourceFiles, entry.sourceFiles);
+    const userInfo = await run(['get-user-info']);
+    try {
+      entry.capacityPreflight = capacityPreflight(userInfo, sumFileBytes(currentSourceFiles));
+    } catch (error) {
+      if (error.capacityPreflight) {
+        entry.capacityPreflight = error.capacityPreflight;
+        await saveJson(statePath, state);
+      }
+      throw error;
+    }
+    await saveJson(statePath, state);
     entry.pending = 'transfer';
     await saveJson(statePath, state);
     try {
@@ -225,7 +267,7 @@ async function transferOne(item, game, entry, state, quark, statePath) {
     entry.verification = detail;
     entry.verified = new Date().toISOString();
     entry.status = 'verified';
-    const bytes = entry.verifiedFiles.filter((file) => file.type === '1').reduce((sum, file) => sum + file.size, 0);
+    const bytes = sumFileBytes(entry.verifiedFiles);
     download.size = `约 ${(bytes / 1_000_000_000).toFixed(1)} GB`;
     entry.download = download;
     await saveJson(statePath, state);
@@ -240,7 +282,12 @@ async function main() {
   // Serialize local invocations, including account mutations and publication.
   const lockPath = join(workDir, '.lock');
   const lock = await open(lockPath, 'wx').catch(() => { throw new Error(`Importer is already running (or ${relative(root, lockPath)} needs inspection).`); });
+  const transferLockPath = join(root, '.local/imports/.transfer.lock');
+  let transferLock;
   try {
+    if (command === 'transfer') {
+      transferLock = await open(transferLockPath, 'wx').catch(() => { throw new Error('Another batch is transferring (or .local/imports/.transfer.lock needs inspection).'); });
+    }
     const manifest = validateManifest(await readJson(manifestPath));
     const state = await readJson(statePath, { version: 1, games: {} });
     bindBatchState(state, manifest, options);
@@ -303,7 +350,17 @@ async function main() {
         console.log(`${item.title}: ${decision}`);
       }
     }
-  } finally { await lock.close(); await unlink(lockPath); }
+  } finally {
+    try {
+      if (transferLock) {
+        try { await transferLock.close(); }
+        finally { await unlink(transferLockPath); }
+      }
+    } finally {
+      try { await lock.close(); }
+      finally { await unlink(lockPath); }
+    }
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
