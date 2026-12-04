@@ -261,6 +261,16 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-04 — 完成十款游戏的夸克转存与批量入库试点
+
+- 新增十个条目：`cities-skylines-2`、`crusader-kings-3`、`split-fiction`、`no-rest-for-the-wicked`、`adventures-of-elliot`、`new-legend-of-sword-and-fairy`、`civilization-7`、`cronos-the-new-dawn`、`replaced`、`survival-log`；正文重新整理，版本与解压密码按页面实际信息填写，《文明7》明确标注虚拟机运行版本
+- 十款均已通过夸克官方 Skill 转存至用户账号并重新生成永久分享及独立提取码；逐层核对新旧分享的文件名、大小、目录结构，77 个文件合计约 294.94 GB，正文和下载区不挂原分享或原文链接
+- `public/` 新增对应十个目录、39 张 WebP，合计约 4.4 MB；仅选正文内已确认的游戏图片，排除 DLC 宣传封面与推荐位混图，图片宽度不超过 1440px
+- 新增 `scripts/import-games.mjs`、`scripts/import/{collector,quark,render}.mjs`、`pilot-10.json`、`import.test.mjs`、`README.md`：在本机完成采集、草稿、转存、分享、核验及入库；支持缓存和断点继续，来源版本变化、结果不明、原分享上架、手工修改或删除均阻断自动覆盖
+- `.gitignore` 忽略 `.local/`，本地任务状态、HTML 缓存、原始图片与账号操作结果不进公开仓库；`package.json`、`package-lock.json` 增加导入命令、测试命令与本地工具依赖，网站保持纯静态，无新增后端
+- `src/pages/about.astro`：更新获取方式说明，准确反映部分资源经本站账号转存后分享；`docs/import-pilot-10.md` 记录本批新分享清单
+- 验证：导入保护测试通过，`npm run build` 通过，共 27 页；原有条目与《战神4》的下架状态保留。未下载或运行游戏本体，文件核验只涉及云端清单
+
 ### 2026-12-04 — 修复手机详情页返回入口间距
 
 - `src/styles/global.css`：容器左右留白与详情页上下留白改用独立的逻辑属性，避免手机端 `.wrap` 把详情页顶部间距清零；桌面详情页也与导航内容恢复对齐

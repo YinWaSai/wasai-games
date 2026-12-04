@@ -7,10 +7,17 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "new": "node scripts/new-game.mjs"
+    "new": "node scripts/new-game.mjs",
+    "import": "node scripts/import-games.mjs",
+    "test:import": "node --test scripts/import/import.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.0",
     "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.3.2",
+    "parse5": "^8.1.1",
+    "sharp": "^0.34.5"
   }
 }
