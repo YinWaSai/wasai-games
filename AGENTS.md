@@ -280,6 +280,17 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 - `src/pages/index.astro`：新增站点定位眉题、资源/标签统计和跳转到全部资源的按钮，数量随内容更新
 - 原因：提升首页第一屏的视觉辨识度和资源浏览效率，同时保持现有搜索、标签筛选及主题切换行为
 
+### 2026-12-04 — 一次新增四个条目
+
+- 新增 `baldurs-gate-3.md`：V4.1.1.7631656 豪华版，预购奖励 + 全 DLC + 修改器，9 张图
+- 新增 `dynasty-warriors-origins.md`：V1.0.1.2Fix，梦幻四英杰 DLC + 金兔马 + 预购特典，含最低/推荐配置对照表，8 张图
+- 新增 `gta5-enhanced.md`：增强版 V1.0.1158.16，光追 / DLSS / 在线模式 / Rockstar 编辑器，7 张图
+- 新增 `hogwarts-legacy.md`：数码豪华版，夜骐坐骑 + 黑魔法套装，含最低配置表，7 张图
+- 四条都带 `unzipPassword: 'laoquzhang.com'`，网盘均为夸克
+- 坑：GTA5 源目录里的 `a614549db5f563542c448e578701b6bc.jpg` 是一张带 **LAOQUZHANG.COM** 水印的定制宣传图（AI 风格的黄车 + 汉服人物），已弃用，改用自带的 `ss_600x338` 截图。以后看到"像主视觉"的图先确认有没有水印
+- GTA5 的截图只有 600×338，比其它条目的 1920×1080 小一圈。`.prose img` 是 `width:auto`，按原尺寸显示不会拉糊，但观感上会小一块
+- 注：2026-12-04 用户自行提交了三个视觉改版（`aae4773` 美化界面、`7f92fe6` 重做品牌标志与首页视觉、`31c19ae` 柔化主视觉背景过渡），首页 hero 已改成左右分栏 + 倾斜卡片堆，`SITE.hero` 多了一个 `action` 字段
+
 ### 2026-12-03 — 新增潜水员戴夫
 
 - 新增 `src/content/games/dave-the-diver.md`：含「丛林」内容包，正文分「白天潜水，晚上开店」「丛林内容包」两节，6 张截图
