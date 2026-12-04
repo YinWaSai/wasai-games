@@ -8,6 +8,7 @@ size: ''
 version: 'Build.17639851'
 updated: 2026-12-04
 featured: false
+draft: true
 badge: '全 DLC'
 cover: '/god-of-war/00-cover.jpg'
 unzipPassword: 'laoquzhang.com'

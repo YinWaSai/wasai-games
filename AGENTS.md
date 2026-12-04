@@ -261,6 +261,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-04 — 下架战神4
+
+- `src/content/games/god-of-war.md`：`featured: false` 下加 `draft: true`
+- 效果：不再生成 `/game/god-of-war/` 页面，首页列表与 sitemap 均不再收录；`.md` 文件保留在仓库，随时去掉 `draft` 即可恢复上架
+- 构建验证：`npm run build` 通过，17 页，路由列表里已无 `god-of-war`
+
 ### 2026-12-03 — 首页 Hero 背景衔接优化
 
 - `src/styles/global.css`：移除 Hero 内被容器边缘截断的装饰光斑，保留全页渐变背景，消除首屏左上角的矩形色差
