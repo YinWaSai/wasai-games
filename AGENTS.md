@@ -277,6 +277,13 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-04 — 网站更名为哇噻游戏库
+
+- `src/config/site.ts`：将统一站名由「哇噻库」改为「哇噻游戏库」，按用户要求同步更新顶栏、页脚、各页面标题、关于页文案与分享元信息
+- `src/styles/global.css`：400px 及以下顶栏将导航移至第二行，避免完整站名挤压导航、导致中文竖排或溢出
+- `AGENTS.md`：记录本次更名；沿用现有配置引用，让全站名称保持一致
+- 验证：仅含本次改动的独立副本 `npm run build` 通过（47 页），生成页面均使用新站名；浏览器检查 320/360/390/401/560/1280px 顶栏，导航文字完整显示
+
 ### 2026-12-04 — 增加联系邮箱与受保护的站长数据后台
 
 - `src/config/site.ts`、`src/components/Footer.astro`、`src/pages/about.astro`：移除页脚「内容维护」「站点地图」链接，加入「站长后台」及联系邮箱 `yif12138@gmail.com`；站点地图文件继续用于搜索引擎

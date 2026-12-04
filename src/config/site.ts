@@ -9,7 +9,7 @@ export const SITE = {
   url: 'https://wasai.dpdns.org',
 
   /** 站名 */
-  name: '哇噻库',
+  name: '哇噻游戏库',
   /** 首页 title 用的一句话定位 */
   tagline: '发现下一款想玩的游戏',
   /** 顶栏缩写 */
