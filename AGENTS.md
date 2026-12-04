@@ -280,6 +280,17 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 - `src/pages/index.astro`：新增站点定位眉题、资源/标签统计和跳转到全部资源的按钮，数量随内容更新
 - 原因：提升首页第一屏的视觉辨识度和资源浏览效率，同时保持现有搜索、标签筛选及主题切换行为
 
+### 2026-12-04 — 再新增六个条目
+
+- 新增 `forza-horizon-5.md`：V1.688.109 全 DLC，墨西哥地图 / 季节变化 / EventLab
+- 新增 `diablo-2-resurrected.md`：V3.3.94995 终极包（重制版 + 毁灭之王 + 术士君临），八职业八人联机，含配置表
+- 新增 `mount-and-blade-2.md`：Build.26566465 全 DLC + 修改器，含沙盒战役 / 经济系统 / 方向性战斗
+- 新增 `resident-evil-requiem.md`：Build.22898177，格蕾斯 + 里昂双主角，拉昆市舞台，含配置表
+- 新增 `final-fantasy-7-remake.md`：V1.007，含尤菲新篇章与 MOD 整合包
+- 新增 `god-of-war.md`：Build.17639851，含 PC 特性（4K / DLSS / Reflex / 21:9）。**这次用户没给夸克链接，`downloads: []`，页面不渲染「获取方式」区块，等补**
+- 封面取舍：地平线5 和骑砍2 的自制封面都带 `LAOQUZHANG.COM` 水印，改用自带的 1920×1080 游戏截图当 cover；暗黑2 的自制封面（AI 风格）没水印，保留
+- 踩坑：用大尺寸截图当 cover 时，headless 截图会因 `loading="lazy"` 先渲染成黑块，等久一点（`--virtual-time-budget` 给到 15s 以上）或加大视口就正常，别误判成图片损坏
+
 ### 2026-12-04 — 一次新增四个条目
 
 - 新增 `baldurs-gate-3.md`：V4.1.1.7631656 豪华版，预购奖励 + 全 DLC + 修改器，9 张图
