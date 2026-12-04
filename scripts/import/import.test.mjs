@@ -3,13 +3,93 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
-import { validateNewShare, validateShareContents, validateFileTrees, publicationDecision, snapshotShare, sourceFingerprint, validateSourceBinding } from '../import-games.mjs';
+import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { join, dirname, basename, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { validateNewShare, validateShareContents, validateFileTrees, publicationDecision, snapshotShare, sourceFingerprint, validateSourceBinding, parseImportArgs, validateManifest, bindBatchState, validateManifestTargets } from '../import-games.mjs';
 import { getTransferredFids, runQuark } from './quark.mjs';
 import { renderGame } from './render.mjs';
+import { collectGame } from './collector.mjs';
 
 const transfer = { code: 0, type: 'result', action: 'saveas', data: { status: 2, save_as: { save_as_top_fids: ['own-file'], to_pdir_fid: 'unrelated-parent' } } };
 const source = { downloads: [{ url: 'https://pan.quark.cn/s/aaa111' }] };
 const editorial = { slug: 'sample-game', title: '示例游戏', summary: '测试简介', tags: ['策略'], platforms: ['Windows'], bodyMarkdown: '## 玩法\n\n人工整理的内容。' };
+
+test('password-protected download pages are diagnosed without submitting or following them', async () => {
+  const articleUrl = 'https://www.gamer520.com/123.html';
+  const goUrl = 'https://www.gamer520.com/go?post_id=123';
+  const protectedUrl = 'https://520.gamers520.com/456.html';
+  const fixtures = new Map([
+    [articleUrl, '<article id="post-123"><h1 class="entry-title">示例游戏|V1.0</h1><div class="entry-content"><p>游戏介绍</p></div><a href="/go?post_id=123">立即获取</a></article>'],
+    [goUrl, `<script>window.location='${protectedUrl}';</script>`],
+    [protectedUrl, '<div class="entry-content"><form class="post-password-form" action="/wp-login.php?action=postpass" method="post"><p>This content is password-protected.</p><input name="post_password" type="password"></form></div><script>window.location="https://520.gamers520.com/789.html";</script>'],
+  ]);
+  const requests = [];
+  const result = await collectGame({ id: '123' }, {
+    delayMs: 0,
+    fetchImpl: async (url, options) => {
+      requests.push(String(url));
+      assert.equal(options.method, undefined);
+      assert.equal(options.body, undefined);
+      assert.ok(fixtures.has(String(url)), `Unexpected request: ${url}`);
+      return new Response(fixtures.get(String(url)), { headers: { 'content-type': 'text/html' } });
+    },
+  });
+  assert.deepEqual(requests, [articleUrl, goUrl, protectedUrl]);
+  assert.deepEqual(result.downloads, []);
+  assert.equal(result.downloadPageUrl, protectedUrl);
+  assert.ok(result.warnings.some((warning) => warning.code === 'PASSWORD_REQUIRED' && warning.url === protectedUrl));
+  assert.ok(result.warnings.some((warning) => warning.code === 'QUARK_SHARE_MISSING'));
+});
+
+test('custom manifests cannot share the pilot state or escape a batch directory', () => {
+  const pilot = parseImportArgs(['status']);
+  const custom = parseImportArgs(['collect', '--manifest', 'scripts/import/hot-20.json', '--batch', 'hot-20']);
+  assert.equal(pilot.batch, 'pilot-10');
+  assert.notEqual(custom.workDir, pilot.workDir);
+  assert.notEqual(custom.statePath, pilot.statePath);
+  assert.throws(() => parseImportArgs(['transfer', '--manifest', 'scripts/import/hot-20.json']), /separate --batch/);
+  assert.throws(() => parseImportArgs(['transfer', '--manifest', 'scripts/import/hot-20.json', '--batch', 'pilot-10']), /separate --batch/);
+  assert.throws(() => parseImportArgs(['transfer', '--batch', '../pilot-10']), /safe lowercase/);
+  assert.throws(() => parseImportArgs(['collect', '--batch', 'con']), /safe lowercase/);
+  assert.throws(() => parseImportArgs(['collect', '--manifest', '../outside.json', '--batch', 'hot-20']), /inside the repository/);
+  assert.throws(() => parseImportArgs(['collect', '--manifest', 'C:\\outside.json', '--batch', 'hot-20']), /repository-relative/);
+});
+
+test('a batch cannot be retargeted to different source IDs or local slugs', () => {
+  const options = parseImportArgs(['--manifest', 'scripts/import/hot-20.json', '--batch', 'hot-20']);
+  const manifest = validateManifest([{ ...editorial, id: '123' }]);
+  const state = { version: 1, games: {} };
+  bindBatchState(state, manifest, options);
+  assert.doesNotThrow(() => bindBatchState(state, [{ ...manifest[0], bodyMarkdown: 'Reviewed text' }], options));
+  assert.throws(() => bindBatchState(state, [{ ...manifest[0], slug: 'other-game' }], options), /IDs or slugs changed/);
+  assert.throws(() => bindBatchState(state, manifest, { ...options, manifestRelative: 'scripts/import/other.json' }), /different manifest/);
+  assert.throws(() => validateManifest([{ ...editorial, id: '123' }, { ...editorial, id: 123, slug: 'other-game' }]), /Duplicate/);
+  const legacyPilot = { version: 1, games: { 123: { slug: editorial.slug, status: 'collected' } } };
+  assert.doesNotThrow(() => bindBatchState(legacyPilot, manifest, parseImportArgs([])));
+});
+
+test('new imports preserve existing or downlisted content before cloud operations', async (t) => {
+  const temporaryRoot = await mkdtemp(join(tmpdir(), 'wasai-import-test-'));
+  t.after(async () => {
+    if (dirname(temporaryRoot) !== resolve(tmpdir()) || !basename(temporaryRoot).startsWith('wasai-import-test-')) throw new Error('Unexpected test cleanup directory.');
+    await rm(temporaryRoot, { recursive: true, force: true });
+  });
+  const targetDirectory = join(temporaryRoot, 'src/content/games');
+  await mkdir(targetDirectory, { recursive: true });
+  const manifest = [{ ...editorial, id: '123' }];
+  const state = { version: 1, games: {} };
+  await assert.doesNotReject(validateManifestTargets(manifest, state, temporaryRoot));
+  const content = '---\ntitle: 示例游戏\ndraft: true\n---\nManual content';
+  await writeFile(join(targetDirectory, 'sample-game.md'), content);
+  await assert.rejects(validateManifestTargets(manifest, state, temporaryRoot), /already exists/);
+  state.games[123] = { slug: 'sample-game', contentHash: createHash('sha256').update(content).digest('hex') };
+  await assert.doesNotReject(validateManifestTargets(manifest, state, temporaryRoot));
+  await writeFile(join(targetDirectory, 'sample-game.md'), content + '\nManual edit');
+  await assert.rejects(validateManifestTargets(manifest, state, temporaryRoot), /edited or deleted manually/);
+  await rm(join(targetDirectory, 'sample-game.md'));
+  await assert.rejects(validateManifestTargets(manifest, state, temporaryRoot), /edited or deleted manually/);
+});
 
 test('publishing requires a completed transfer and a different, valid Quark share', () => {
   assert.throws(() => validateNewShare({ url: source.downloads[0].url }, source, transfer), /source share/);

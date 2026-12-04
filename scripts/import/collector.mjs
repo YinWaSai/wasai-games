@@ -490,6 +490,9 @@ export async function collectGame(input, settings = {}) {
           const downloadContent = entryContent(downloadRoot);
           if (downloadContent) {
             downloadPageUrl = downloadPage.url;
+            if (find(downloadContent, (node) => node.tagName === 'form' && hasClass(node, 'post-password-form'))) {
+              throw new CollectorError('PASSWORD_REQUIRED', 'The download page is password-protected; no password form was submitted.', downloadPage.url);
+            }
             candidates.push(...shareCandidates(downloadContent, downloadPage.url));
             const explicitBadge = find(downloadContent, (node) => hasClass(node, 'bdp-unzip-badge'));
             const passwords = [...passwordValues(explicitBadge, '解压(?:缩)?密码|解压口令'), ...passwordValues(downloadContent, '解压(?:缩)?密码|解压口令')];

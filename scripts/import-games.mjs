@@ -1,16 +1,85 @@
 #!/usr/bin/env node
-/** Local-only, resumable pilot importer. Account credentials never enter Astro. */
-import { readFile, writeFile, mkdir, rename, copyFile, open, unlink } from 'node:fs/promises';
-import { dirname, resolve, join } from 'node:path';
+/** Local-only, resumable batch importer. Account credentials never enter Astro. */
+import { readFile, writeFile, mkdir, rename, copyFile, open, unlink, stat } from 'node:fs/promises';
+import { dirname, resolve, join, relative, isAbsolute, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const workDir = join(root, '.local/imports/pilot-10');
-const statePath = join(workDir, 'state.json');
-const manifestPath = join(root, 'scripts/import/pilot-10.json');
+const defaultManifest = 'scripts/import/pilot-10.json';
+const commands = new Set(['collect', 'prepare', 'transfer', 'publish', 'status']);
+const usage = 'Usage: npm run import -- collect|prepare|transfer|publish|status [--manifest scripts/import/example.json --batch example]';
 const hash = (value) => createHash('sha256').update(value).digest('hex');
+
+export function parseImportArgs(args, repositoryRoot = root) {
+  let command = 'status', commandSeen = false, manifest = defaultManifest, batch = 'pilot-10';
+  const seen = new Set();
+  for (let index = 0; index < args.length; index++) {
+    const value = args[index];
+    if (value === '--manifest' || value === '--batch') {
+      if (seen.has(value) || !args[index + 1] || args[index + 1].startsWith('--')) throw new Error(usage);
+      seen.add(value);
+      if (value === '--manifest') manifest = args[++index];
+      else batch = args[++index];
+    } else if (commands.has(value) && !commandSeen) {
+      command = value; commandSeen = true;
+    } else throw new Error(usage);
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(batch) || batch.length > 64 || /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(batch)) {
+    throw new Error('Batch must be a safe lowercase name, such as hot-20.');
+  }
+  if (isAbsolute(manifest) || win32.isAbsolute(manifest) || !/\.json$/i.test(manifest)) throw new Error('Manifest must be a repository-relative JSON path.');
+  const manifestPath = resolve(repositoryRoot, manifest);
+  const manifestRelative = relative(repositoryRoot, manifestPath).replaceAll('\\', '/');
+  if (!manifestRelative || manifestRelative === '..' || manifestRelative.startsWith('../') || isAbsolute(manifestRelative)) throw new Error('Manifest must stay inside the repository.');
+  const isDefaultManifest = manifestPath === resolve(repositoryRoot, defaultManifest);
+  if (!isDefaultManifest && (!seen.has('--batch') || batch === 'pilot-10')) throw new Error('A custom manifest requires a separate --batch; pilot-10 is reserved for its original manifest.');
+  const workDir = join(repositoryRoot, '.local/imports', batch);
+  return { command, batch, manifestPath, manifestRelative, workDir, statePath: join(workDir, 'state.json'), sessionPath: batch === 'pilot-10' ? join(repositoryRoot, '.local/imports/quark-session.json') : join(workDir, 'quark-session.json') };
+}
+
+export function validateManifest(manifest) {
+  if (!Array.isArray(manifest) || manifest.length === 0) throw new Error('Manifest must contain at least one game.');
+  const ids = new Set(), slugs = new Set();
+  return manifest.map((item) => {
+    const id = String(item?.id ?? '');
+    if (!/^\d+$/.test(id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item?.slug ?? '') || ids.has(id) || slugs.has(item.slug)) throw new Error('Duplicate or invalid game ID/slug.');
+    if (typeof item.title !== 'string' || !item.title.trim()) throw new Error(`Missing title for game ${id}.`);
+    ids.add(id); slugs.add(item.slug);
+    return { ...item, id };
+  });
+}
+
+export function bindBatchState(state, manifest, options) {
+  if (state.version !== 1 || !state.games || typeof state.games !== 'object' || Array.isArray(state.games)) throw new Error('Unexpected import state format.');
+  const manifestFingerprint = hash(JSON.stringify(manifest.map(({ id, slug }) => ({ id, slug })).sort((a, b) => a.id.localeCompare(b.id))));
+  if (state.batch && state.batch !== options.batch) throw new Error('State belongs to a different batch.');
+  if (state.manifestRelative && state.manifestRelative !== options.manifestRelative) throw new Error('Batch is already bound to a different manifest.');
+  if (state.manifestFingerprint && state.manifestFingerprint !== manifestFingerprint) throw new Error('Batch game IDs or slugs changed; use a new reviewed batch.');
+  // Only the original pilot may adopt legacy state lacking batch metadata.
+  if (!state.manifestFingerprint && Object.keys(state.games).length && options.batch !== 'pilot-10') throw new Error('Unbound existing state requires inspection before this batch can continue.');
+  const byId = new Map(manifest.map((item) => [item.id, item]));
+  for (const [id, entry] of Object.entries(state.games)) {
+    if (!byId.has(id) || entry.slug !== byId.get(id).slug) throw new Error('State game IDs or target slugs do not match the manifest.');
+  }
+  Object.assign(state, { batch: options.batch, manifestRelative: options.manifestRelative, manifestFingerprint });
+}
+
+export async function validateManifestTargets(manifest, state, repositoryRoot = root) {
+  for (const item of manifest) {
+    const entry = state.games[item.id];
+    let existing = null;
+    try { existing = await readFile(join(repositoryRoot, 'src/content/games', `${item.slug}.md`), 'utf8'); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; }
+    if (existing !== null && !entry?.contentHash) throw new Error(`${item.slug}: local content already exists; refusing a new import over it.`);
+    if (entry?.contentHash && (existing === null || hash(existing) !== entry.contentHash)) throw new Error(`${item.slug}: previously published content was edited or deleted manually; refusing to overwrite or restore it.`);
+    if (!entry?.contentHash) {
+      const assetDirectoryExists = await stat(join(repositoryRoot, 'public', item.slug)).then(() => true, (error) => { if (error.code === 'ENOENT') return false; throw error; });
+      if (assetDirectoryExists) throw new Error(`${item.slug}: public asset directory already exists; inspect the target before importing.`);
+    }
+  }
+}
 
 export async function readJson(path, fallback) {
   try { return JSON.parse(await readFile(path, 'utf8')); }
@@ -97,7 +166,7 @@ export function validateFileTrees(actual, expected) {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error('Transferred file names, sizes or directory structure differ from the source.');
 }
 
-async function transferOne(item, game, entry, state, quark) {
+async function transferOne(item, game, entry, state, quark, statePath) {
   const run = async (args) => (await quark.runQuark(args, quark.options)).result;
   if (entry.pending) throw new Error(`${item.title}: previous ${entry.pending} outcome is unknown; inspect it before resubmitting.`);
   if (!entry.sourceFingerprint && !entry.transfer) {
@@ -165,24 +234,21 @@ async function transferOne(item, game, entry, state, quark) {
 }
 
 async function main() {
-  const command = process.argv[2] || 'status';
-  if (!['collect', 'prepare', 'transfer', 'publish', 'status'].includes(command)) throw new Error('Usage: npm run import -- collect|prepare|transfer|publish|status');
+  const options = parseImportArgs(process.argv.slice(2));
+  const { command, workDir, statePath, manifestPath } = options;
   await mkdir(workDir, { recursive: true });
   // Serialize local invocations, including account mutations and publication.
   const lockPath = join(workDir, '.lock');
-  const lock = await open(lockPath, 'wx').catch(() => { throw new Error('Importer is already running (or a stale .local/imports/pilot-10/.lock needs inspection).'); });
+  const lock = await open(lockPath, 'wx').catch(() => { throw new Error(`Importer is already running (or ${relative(root, lockPath)} needs inspection).`); });
   try {
-    const manifest = await readJson(manifestPath);
+    const manifest = validateManifest(await readJson(manifestPath));
     const state = await readJson(statePath, { version: 1, games: {} });
-    const ids = new Set(), slugs = new Set();
-    for (const item of manifest) {
-      if (!/^\d+$/.test(item.id) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) || ids.has(item.id) || slugs.has(item.slug)) throw new Error('Duplicate or invalid game ID/slug.');
-      ids.add(item.id); slugs.add(item.slug);
-    }
+    bindBatchState(state, manifest, options);
+    if (command !== 'status') await validateManifestTargets(manifest, state);
     let quark;
     if (command === 'transfer') {
       const module = await import('./import/quark.mjs');
-      const session = await readJson(join(root, '.local/imports/quark-session.json'));
+      const session = await readJson(options.sessionPath);
       quark = { ...module, options: { cliPath: process.env.QUARK_CLI_PATH || join(homedir(), '.codex/skills/quarkclouddrive/scripts/quark-drive.cjs'), sessionInput: session.sessionInput, sessionId: session.sessionId, logDir: join(workDir, 'quark-results'), onNotice: (notice) => console.log(`\n${notice}\n`) } };
     }
     for (const item of manifest) {
@@ -208,7 +274,7 @@ async function main() {
         await saveJson(statePath, state);
         console.log(`${item.title}: prepared`);
       }
-      if (command === 'transfer') await transferOne(item, game, entry, state, quark);
+      if (command === 'transfer') await transferOne(item, game, entry, state, quark, statePath);
       if (command === 'publish') {
         if (!entry.verified || !entry.verification) throw new Error(`${item.title}: share must be verified before publication.`);
         validateSourceBinding(entry, game);

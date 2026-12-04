@@ -1,0 +1,57 @@
+/**
+ * 首页热门推荐顺序，由编辑维护，不代表实时访问量或在线人数。
+ * 将条目 slug 往前移即可提高位置；配置不会让草稿或未入库的条目上架。
+ * 未列出的条目排在后面，再按更新时间、中文标题和 slug 排序。
+ */
+export const POPULARITY = {
+  order: [
+    'elden-ring',
+    'baldurs-gate-3',
+    'cyberpunk-2077',
+    'rdr2',
+    'clair-obscur-expedition-33',
+    'gta5-enhanced',
+    'kingdom-come-deliverance-2',
+    'sekiro',
+    'ghost-of-tsushima',
+    'terraria',
+    'palworld',
+    'hollow-knight-silksong',
+    'split-fiction',
+    'hades-2',
+    'resident-evil-4-remake',
+    'resident-evil-village',
+    'monster-hunter-world',
+    'marvels-spider-man-2',
+    'forza-horizon-5',
+    'forza-horizon-4',
+    'titanfall-2',
+    'elden-ring-nightreign',
+    'dead-cells',
+    'hogwarts-legacy',
+    'final-fantasy-7-rebirth',
+    'the-last-of-us-part-2-remastered',
+    'red-dead-redemption',
+    'god-of-war',
+    'resident-evil-requiem',
+    'mount-and-blade-2',
+    'diablo-2-resurrected',
+    'no-rest-for-the-wicked',
+    'dave-the-diver',
+    'dynasty-warriors-origins',
+    'final-fantasy-7-remake',
+    'civilization-7',
+    'crusader-kings-3',
+    'cities-skylines-2',
+    'cronos-the-new-dawn',
+    'replaced',
+    'new-legend-of-sword-and-fairy',
+    'adventures-of-elliot',
+    'survival-log',
+    'gta6',
+  ],
+  /** 精选区使用热门顺序中的前几款，避免再维护一套独立顺序。 */
+  featuredCount: 6,
+  /** Hero 只从有封面的已上架条目中选取。 */
+  showcaseCount: 3,
+} as const;
