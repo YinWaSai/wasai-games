@@ -11,6 +11,7 @@ const links = SITE.footer.links;
     <div class="footer-links">
       <a href={SITE.url} target="_blank" rel="noopener">{SITE.url.replace(/^https?:\/\//, '')}</a>
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      {SITE.email && <a href={`mailto:${SITE.email}`}>联系站长：{SITE.email}</a>}
     </div>
   </div>
 </footer>

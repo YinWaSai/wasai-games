@@ -26,13 +26,13 @@
 | 框架 | Astro | 5.x（`src/content.config.ts` + `glob()` loader，**不是** Astro 4 的 `src/content/config.ts` + `type: content`） |
 | 内容 | Markdown + Zod schema | — |
 | 样式 | 原生 CSS + CSS 变量，无 Tailwind | — |
-| 运行时 | 无后端、无数据库、无 SSR | — |
+| 运行时 | 内容页面静态生成；站长统计使用 Pages Functions + D1，无 SSR | — |
 | 构建 | Node 22（见 `.nvmrc`） | 低于 18.17 会构建失败 |
 | 托管 | Cloudflare Pages | 构建命令 `npm run build`，输出 `dist` |
 
-**架构铁律：不要引入后端。** 没有数据库、没有 API、没有 SSR。所有动态感的东西都用客户端 JS 在静态 HTML 上实现（搜索、筛选、主题切换、复制提取码、评论 iframe）。
+**内容架构铁律：不要为游戏内容引入后端或 SSR。** 搜索、筛选、主题切换、复制提取码、评论 iframe 都用客户端 JS 在静态 HTML 上实现。
 
-**唯一例外**：`functions/manage/_middleware.js` 是一个 Pages Function，只负责给 `/manage` 加 HTTP Basic Auth。它作用域被限制在 `/manage` 子树，**不影响普通页面的请求**——普通页面仍然由静态资源直接返回，不消耗函数额度。不要往 `functions/` 里加别的东西。
+**用户于 2026-12-04 明确授权的例外**：站长后台可使用 Cloudflare D1 与少量统计接口，保存匿名访问与下载按钮点击；`/manage` 及其统计查询仍使用现有 `MANAGE_USER` / `MANAGE_PASS` 验证。`public/_routes.json` 将函数限定为 `/manage`、`/manage/*`、`/api/events`，普通内容页面仍由静态资源直接返回。不要将此例外扩展为内容数据库或其它业务后端。
 
 ---
 
@@ -60,7 +60,11 @@ npm run new       # 交互式生成一个新条目的 .md 骨架
 ├── public/favicon.svg
 ├── scripts/new-game.mjs         交互式新建条目
 ├── functions/
-│   └── manage/_middleware.js    /manage 的 Basic Auth 中间件（唯一一处服务端代码）
+│   ├── manage/_middleware.js    /manage 的 Basic Auth 中间件
+│   ├── manage/api/stats.js      验证后的站长统计查询
+│   ├── api/events.js            匿名访问与下载点击采集
+│   └── _lib/                   统计与公开评论读取辅助模块
+├── migrations/0001_analytics.sql  统计 D1 schema 与明细保留策略
 └── src/
     ├── config/
     │   ├── site.ts              ★ 站点全局配置（改文案/域名/导航/评论都在这）
@@ -77,7 +81,7 @@ npm run new       # 交互式生成一个新条目的 .md 骨架
     ├── pages/
     │   ├── index.astro          首页：搜索 + 标签筛选（纯 DOM 过滤）
     │   ├── game/[slug].astro    条目详情页：元信息 + 下载列表 + 正文 + 评论
-    │   ├── manage.astro         维护面板（noindex，不进 sitemap）
+    │   ├── manage.astro         站长数据后台（noindex，不进 sitemap）
     │   ├── about.astro          关于页（静态文案，手改）
     │   └── 404.astro
     └── styles/global.css        ★ 全站样式 + 深浅色变量
@@ -249,7 +253,7 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 ---
 
-## 10. 访问控制（/manage）
+## 10. 站长后台与访问控制（/manage）
 
 `/manage` 用 HTTP Basic Auth 保护，实现是 `functions/manage/_middleware.js`。
 
@@ -257,6 +261,14 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 - **凭据缺失时返回 503 拒绝访问**，不会退化成公开。这是刻意设计的 fail-closed，别改成 fail-open
 - 密码建议只用英文数字，避免 Basic Auth 的编码歧义
 - 比较用了常数时间算法，别简化成 `===`
+- 后台沿用原内容维护的账号密码；不再提供手工编辑/删除入口，内容修改交给 AI 在仓库完成
+- 生产环境绑定 D1 `ANALYTICS_DB` → `wasai-games-analytics`，初始表结构见 `migrations/0001_analytics.sql`；不把凭据写入仓库
+- 页面访问与下载按钮点击从接入后累计；UV 按匿名浏览器标识去重，下载点击不等于网盘下载完成。报表支持今日、7/30/90 天，统一北京时间，原始明细自动保留 120 天
+- 匿名浏览器标识经服务端 HMAC 后保存；不保存 IP、完整 User-Agent 或 URL 查询参数；仅正式域名采集，后台、404、本地和预览页不采集，遵从浏览器 DNT/GPC
+- 评论经 GitHub 公开只读 REST 接口读取，包含回复，缓存 5 分钟，无需额外令牌；上游不可用时显示不可用，不能假装是 0
+- Cloudflare Pages「出故障时自动打开/关闭」必须设为 **Fail closed**，防止函数免费额度耗尽时将后台静态文件公开
+- `npm run build` 会把生成的后台 HTML 从 `dist/manage` 移入忽略的 `functions/_generated/admin-html.js`，由已认证的 `functions/manage/index.js` 返回；不得将后台 HTML 重新作为公开静态资产发布（编码路径可能绕过资产路由）
+- `npm run test:analytics` 验证统计与认证（本地测试需要 Node ≥ 22.13）；`npm run build` 仍为每次改动必做检查
 - 中间件只拦 `/manage` 前缀，其它路径直接 `next()` 放行
 - 本地 `astro preview` **不会**执行 Functions，想看效果要用 `npx wrangler pages dev dist`
 - 想升级成正规身份管理（邮箱一次性验证码、Google/GitHub SSO、按人授权、访问日志），用 Cloudflare Zero Trust 的 Access，给路径 `/manage*` 建一条策略即可，免费额度 50 个用户
@@ -264,6 +276,17 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 ## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-04 — 增加联系邮箱与受保护的站长数据后台
+
+- `src/config/site.ts`、`src/components/Footer.astro`、`src/pages/about.astro`：移除页脚「内容维护」「站点地图」链接，加入「站长后台」及联系邮箱 `yif12138@gmail.com`；站点地图文件继续用于搜索引擎
+- `src/pages/manage.astro`、`src/scripts/manage.ts`：原手工维护面板改为站长统计，展示 PV、期间去重 UV、下载点击、趋势、热门页面、下载排行、来源、设备与最近评论，支持今日及 7/30/90 天；出错与空数据明确区分，手机和深浅主题可用
+- `src/components/Analytics.astro`、`src/scripts/analytics.ts`、`src/layouts/Base.astro`、`src/pages/game/[slug].astro`、`src/config/analytics.js`：接入正式页面的匿名浏览及下载按钮点击，保持正常跳转，仅记录路径、来源域名和设备类别，遵从 DNT/GPC
+- `functions/{api/events.js,manage/api/stats.js,_lib/analytics.js,_lib/comments.js}`、`migrations/0001_analytics.sql`、`public/_routes.json`：按用户明确确认的统计例外增加 D1 与少量接口，游戏页面继续静态分发；明细保留 120 天，评论免令牌只读获取并缓存
+- `functions/manage/_middleware.js`：后台及统计查询继续沿用现有账号密码、无缓存与 noindex；修复中文 Basic Auth realm 的 Headers 编码异常。Cloudflare 生产环境已建立统计 D1 绑定，并将函数故障策略改为 Fail closed
+- `scripts/analytics/analytics.test.mjs`、`package.json`：增加真实 SQLite 统计、事件校验、幂等、UV、时区、保留策略、评论与认证测试；内容维护交由 AI 在仓库执行
+- `scripts/build-admin.mjs`、`functions/manage/index.js`、`.gitignore`：构建后将后台 HTML 移出公开资产，仅在认证成功后返回，阻断编码路径绕过；`src/pages/404.astro` 禁止索引与统计，避免已下架及不存在的游戏被误计 PV
+- 验证：12 项统计/认证测试通过；仅含本次改动的独立副本 `npm run build` 通过（47 页），Wrangler 函数编译及本地真实 D1 端到端验证通过；320/390/1280px 布局、空数据、错误重试与评论文本安全检查通过。`package-lock.json` 增加官方 Wrangler 开发工具依赖，既有依赖版本未变
 
 ### 2026-12-04 — 记录修改后自动推送部署规则
 

@@ -25,7 +25,9 @@ import { SITE } from '../config/site';
       </ul>
 
       <h2>技术说明</h2>
-      <p>本站是纯静态站点，由 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 在构建时生成 HTML，托管于 Cloudflare 的免费额度。没有数据库，没有后端服务器，页面在 CDN 边缘直接返回。</p>
+      <p>游戏页面由 <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> 在构建时生成 HTML，通过 Cloudflare CDN 提供访问。站点记录匿名浏览量和下载按钮点击，用于了解资源的浏览情况，不保存 IP 地址，也不读取网盘内的下载活动。</p>
+
+      {SITE.email && <><h2>联系站长</h2><p>链接失效、内容建议或下架请求，请联系 <a href={`mailto:${SITE.email}`}>{SITE.email}</a>。</p></>}
 
       <h2>免责声明</h2>
       <p>本站页面提供游戏信息与获取链接，文件由对应网盘或官方渠道提供。下载、安装与使用产生的后果由用户自行承担，请遵守相应软件的授权协议与所在地法律法规。若权利方认为某条链接不当，可通过站点邮箱联系下架。</p>

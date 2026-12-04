@@ -3,424 +3,238 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 
-const games = await getCollection('games');
-const { owner, name, branch } = SITE.repo;
-
-const repoUrl = `https://github.com/${owner}/${name}`;
-const newUrl = `${repoUrl}/new/${branch}/src/content/games`;
-const discussionsUrl = `${repoUrl}/discussions`;
-
-const RULES = [
-  { key: 'summary', label: '简介' },
-  { key: 'tags', label: '标签' },
-  { key: 'downloads', label: '下载链接' },
-  { key: 'body', label: '正文' },
-  { key: 'meta', label: '版本信息' },
-  { key: 'cover', label: '封面' },
-  { key: 'updated', label: '更新日期' },
-] as const;
-
-const rows = games
-  .map((g) => {
-    const d = g.data;
-    const bodyLength = (g.body ?? '').replace(/\s+/g, '').length;
-    const flags: Record<string, boolean> = {
-      summary: d.summary.trim().length >= 10,
-      tags: d.tags.length > 0,
-      downloads: d.downloads.length > 0,
-      body: bodyLength >= 200,
-      meta: Boolean(d.version && d.size),
-      cover: Boolean(d.cover),
-      updated: Boolean(d.updated),
-    };
-    const missing = RULES.filter((r) => !flags[r.key]).map((r) => r.label);
-    return {
-      id: g.id,
-      title: d.title,
-      tags: d.tags,
-      updated: d.updated,
-      bodyLength,
-      draft: Boolean(d.draft),
-      score: RULES.length - missing.length,
-      total: RULES.length,
-      missing,
-    };
-  })
-  .sort(
-    (a, b) =>
-      Number(a.draft) - Number(b.draft) ||
-      a.score - b.score ||
-      a.title.localeCompare(b.title, 'zh-CN')
-  );
-
-const totalGames = rows.length;
-const avgScore = totalGames ? (rows.reduce((s, r) => s + r.score, 0) / totalGames).toFixed(1) : '0';
-const needWork = rows.filter((r) => r.score < r.total).length;
-const noDownload = rows.filter((r) => r.missing.includes('下载链接')).length;
-const noCover = rows.filter((r) => r.missing.includes('封面')).length;
-const draftCount = rows.filter((r) => r.draft).length;
-
-const fmt = (d?: Date) =>
-  d ? d.toLocaleDateString('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit' }) : '—';
+const games = await getCollection('games', ({ data }) => !data.draft);
+const titles = Object.fromEntries(games.map((game) => [game.id, game.data.title]));
+const discussionsUrl = `https://github.com/${SITE.repo.owner}/${SITE.repo.name}/discussions`;
 ---
 
-<Base title={`内容维护 · ${SITE.name}`} noindex>
-  <div class="wrap detail">
-    <h1>内容维护</h1>
-    <p class="lead">
-      这一页只在本地/线上给你自己用，已设为 <code>noindex</code>，不会进搜索引擎和站点地图。
-      所有条目按「完整度」从低到高排，缺什么一眼能看到。
-    </p>
+<Base title={`站长后台 · ${SITE.name}`} noindex>
+  <div class="wrap detail dashboard" data-dashboard data-game-titles={JSON.stringify(titles)}>
+    <div class="dashboard-heading">
+      <div>
+        <p class="dashboard-eyebrow">{SITE.shortName} · 数据概览</p>
+        <h1>站长后台</h1>
+        <p class="dashboard-lead">看看大家在逛什么、喜欢什么，也别错过新留言。</p>
+      </div>
+      <a class="btn btn-ghost" href="/">回到网站 <span aria-hidden="true">↗</span></a>
+    </div>
 
-    <div class="stats">
-      <div class="stat">
-        <b>{totalGames}</b>
-        <span>条目总数</span>
+    <div class="dashboard-toolbar">
+      <div class="dashboard-period">
+        <label for="stats-period">统计范围</label>
+        <select id="stats-period">
+          <option value="1">今日</option>
+          <option value="7" selected>最近 7 天</option>
+          <option value="30">最近 30 天</option>
+          <option value="90">最近 90 天</option>
+        </select>
+        <span id="stats-dates">按北京时间统计</span>
       </div>
-      <div class="stat">
-        <b>{avgScore}<small>/{RULES.length}</small></b>
-        <span>平均完整度</span>
+      <button class="btn btn-ghost" type="button" id="stats-refresh">刷新数据</button>
+    </div>
+
+    <p class="dashboard-status" id="stats-status" role="status" aria-live="polite">正在读取数据…</p>
+    <div class="dashboard-error" id="stats-error" role="alert" hidden>
+      <strong>暂时没能读取数据</strong>
+      <p id="stats-error-text"></p>
+      <button class="btn btn-ghost" type="button" id="stats-retry">重新读取</button>
+    </div>
+
+    <div class="dashboard-metrics" aria-label="核心指标" id="stats-metrics" aria-busy="true">
+      <div class="dashboard-metric">
+        <span>页面浏览 <small>PV</small></span>
+        <strong id="metric-pageviews">—</strong>
+        <p>页面被打开的次数</p>
       </div>
-      <div class="stat warn">
-        <b>{needWork}</b>
-        <span>有待补全</span>
+      <div class="dashboard-metric">
+        <span>独立访客 <small>UV</small></span>
+        <strong id="metric-visitors">—</strong>
+        <p>所选期间去重，按浏览器估计</p>
       </div>
-      <div class="stat warn">
-        <b>{noDownload}</b>
-        <span>缺下载链接</span>
+      <div class="dashboard-metric">
+        <span>下载点击</span>
+        <strong id="metric-downloads">—</strong>
+        <p>获取链接的点击次数</p>
       </div>
-      <div class="stat">
-        <b>{noCover}</b>
-        <span>用色块占位</span>
-      </div>
-      <div class="stat">
-        <b>{draftCount}</b>
-        <span>已下架</span>
+      <div class="dashboard-metric">
+        <span>评论总数 <small>全部时间</small></span>
+        <strong id="metric-comments">—</strong>
+        <p id="metric-comments-note">包含回复</p>
       </div>
     </div>
 
-    <div class="actions">
-      <a class="btn" href={newUrl} target="_blank" rel="noopener">新建条目</a>
-      <a class="btn btn-ghost" href={repoUrl} target="_blank" rel="noopener">打开仓库</a>
-      <a class="btn btn-ghost" href={discussionsUrl} target="_blank" rel="noopener">评论管理</a>
-      <a class="btn btn-ghost" href="/">回到首页</a>
-    </div>
+    <div id="stats-content" hidden>
+      <section class="dashboard-panel dashboard-trend" aria-labelledby="trend-heading">
+        <div class="dashboard-panel-heading">
+          <div><h2 id="trend-heading">访问与下载趋势</h2><p>每天的浏览热度与获取意愿</p></div>
+          <div class="dashboard-legend"><span class="legend-views">页面浏览</span><span class="legend-downloads">下载点击</span></div>
+        </div>
+        <div id="stats-chart" class="dashboard-chart"></div>
+        <details class="dashboard-daily">
+          <summary>查看每日明细</summary>
+          <div class="dashboard-table-scroll"><table>
+            <caption class="dashboard-sr-only">每日访问与下载数据</caption>
+            <thead><tr><th scope="col">日期</th><th scope="col">浏览</th><th scope="col">访客</th><th scope="col">下载点击</th></tr></thead>
+            <tbody id="stats-daily"></tbody>
+          </table></div>
+        </details>
+      </section>
 
-    <div class="tbl-wrap">
-      <table class="tbl">
-        <thead>
-          <tr>
-            <th class="c-score">完整度</th>
-            <th class="c-title">标题</th>
-            <th class="c-missing">缺什么</th>
-            <th class="c-date">更新</th>
-            <th class="c-act">操作</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr>
-              <td class="c-score">
-                <span class:list={['score', r.score === r.total ? 'full' : r.score >= 5 ? 'mid' : 'low']}>
-                  {r.score}/{r.total}
-                </span>
-              </td>
-              <td class="c-title">
-                {r.draft ? (
-                  <span class="t-title muted">{r.title}</span>
-                ) : (
-                  <a class="t-title" href={`/game/${r.id}/`}>{r.title}</a>
-                )}
-                {r.draft && <span class="badge-draft">已下架</span>}
-                <span class="t-slug">{r.id}.md</span>
-              </td>
-              <td class="c-missing">
-                {r.missing.length === 0 ? (
-                  <span class="ok">齐了</span>
-                ) : (
-                  <span class="miss">{r.missing.map((m) => <i>{m}</i>)}</span>
-                )}
-              </td>
-              <td class="c-date">{fmt(r.updated)}</td>
-              <td class="c-act">
-                <a href={`${repoUrl}/edit/${branch}/src/content/games/${r.id}.md`} target="_blank" rel="noopener">编辑</a>
-                {!r.draft && <a href={`/game/${r.id}/`} target="_blank" rel="noopener">查看</a>}
-                <a class="danger" href={`${repoUrl}/delete/${branch}/src/content/games/${r.id}.md`} target="_blank" rel="noopener">删除</a>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+      <div class="dashboard-grid">
+        <section class="dashboard-panel" aria-labelledby="pages-heading">
+          <div class="dashboard-panel-heading"><div><h2 id="pages-heading">热门页面</h2><p>哪些内容吸引了更多目光</p></div><span class="dashboard-tag">按浏览排序</span></div>
+          <div class="dashboard-table-scroll"><table>
+            <caption class="dashboard-sr-only">热门页面排行</caption>
+            <thead><tr><th scope="col">页面</th><th scope="col">浏览</th><th scope="col">访客</th></tr></thead>
+            <tbody id="stats-pages"></tbody>
+          </table></div>
+        </section>
+        <section class="dashboard-panel" aria-labelledby="downloads-heading">
+          <div class="dashboard-panel-heading"><div><h2 id="downloads-heading">下载点击排行</h2><p>大家更想玩哪一款</p></div><span class="dashboard-tag">按点击排序</span></div>
+          <div class="dashboard-table-scroll"><table>
+            <caption class="dashboard-sr-only">各游戏的获取链接点击次数</caption>
+            <thead><tr><th scope="col">游戏</th><th scope="col">点击</th></tr></thead>
+            <tbody id="stats-downloads"></tbody>
+          </table></div>
+        </section>
+        <section class="dashboard-panel" aria-labelledby="referrers-heading">
+          <div class="dashboard-panel-heading"><div><h2 id="referrers-heading">访问来源</h2><p>访客从哪里发现本站</p></div></div>
+          <div class="dashboard-table-scroll"><table>
+            <caption class="dashboard-sr-only">按来源域名统计的页面浏览次数</caption>
+            <thead><tr><th scope="col">来源</th><th scope="col">浏览</th></tr></thead>
+            <tbody id="stats-referrers"></tbody>
+          </table></div>
+        </section>
+        <section class="dashboard-panel" aria-labelledby="devices-heading">
+          <div class="dashboard-panel-heading"><div><h2 id="devices-heading">访问设备</h2><p>看看大家习惯用什么浏览</p></div></div>
+          <div id="stats-devices" class="dashboard-devices"></div>
+        </section>
+      </div>
 
-    <div class="tips">
-      <h2>怎么改</h2>
-      <ol>
-        <li>点某一行的「编辑」，直接在 GitHub 网页上改 Markdown，提交后 Cloudflare 会自动重新构建（约 2 分钟）。</li>
-        <li>「删除」会跳到 GitHub 的删文件页，确认提交后文件从仓库移除，页面也随之消失。<b>这个操作不可撤销</b>（除非回滚提交）。</li>
-        <li>只想暂时不让人看到、又想留着文案：在 frontmatter 里加一行 <code>draft: true</code>，页面会 404、从首页和下架列表外全部消失，改回 <code>false</code> 就恢复。</li>
-        <li>新增条目点上面的「新建条目」，文件名就是 URL：<code>hollow-knight.md</code> → <code>/game/hollow-knight/</code>。</li>
-        <li>网盘 key 写在 <code>src/config/netdisks.ts</code>，游戏里用 <code>disk: baidu</code> 引用。</li>
-        <li>每一项的具体字段说明见仓库根目录的 <code>AGENTS.md</code>。</li>
-      </ol>
+      <section class="dashboard-panel dashboard-comments" aria-labelledby="comments-heading">
+        <div class="dashboard-panel-heading"><div><h2 id="comments-heading">最近评论</h2><p id="stats-comments-description">全部时间的最新留言与回复</p></div><a class="dashboard-text-link" href={discussionsUrl} target="_blank" rel="noopener noreferrer">管理评论 <span aria-hidden="true">↗</span></a></div>
+        <p id="stats-comments-status" class="dashboard-empty" hidden></p>
+        <ul id="stats-comments" class="dashboard-comment-list"></ul>
+      </section>
+
+      <p class="dashboard-footnote" id="stats-tracking"></p>
+      <p class="dashboard-footnote">下载数据记录获取链接的点击，不代表文件已下载完成。访客数会受到浏览器隐私设置、清理存储及拦截工具影响。</p>
     </div>
+    <noscript><p class="dashboard-error">请启用 JavaScript，以读取后台统计数据。</p></noscript>
   </div>
 </Base>
 
-<style>
-  h1 {
-    margin: 0 0 10px;
-    font-size: 30px;
-    letter-spacing: -0.025em;
-    font-weight: 650;
-  }
+<script>
+  import '../scripts/manage';
+</script>
 
-  .lead {
-    margin: 0 0 26px;
-    color: var(--muted);
-    max-width: 680px;
-    font-size: 14px;
+<style is:global>
+  .dashboard { padding-block: 38px 56px; }
+  .dashboard [hidden] { display: none !important; }
+  .dashboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+  .dashboard-eyebrow { margin: 0 0 7px; color: var(--accent-text); font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+  .dashboard h1 { margin: 0; font-size: clamp(27px, 4vw, 36px); line-height: 1.35; letter-spacing: -.035em; }
+  .dashboard-lead { margin: 9px 0 0; font-size: 14px; color: var(--muted); }
+  .dashboard-heading > .btn { flex-shrink: 0; }
+  .dashboard-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .dashboard-period { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .dashboard-period label { font-size: 13px; font-weight: 600; }
+  .dashboard-period select { font: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 8px 30px 8px 10px; min-height: 40px; cursor: pointer; }
+  .dashboard-period select:focus-visible, .dashboard summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .dashboard-period > span { font-size: 12px; color: var(--muted); }
+  .dashboard button { cursor: pointer; font: inherit; font-size: 13px; }
+  .dashboard button:disabled, .dashboard select:disabled { opacity: .6; cursor: wait; }
+  .dashboard-status { margin: 13px 0 18px; color: var(--muted); font-size: 12px; min-height: 21px; }
+  .dashboard-error { margin: 0 0 20px; padding: 20px; border: 1px solid color-mix(in srgb, var(--status-danger) 45%, var(--border)); border-radius: var(--radius); background: var(--surface); }
+  .dashboard-error strong { color: var(--status-danger); }
+  .dashboard-error p { margin: 6px 0 14px; font-size: 14px; color: var(--muted); }
+  .dashboard-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .dashboard-metric { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-card); }
+  .dashboard-metric > span { font-size: 13px; font-weight: 500; }
+  .dashboard-metric small { margin-left: 4px; font-size: 10px; color: var(--muted); font-weight: 400; }
+  .dashboard-metric strong { display: block; margin: 10px 0 6px; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .dashboard-metric:first-child strong { color: var(--accent-text); }
+  .dashboard-metric p { margin: 0; font-size: 11px; color: var(--muted); }
+  .dashboard-panel { min-width: 0; margin-bottom: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+  .dashboard-panel-heading { padding: 21px 22px 17px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .dashboard-panel h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+  .dashboard-panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+  .dashboard-tag { border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px; font-size: 10px; color: var(--muted); white-space: nowrap; }
+  .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+  .dashboard-table-scroll { overflow-x: auto; }
+  .dashboard table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .dashboard th, .dashboard td { padding: 12px 22px; border-bottom: 1px solid var(--border); text-align: left; }
+  .dashboard th { background: var(--surface-2); color: var(--muted); font-weight: 500; font-size: 11px; white-space: nowrap; }
+  .dashboard td { vertical-align: middle; }
+  .dashboard tr:last-child td { border-bottom: 0; }
+  .dashboard th:not(:first-child), .dashboard td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .dashboard td:first-child { overflow-wrap: anywhere; }
+  .dashboard-page-link { font-weight: 500; }
+  .dashboard-page-link:hover, .dashboard-text-link:hover { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .dashboard-page-path { display: block; color: var(--muted); font-size: 10px; overflow-wrap: anywhere; }
+  .dashboard-empty { margin: 0; color: var(--muted); text-align: center; font-size: 13px; padding: 32px 20px; }
+  .dashboard td.dashboard-empty { text-align: center; padding-block: 32px; }
+  .dashboard-legend { display: flex; gap: 17px; color: var(--muted); font-size: 11px; flex-shrink: 0; }
+  .dashboard-legend span::before { display: inline-block; content: ''; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--accent); }
+  .dashboard-legend .legend-downloads::before { background: var(--accent-2); }
+  .dashboard-chart { padding: 2px 22px 14px; }
+  .dashboard-chart svg { display: block; width: 100%; height: auto; min-height: 160px; max-height: 280px; overflow: visible; }
+  .dashboard-chart .chart-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 5; }
+  .dashboard-chart .chart-label { fill: var(--muted); font-size: 11px; font-family: inherit; }
+  .dashboard-chart .chart-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .dashboard-chart .chart-download-line { stroke: var(--accent-2); stroke-width: 2; }
+  .dashboard-chart .chart-dot { fill: var(--accent); }
+  .dashboard-chart .chart-download-dot { fill: var(--accent-2); }
+  .dashboard-daily { border-top: 1px solid var(--border); }
+  .dashboard-daily summary { padding: 12px 22px; color: var(--accent-text); font-size: 12px; cursor: pointer; }
+  .dashboard-daily .dashboard-table-scroll { max-height: 320px; overflow: auto; }
+  .dashboard-daily thead { position: sticky; top: 0; }
+  .dashboard-devices { padding: 6px 22px 24px; }
+  .dashboard-device { margin: 0 0 18px; }
+  .dashboard-device:last-child { margin-bottom: 0; }
+  .dashboard-device-label { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; margin-bottom: 7px; }
+  .dashboard-device-label small { color: var(--muted); font-size: 11px; margin-left: 6px; }
+  .dashboard-device-track { height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+  .dashboard-device-fill { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+  .dashboard-text-link { font-size: 12px; color: var(--accent-text); white-space: nowrap; }
+  .dashboard-comment-list { list-style: none; margin: 0; padding: 0; }
+  .dashboard-comment { padding: 18px 22px; border-top: 1px solid var(--border); }
+  .dashboard-comment-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+  .dashboard-comment-author { font-size: 12px; font-weight: 600; }
+  .dashboard-comment time { color: var(--muted); font-size: 11px; }
+  .dashboard-comment-body { margin: 9px 0 8px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+  .dashboard-comment-context { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+  .dashboard-footnote { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+  .dashboard-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 900px) {
+    .dashboard-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dashboard-period > span { flex-basis: 100%; }
   }
-
-  .lead code,
-  .tips code {
-    padding: 2px 6px;
-    border-radius: 5px;
-    background: var(--surface-2);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  .stat {
-    padding: 14px 16px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-  }
-
-  .stat b {
-    display: block;
-    font-size: 23px;
-    font-weight: 650;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-  }
-
-  .stat b small {
-    font-size: 13px;
-    font-weight: 400;
-    color: var(--muted);
-  }
-
-  .stat span {
-    display: block;
-    margin-top: 3px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .stat.warn b {
-    color: var(--status-warning);
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-bottom: 26px;
-  }
-
-  .tbl-wrap {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--surface);
-  }
-
-  .tbl {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-    font-size: 13.5px;
-  }
-
-  .tbl th {
-    text-align: left;
-    padding: 10px 14px;
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    background: var(--surface-2);
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
-  }
-
-  .tbl td {
-    padding: 11px 14px;
-    border-bottom: 1px solid var(--border);
-    vertical-align: middle;
-  }
-
-  .tbl tr:last-child td {
-    border-bottom: none;
-  }
-
-  .tbl tbody tr:hover {
-    background: color-mix(in srgb, var(--surface-2) 55%, transparent);
-  }
-
-  .c-score {
-    width: 86px;
-    white-space: nowrap;
-  }
-
-  .score {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-
-  .score.full {
-    color: var(--status-success);
-    border-color: color-mix(in srgb, var(--status-success) 42%, var(--border));
-  }
-
-  .score.mid {
-    color: var(--status-warning);
-    border-color: color-mix(in srgb, var(--status-warning) 42%, var(--border));
-  }
-
-  .score.low {
-    color: var(--status-danger);
-    border-color: color-mix(in srgb, var(--status-danger) 42%, var(--border));
-  }
-
-  .t-title {
-    font-weight: 500;
-  }
-
-  .t-title:hover {
-    color: var(--accent-text);
-  }
-
-  .t-slug {
-    display: block;
-    margin-top: 2px;
-    font-size: 11.5px;
-    color: var(--muted);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-
-  .c-missing {
-    width: 230px;
-  }
-
-  .miss i {
-    display: inline-block;
-    font-style: normal;
-    white-space: nowrap;
-    margin: 2px 4px 2px 0;
-    padding: 1px 7px;
-    border-radius: 5px;
-    font-size: 11.5px;
-    color: var(--status-warning);
-    background: var(--status-warning-surface);
-  }
-
-  .ok {
-    font-size: 12px;
-    color: var(--status-success);
-  }
-
-  .c-date {
-    width: 108px;
-    color: var(--muted);
-    font-size: 12.5px;
-    white-space: nowrap;
-  }
-
-  .c-act {
-    width: 152px;
-    white-space: nowrap;
-  }
-
-  .c-act a {
-    margin-right: 10px;
-    font-size: 12.5px;
-    color: var(--accent-text);
-  }
-
-  .c-act a:last-child {
-    margin-right: 0;
-  }
-
-  .c-act a.danger {
-    color: var(--status-danger);
-  }
-
-  .c-act a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .t-title.muted {
-    color: var(--muted);
-    text-decoration: line-through;
-  }
-
-  .badge-draft {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 7px;
-    border-radius: 5px;
-    font-size: 11px;
-    vertical-align: middle;
-    color: var(--status-danger);
-    background: color-mix(in srgb, var(--status-danger) 13%, transparent);
-  }
-
-  .tips {
-    margin-top: 30px;
-    padding: 20px 22px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    max-width: 760px;
-  }
-
-  .tips h2 {
-    margin: 0 0 10px;
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  .tips ol {
-    margin: 0;
-    padding-left: 20px;
-    color: var(--muted);
-    font-size: 13.5px;
-    line-height: 1.85;
-  }
-
   @media (max-width: 720px) {
-    .tbl-wrap {
-      overflow-x: auto;
-    }
-    .tbl {
-      min-width: 640px;
-    }
+    .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+    .dashboard-panel-heading { padding: 18px 18px 15px; }
+    .dashboard th, .dashboard td { padding-inline: 18px; }
+  }
+  @media (max-width: 560px) {
+    .dashboard { padding-block: 26px 40px; }
+    .dashboard-heading { align-items: flex-start; gap: 14px; margin-bottom: 23px; }
+    .dashboard-heading > .btn { font-size: 11px; padding-inline: 10px; min-height: 38px; }
+    .dashboard-lead { font-size: 12px; max-width: 230px; }
+    .dashboard-eyebrow { font-size: 10px; }
+    .dashboard-toolbar { padding: 12px; align-items: flex-start; gap: 10px; }
+    .dashboard-period { gap: 8px; }
+    .dashboard-period label { font-size: 11px; }
+    .dashboard-period select { padding-inline: 8px; max-width: 125px; }
+    .dashboard-period > span { font-size: 10px; }
+    .dashboard-toolbar > button { flex-shrink: 0; font-size: 11px; padding-inline: 10px; min-height: 40px; }
+    .dashboard-metrics { gap: 10px; }
+    .dashboard-metric { padding: 17px 14px; }
+    .dashboard-metric > span { font-size: 12px; }
+    .dashboard-metric small { display: inline; margin-left: 2px; font-size: 9px; }
+    .dashboard-metric p { font-size: 10px; }
+    .dashboard-trend > .dashboard-panel-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .dashboard-chart { padding: 0 10px 10px; }
+    .dashboard-chart svg { min-height: 130px; }
+    .dashboard-comment { padding-inline: 18px; }
   }
 </style>

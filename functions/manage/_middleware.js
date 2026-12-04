@@ -11,28 +11,30 @@
  * 安全策略：凭据没配置时**拒绝访问**（fail closed），不会退化成公开可读。
  */
 
-const REALM = 'WaSai 内容维护';
+const REALM = 'WaSai Admin';
 
 function unauthorized() {
-  return new Response('需要登录才能访问内容维护页面。', {
+  return new Response('需要登录才能访问站长后台。', {
     status: 401,
     headers: {
       'WWW-Authenticate': `Basic realm="${REALM}", charset="UTF-8"`,
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 }
 
 function notConfigured() {
   return new Response(
-    '维护页尚未配置访问凭据。\n\n请在 Cloudflare Pages → 项目 → 设置 → 变量和机密 中，' +
+    '站长后台尚未配置访问凭据。\n\n请在 Cloudflare Pages → 项目 → 设置 → 变量和机密 中，' +
       '新增 MANAGE_USER 和 MANAGE_PASS 两个变量（Production 环境），然后重新部署。',
     {
       status: 503,
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
         'Cache-Control': 'no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     }
   );
@@ -68,9 +70,14 @@ function safeEqual(a, b) {
 
 export async function onRequest(context) {
   const { request, env, next } = context;
-  const { pathname } = new URL(request.url);
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(request.url).pathname).replace(/\/{2,}/g, '/');
+  } catch {
+    return new Response('Invalid path', { status: 400, headers: { 'Cache-Control': 'no-store' } });
+  }
 
-  if (!pathname.startsWith('/manage')) {
+  if (pathname !== '/manage' && !pathname.startsWith('/manage/')) {
     return next();
   }
 
@@ -89,5 +96,6 @@ export async function onRequest(context) {
   const response = await next();
   const out = new Response(response.body, response);
   out.headers.set('Cache-Control', 'no-store');
+  out.headers.set('X-Robots-Tag', 'noindex, nofollow');
   return out;
 }

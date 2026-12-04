@@ -1,3 +1,5 @@
+import { ANALYTICS } from './analytics.js';
+
 /**
  * 站点全局配置
  * 改这里就能改全站文案、导航、主题，不用动组件代码。
@@ -22,12 +24,12 @@ export const SITE = {
   /** 作者名，用于 about 页与结构化数据 */
   author: '哇噻',
   /** 联系邮箱，留空则不显示 */
-  email: '',
+  email: 'yif12138@gmail.com',
 
   /** GitHub 仓库，维护页的「编辑」「新建」按钮靠它拼链接 */
   repo: {
-    owner: 'YinWaSai',
-    name: 'wasai-games',
+    owner: ANALYTICS.github.owner,
+    name: ANALYTICS.github.name,
     branch: 'main',
   },
 
@@ -38,7 +40,7 @@ export const SITE = {
     repoId: 'R_kgDOWD65Ew',
     /** 讨论分类名与分类 node_id */
     category: 'Announcements',
-    categoryId: 'DIC_kwDOWD65E84DMeVx',
+    categoryId: ANALYTICS.github.categoryId,
     /** 讨论与页面的对应方式：pathname | url | title | og:title */
     mapping: 'pathname' as 'pathname' | 'url' | 'title' | 'og:title',
     /** 是否开启表情回应 */
@@ -75,8 +77,7 @@ export const SITE = {
     copyright: '',
     links: [
       { href: '/about/', label: '关于本站' },
-      { href: '/manage/', label: '内容维护' },
-      { href: '/sitemap-index.xml', label: '站点地图' },
+      { href: '/manage/', label: '站长后台' },
     ],
   },
 

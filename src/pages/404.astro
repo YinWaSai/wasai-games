@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
 ---
 
-<Base title={`页面不见了 · ${SITE.name}`}>
+<Base title={`页面不见了 · ${SITE.name}`} noindex>
   <div class="wrap" style="padding: 120px 24px; text-align: center;">
     <div style="font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1;">404</div>
     <p style="color: var(--muted); margin: 16px 0 28px;">这个页面不存在，或者在整理的时候被移走了。</p>

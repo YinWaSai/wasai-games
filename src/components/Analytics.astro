@@ -1,0 +1,8 @@
+---
+import { SITE } from '../config/site';
+---
+
+<span hidden data-analytics-host={new URL(SITE.url).hostname}></span>
+<script>
+  import '../scripts/analytics';
+</script>
