@@ -21,6 +21,11 @@ downloads:
     code: WGDg
     label: 游戏本体
     size: 约 23.2 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1_qEhp16C1O3KSuzcUoDB8w?pwd=pief'
+    code: 'pief'
+    label: 游戏本体
+    size: 约 23.2 GB
 ---
 
 ## 帝国随时代演进

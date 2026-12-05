@@ -21,6 +21,11 @@ downloads:
     code: QRgr
     label: 游戏本体
     size: 约 132.9 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1ynLsF6818S2jhiPRo9fYDA?pwd=w11m'
+    code: 'w11m'
+    label: 游戏本体
+    size: 约 132.9 GB
 ---
 
 ## 两位蜘蛛侠的纽约生活

@@ -21,6 +21,11 @@ downloads:
     code: NhH9
     label: 游戏本体
     size: 约 52.6 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/17m8sqnCjzAZ1ykzEk_l6nQ?pwd=1z9r'
+    code: '1z9r'
+    label: 游戏本体
+    size: 约 52.6 GB
 ---
 
 ## 守住战火中的故乡

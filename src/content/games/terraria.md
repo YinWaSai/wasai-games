@@ -21,6 +21,11 @@ downloads:
     code: YzxV
     label: 游戏本体
     size: 约 0.7 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1Bm84J_mL9TKM0Seeek-cOA?pwd=030n'
+    code: '030n'
+    label: 游戏本体
+    size: 约 0.7 GB
 ---
 
 ## 挖开第一块泥土

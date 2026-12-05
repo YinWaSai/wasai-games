@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/240b06963697'
     code: 'ctKB'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/133rZMxN95tUExlS7ZCWQdA?pwd=duxb'
+    code: 'duxb'
+    label: 游戏本体 · V1.0.6.2143
+    size: 约 4.9 GB
 ---
 
 《潜水员戴夫》（DAVE THE DIVER）是 MINTROCKET 的海洋冒险游戏。白天在蓝洞里潜水打鱼，晚上把当天抓到的食材做成寿司端上桌，用赚来的钱换装备，第二天潜得更深。

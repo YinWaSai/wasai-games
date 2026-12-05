@@ -21,6 +21,11 @@ downloads:
     code: ETQC
     label: 游戏本体
     size: 约 32.5 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1jSWys5XL2zN03XqLSjd0bQ?pwd=hm1d'
+    code: 'hm1d'
+    label: 游戏本体
+    size: 约 32.5 GB
 ---
 
 ## 和帕鲁一起探索

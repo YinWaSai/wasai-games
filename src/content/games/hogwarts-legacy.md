@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/c4022fc7721a'
     code: 'fHFQ'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1HIMUjQCtTSj7j0cL9bFwWg?pwd=upml'
+    code: 'upml'
+    label: 游戏本体 · Build.20773316
+    size: 约 91.9 GB
 ---
 
 《霍格沃茨之遗》是 Avalanche Software 开发、华纳兄弟发行的开放世界动作 RPG，2023 年 2 月发售，基于《哈利·波特》的世界观。

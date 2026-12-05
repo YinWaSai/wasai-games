@@ -21,6 +21,11 @@ downloads:
     code: 1ZN3
     label: 游戏本体
     size: 约 10.8 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1kaw2e84Q7KJra-cVnFbiYA?pwd=b4zi'
+    code: 'b4zi'
+    label: 游戏本体
+    size: 约 10.8 GB
 ---
 
 ## 以巫术踏上冥界征途

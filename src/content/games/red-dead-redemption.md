@@ -21,6 +21,11 @@ downloads:
     code: 9bVf
     label: 游戏本体
     size: 约 9.1 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1u6TlxiFdcq1LadNcW2sZGg?pwd=ixkz'
+    code: 'ixkz'
+    label: 游戏本体
+    size: 约 9.1 GB
 ---
 
 ## 与过去清算的旅程

@@ -21,6 +21,11 @@ downloads:
     code: sLNk
     label: 游戏本体
     size: 约 112.2 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1lGyaSdnKbZMwcG2vmLM3UA?pwd=txji'
+    code: 'txji'
+    label: 游戏本体
+    size: 约 112.2 GB
 ---
 
 ## 一场无法轻易结束的追寻

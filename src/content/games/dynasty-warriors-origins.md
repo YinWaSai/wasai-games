@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/eb24fd940d95'
     code: '4JDg'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1X3pMKZteqdX0YUPXW6rzFQ?pwd=tywu'
+    code: 'tywu'
+    label: 游戏本体
+    size: 约 57.2 GB
 ---
 
 《真・三国无双 起源》是 ω-Force 开发、光荣特库摩发行的动作游戏，系列新作，2025 年 1 月发售。

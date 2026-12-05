@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/6046dfd9d71d'
     code: '7dHr'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1lrGkKTdr0kM-WsNbgGhntQ?pwd=310p'
+    code: '310p'
+    label: 游戏本体
+    size: 约 42.6 GB
 ---
 
 《暗黑破坏神2》重制版的终极包。原作是动作角色扮演的标杆，这一版保留了原来的手感，把画面、音效和过场动画整个翻新了一遍。

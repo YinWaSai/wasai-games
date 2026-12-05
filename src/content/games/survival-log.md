@@ -21,6 +21,11 @@ downloads:
     code: 1ZFn
     label: 游戏本体
     size: 约 5.0 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1Fe_jOMw-KOAc53weJQwPTA?pwd=6822'
+    code: '6822'
+    label: 游戏本体
+    size: 约 5.0 GB
 ---
 
 ## 末日来临前的十小时

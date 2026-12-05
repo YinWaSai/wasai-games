@@ -21,6 +21,11 @@ downloads:
     code: UFhT
     label: 游戏本体
     size: 约 100.7 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1kPG713hru5a16ADyw7LWvw?pwd=3fza'
+    code: '3fza'
+    label: 游戏本体
+    size: 约 100.7 GB
 ---
 
 ## 从一条道路开始

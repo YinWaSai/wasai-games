@@ -21,6 +21,11 @@ downloads:
     code: 4Lmp
     label: 游戏本体
     size: 约 4.0 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1c-kxFRazmrQNJkh_aeoHaw?pwd=2icv'
+    code: '2icv'
+    label: 游戏本体
+    size: 约 4.0 GB
 ---
 
 ## 被困在人类身体里的人工智能

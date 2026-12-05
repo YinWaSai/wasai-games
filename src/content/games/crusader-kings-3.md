@@ -21,6 +21,11 @@ downloads:
     code: Pnsq
     label: 游戏本体
     size: 约 10.6 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1yeRTd7FE30epklu_6BpSbA?pwd=164y'
+    code: '164y'
+    label: 游戏本体
+    size: 约 10.6 GB
 ---
 
 ## 扮演一个王朝

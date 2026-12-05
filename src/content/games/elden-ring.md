@@ -21,6 +21,11 @@ downloads:
     code: FKUW
     label: 游戏本体
     size: 约 72.8 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/13ABffVAmaDcthVHWeCSipA?pwd=lndf'
+    code: 'lndf'
+    label: 游戏本体
+    size: 约 72.8 GB
 ---
 
 ## 走进交界地

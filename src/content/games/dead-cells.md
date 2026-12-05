@@ -21,6 +21,11 @@ downloads:
     code: GmLp
     label: 游戏本体
     size: 约 2.0 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1MIdODWVknUME99XP8zbv-Q?pwd=zvww'
+    code: 'zvww'
+    label: 游戏本体
+    size: 约 2.0 GB
 ---
 
 ## 一次次闯出囚牢

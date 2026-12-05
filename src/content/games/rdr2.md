@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/e1077f4e229d'
     code: '19KX'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/10xeBy4ULI7T2ninvo32nag?pwd=tyvl'
+    code: 'tyvl'
+    label: 游戏本体
+    size: 约 121.0 GB
 ---
 
 《荒野大镖客2》（Red Dead Redemption 2）是 Rockstar Games 的开放世界动作冒险游戏，2019 年 12 月登陆 PC。故事发生在 1899 年的美国——西部拓荒的尾声，牛仔和亡命之徒正被铁路、法律和工业一点点挤出历史。

@@ -21,6 +21,11 @@ downloads:
     code: YQ9w
     label: 游戏本体
     size: 约 82.1 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1NxLKELG6unesRmyPSsWD1w?pwd=k5jo'
+    code: 'k5jo'
+    label: 游戏本体
+    size: 约 82.1 GB
 ---
 
 ## 从失控村庄展开营救

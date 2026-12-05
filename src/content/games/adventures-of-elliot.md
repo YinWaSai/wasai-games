@@ -21,6 +21,11 @@ downloads:
     code: iyQt
     label: 游戏本体
     size: 约 16.5 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1oVf29Pc6YhczhqLWV7vEBQ?pwd=0x1d'
+    code: '0x1d'
+    label: 游戏本体
+    size: 约 16.5 GB
 ---
 
 ## 跨越千年的冒险

@@ -21,6 +21,11 @@ downloads:
     code: TwPD
     label: 游戏本体
     size: 约 26.1 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1j9YZduNBYBoT2en16JmXjw?pwd=ybak'
+    code: 'ybak'
+    label: 游戏本体
+    size: 约 26.1 GB
 ---
 
 ## 在两个时代寻找答案

@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/6be25d8bf311'
     code: 'yRZ2'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1DDFgfozhJrTUzMsa5avrMA?pwd=gvyl'
+    code: 'gvyl'
+    label: 游戏本体
+    size: 约 101.7 GB
 ---
 
 《FINAL FANTASY VII REMAKE》由 1997 年原作的主要班底打造。故事只讲到逃离米德加为止，但这段剧情被完整扩写，加了大量原创内容。

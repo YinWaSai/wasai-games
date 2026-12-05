@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/4dfdcf8f1182'
     code: 'P68S'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1g2ZXyBSdCyOvYoadigryzA?pwd=cwsa'
+    code: 'cwsa'
+    label: 游戏本体
+    size: 约 77.2 GB
 ---
 
 帝国因内乱四分五裂，新的王国在边境崛起。佩好长剑、穿上盔甲、招兵买马，在卡拉迪亚的战场上策马驰骋。

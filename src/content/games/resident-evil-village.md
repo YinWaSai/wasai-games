@@ -21,6 +21,11 @@ downloads:
     code: BBsX
     label: 游戏本体
     size: 约 39.0 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1-NKwOxuSDIKfXlOZ174HTA?pwd=l4wj'
+    code: 'l4wj'
+    label: 游戏本体
+    size: 约 39.0 GB
 ---
 
 ## 再次陷入梦魇

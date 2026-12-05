@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/b45346a0bd3e'
     code: 'c55J'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/10Avh9JAraCqtOd0ndihjEw?pwd=oq0w'
+    code: 'oq0w'
+    label: 游戏本体
+    size: 约 134.5 GB
 ---
 
 《博德之门3》是拉瑞安工作室（Larian）的回合制角色扮演游戏，2023 年发售，舞台是《龙与地下城》里的被遗忘的国度。

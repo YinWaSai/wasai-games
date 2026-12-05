@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/98e01e7245f4'
     code: '83kk'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/17599vaIsqx9rm5j-_GCkZA?pwd=vi7w'
+    code: 'vi7w'
+    label: 游戏本体
+    size: 约 103.2 GB
 ---
 
 《侠盗猎车手V》的舞台是洛圣都——一个照着洛杉矶捏出来的城市，加上周边的布雷恩郡。一个刚入行的街头混混、一个金盆洗手多年的银行劫匪、一个疯得没边的杀人狂，三个人被命运摁在同一口锅里。

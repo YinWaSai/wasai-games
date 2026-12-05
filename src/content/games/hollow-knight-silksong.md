@@ -21,6 +21,11 @@ downloads:
     code: KDNe
     label: 游戏本体
     size: 约 4.4 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1vmznd53gc-dfyJVteKfZuw?pwd=92uh'
+    code: '92uh'
+    label: 游戏本体
+    size: 约 4.4 GB
 ---
 
 ## 向王国高处进发

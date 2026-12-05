@@ -21,6 +21,11 @@ downloads:
     code: DzCW
     label: 游戏本体
     size: 约 168.2 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1Y3Ow1yeXIpENjT4B-WMPsQ?pwd=6y4n'
+    code: '6y4n'
+    label: 游戏本体
+    size: 约 168.2 GB
 ---
 
 ## 离开米德加之后

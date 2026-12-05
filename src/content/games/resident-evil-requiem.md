@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/3833dad637bb'
     code: 'yNjX'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1tfUAHRZI9FqT-YZmawHZkw?pwd=7f9q'
+    code: '7f9q'
+    label: 游戏本体
+    size: 约 80.6 GB
 ---
 
 「予生者恐惧，给尸者安魂。」《Resident Evil Requiem》是系列最新作，也是这一代生存恐怖的新起点。

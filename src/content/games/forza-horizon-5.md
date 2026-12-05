@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/ba1eb77f7710'
     code: 'Dat2'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1kUOjDLSI-p8Bw_tBKmfY5w?pwd=9yom'
+    code: '9yom'
+    label: 游戏本体
+    size: 约 179.9 GB
 ---
 
 《极限竞速：地平线5》把地平线嘉年华搬到了墨西哥。这是系列历史上最大、地貌也最杂的一张地图——沙漠、丛林、老城、废墟、海滩、峡谷，还有一座终年积雪的火山。

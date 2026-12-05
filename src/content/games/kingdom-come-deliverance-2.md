@@ -21,6 +21,11 @@ downloads:
     code: XG4i
     label: 游戏本体
     size: 约 159.1 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1m3Eryf6AOz7BxNY42KAm8g?pwd=5r8v'
+    code: '5r8v'
+    label: 游戏本体
+    size: 约 159.1 GB
 ---
 
 ## 从普通人的处境出发

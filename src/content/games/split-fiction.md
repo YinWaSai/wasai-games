@@ -21,6 +21,11 @@ downloads:
     code: FnPq
     label: 游戏本体
     size: 约 83.7 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1P7MNw3NVZXTuMtCsoaR28A?pwd=zvq7'
+    code: 'zvq7'
+    label: 游戏本体
+    size: 约 83.7 GB
 ---
 
 ## 闯进自己写的世界

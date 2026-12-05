@@ -21,6 +21,11 @@ downloads:
     code: mfZj
     label: 游戏本体
     size: 约 23.6 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1rVwLpVvK7K-yHm_wdhQhjg?pwd=8yyl'
+    code: '8yyl'
+    label: 游戏本体
+    size: 约 23.6 GB
 ---
 
 ## 瘟疫下的圣地岛

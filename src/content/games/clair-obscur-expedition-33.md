@@ -21,6 +21,11 @@ downloads:
     code: Qqv7
     label: 游戏本体
     size: 约 45.5 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1kduqb0pGGOsOjYHw6YVuUQ?pwd=ewki'
+    code: 'ewki'
+    label: 游戏本体
+    size: 约 45.5 GB
 ---
 
 ## 向绘母发起远征

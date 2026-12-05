@@ -21,6 +21,11 @@ downloads:
     code: 482h
     label: 游戏本体
     size: 约 1.4 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/169OlK_WKkXdcABqyEvorYg?pwd=e209'
+    code: 'e209'
+    label: 游戏本体
+    size: 约 1.4 GB
 ---
 
 ## 重走仙侠江湖

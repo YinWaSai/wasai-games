@@ -21,6 +21,11 @@ downloads:
     code: gMG4
     label: 游戏本体
     size: 约 105.6 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1Ybhmpw5fKDtppbNoHCR7IQ?pwd=tnu9'
+    code: 'tnu9'
+    label: 游戏本体
+    size: 约 105.6 GB
 ---
 
 ## 加入新大陆调查团

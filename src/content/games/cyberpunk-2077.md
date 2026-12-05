@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/753fa49d55e9'
     code: 'FycR'
     label: '游戏本体'
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1YWsm1xDmZBKOUpqmSVrULA?pwd=fkqv'
+    code: 'fkqv'
+    label: 游戏本体
+    size: 约 84.4 GB
 ---
 
 《赛博朋克 2077》是 CD Projekt Red 的开放世界动作 RPG，2020 年 12 月发售。舞台是夜之城——一座五光十色又处处要命的超级都会，权力更迭和无止境的身体改造是这里不变的主题。

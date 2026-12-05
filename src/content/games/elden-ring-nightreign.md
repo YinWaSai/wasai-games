@@ -21,6 +21,11 @@ downloads:
     code: TjG8
     label: 游戏本体
     size: 约 27.9 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/1viGZlmUZjb2iA4XH4oA5wg?pwd=5f07'
+    code: '5f07'
+    label: 游戏本体
+    size: 约 27.9 GB
 ---
 
 ## 与黑夜争夺成长时间

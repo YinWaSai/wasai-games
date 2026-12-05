@@ -21,6 +21,11 @@ downloads:
     code: QZvw
     label: 游戏本体
     size: 约 99.2 GB
+  - disk: baidu
+    url: 'https://pan.baidu.com/s/16KTTYLHEVuWBgicnxFRMPg?pwd=ftnt'
+    code: 'ftnt'
+    label: 游戏本体
+    size: 约 99.2 GB
 ---
 
 ## 在英国开启汽车假期
