@@ -277,6 +277,10 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-05 — 将《侠盗猎车手6 完整版》移到首页第一位
+
+- `src/config/popularity.ts`：按用户要求将 `gta6` 移到推荐顺序的首位，使首页首屏封面、精选推荐及全部资源均优先展示该条目；其余游戏的相对顺序保持原样。
+
 ### 2026-12-05 — 优化首页热门游戏排序
 
 - `src/config/popularity.ts`：重排首页综合推荐顺序，将高认知度作品放在首屏前列，并交替安排开放世界、动作、赛车、沙盒、合作与独立游戏，让精选区和 Hero 封面更有吸引力

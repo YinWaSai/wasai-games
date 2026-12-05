@@ -6,6 +6,7 @@
  */
 export const POPULARITY = {
   order: [
+    'gta6',
     'elden-ring',
     'baldurs-gate-3',
     'cyberpunk-2077',
@@ -108,7 +109,6 @@ export const POPULARITY = {
     'new-legend-of-sword-and-fairy',
     'adventures-of-elliot',
     'survival-log',
-    'gta6',
     'god-of-war',
   ],
   /** 精选区使用热门顺序中的前几款，避免再维护一套独立顺序。 */
