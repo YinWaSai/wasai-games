@@ -103,6 +103,7 @@ npm run new       # 交互式生成一个新条目的 .md 骨架
 | `lang` | `<html lang>` |
 | `description` | 默认 meta description |
 | `author` / `email` | 作者信息（email 留空则不渲染） |
+| `community` | QQ 交流群开关、群号、加群链接、二维码与弹窗文案，供首页和全站页脚共用 |
 | `hero` | 首页大标题三段：`title` + `accent`（渐变字）+ `text` |
 | `nav` | 顶部导航数组 `{ href, label }` |
 | `sections` | 首页区块标题：`featured` / `featuredNote` / `all` |
@@ -276,6 +277,13 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 ## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-05 — 增加 QQ 交流群入口
+
+- `src/config/site.ts`：集中配置「哇噻游戏库」QQ 群号 `1136710393`、用户提供的加群链接、二维码路径及交互文案，便于后续统一维护
+- `src/pages/index.astro`、`src/components/Footer.astro`、`src/styles/global.css`：在首页主按钮旁及全站页脚增加「加入交流群」，沿用现有深浅色配色并适配窄屏
+- `src/components/CommunityDialog.astro`、`src/layouts/Base.astro`、`public/community/qq-group.jpg`：接入原生弹窗，提供二维码、复制群号与直接加群，支持键盘关闭、焦点恢复、遮罩关闭及复制失败提示；二维码保留用户原图，仅通过 CSS 展示码区，无 JavaScript 时入口仍可直接打开 QQ 链接
+- 原因：让访客有统一的游戏交流与失效链接反馈入口；验证包含本地构建、手机和桌面深浅主题、复制与键盘交互、部署状态及线上页面
 
 ### 2026-12-05 — 修复任推邦报备表的导出兼容性
 

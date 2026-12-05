@@ -899,6 +899,10 @@ html[data-theme='dark'] .cover-letter {
   flex-wrap: wrap;
 }
 
+.footer-community {
+  color: var(--accent-text);
+}
+
 @media (max-width: 560px) {
   .wrap {
     padding-inline: 18px;
@@ -1071,12 +1075,21 @@ body {
   justify-content: flex-start;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 12px;
   margin: 30px 0 0;
 }
 
 .hero-actions .btn {
   min-height: 50px;
+}
+
+.hero-join {
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.hero-actions .hero-stats {
+  flex-basis: 100%;
 }
 
 .hero-cta {

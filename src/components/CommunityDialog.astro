@@ -1,0 +1,418 @@
+---
+import { SITE } from '../config/site';
+
+const { community } = SITE;
+---
+
+{
+  community.enabled && (
+    <dialog
+      id="community-dialog"
+      class="community-dialog"
+      aria-labelledby="community-title"
+      aria-describedby="community-description"
+    >
+      <div class="community-content">
+        <button
+          class="community-close"
+          type="button"
+          aria-label={community.closeLabel}
+          data-community-close
+          autofocus
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <p class="community-name">{community.name}</p>
+        <h2 id="community-title">{community.title}</h2>
+        <p id="community-description" class="community-description">{community.description}</p>
+
+        <div class="community-qr">
+          <img
+            src={community.qrImage}
+            alt={community.qrAlt}
+            width="1284"
+            height="2283"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class="community-scan-hint">{community.scanHint}</p>
+
+        <div class="community-number">
+          <div class="community-number-value">
+            <span>{community.numberLabel}</span>
+            <strong>{community.groupNumber}</strong>
+          </div>
+          <button
+            class="community-copy"
+            type="button"
+            data-community-copy={community.groupNumber}
+            data-copy-label={community.copyLabel}
+            data-copied-label={community.copiedLabel}
+            data-copy-error={community.copyError}
+          >
+            {community.copyLabel}
+          </button>
+        </div>
+        <p class="community-status" data-community-status role="status" aria-live="polite" aria-atomic="true" />
+
+        <a class="btn community-join" href={community.url} target="_blank" rel="noopener noreferrer">
+          {community.joinLabel}
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none">
+            <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </dialog>
+  )
+}
+
+<style>
+  :global(html.community-open),
+  :global(html.community-open body) {
+    overflow: hidden;
+  }
+
+  .community-dialog {
+    width: min(400px, calc(100% - 28px));
+    max-width: none;
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 28px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .community-dialog::backdrop {
+    background: var(--cover-panel);
+    backdrop-filter: blur(5px);
+  }
+
+  .community-content {
+    position: relative;
+    padding: 30px 28px 26px;
+    text-align: center;
+  }
+
+  .community-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .community-close:hover {
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
+  .community-name {
+    margin: 0 30px 6px;
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+  }
+
+  h2 {
+    margin: 0 0 9px;
+    font-size: 23px;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+  }
+
+  .community-description {
+    margin: 0 auto 22px;
+    max-width: 290px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .community-qr {
+    position: relative;
+    width: min(240px, 100%);
+    aspect-ratio: 1;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .community-qr img {
+    position: absolute;
+    top: -71.311%;
+    left: -15.779%;
+    width: 131.557%;
+    max-width: none;
+    height: auto;
+  }
+
+  .community-scan-hint {
+    margin: 13px 0 20px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .community-number {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 12px 11px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    text-align: left;
+  }
+
+  .community-number-value {
+    display: grid;
+    min-width: 0;
+    gap: 1px;
+  }
+
+  .community-number-value span {
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .community-number-value strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    user-select: all;
+  }
+
+  .community-copy {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--accent-text);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .community-copy:hover {
+    border-color: var(--accent);
+  }
+
+  .community-copy[aria-busy='true'] {
+    cursor: wait;
+  }
+
+  .community-status {
+    min-height: 19px;
+    margin: 5px 0 11px;
+    color: var(--status-success);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .community-status[data-error='true'] {
+    color: var(--status-danger);
+  }
+
+  .community-join {
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+  }
+
+  @media (max-width: 360px) {
+    .community-content {
+      padding: 28px 20px 20px;
+    }
+
+    h2 {
+      font-size: 21px;
+    }
+
+    .community-number {
+      gap: 7px;
+      padding-inline: 10px;
+    }
+
+    .community-number-value strong {
+      font-size: 14px;
+    }
+
+    .community-copy {
+      padding-inline: 8px;
+    }
+  }
+
+  @media (max-height: 650px) {
+    .community-content {
+      padding-top: 20px;
+      padding-bottom: 16px;
+    }
+
+    .community-qr {
+      width: min(180px, 100%);
+    }
+
+    .community-description {
+      margin-bottom: 12px;
+    }
+
+    .community-scan-hint {
+      margin-bottom: 12px;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#community-dialog');
+
+  if (dialog && typeof dialog.showModal === 'function') {
+    const copyButton = dialog.querySelector<HTMLButtonElement>('[data-community-copy]');
+    const status = dialog.querySelector<HTMLElement>('[data-community-status]');
+    let opener: HTMLAnchorElement | null = null;
+    let backdropPointerDown = false;
+    let isCopying = false;
+
+    const outsideDialog = (event: MouseEvent | PointerEvent) => {
+      const rect = dialog.getBoundingClientRect();
+      return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+    };
+
+    document.querySelectorAll<HTMLAnchorElement>('a[data-community-open]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (dialog.open) {
+          event.preventDefault();
+          return;
+        }
+
+        opener = link;
+        if (status) {
+          status.textContent = '';
+          delete status.dataset.error;
+        }
+        if (copyButton) copyButton.textContent = copyButton.dataset.copyLabel || '';
+
+        try {
+          dialog.showModal();
+          event.preventDefault();
+          document.documentElement.classList.add('community-open');
+        } catch {
+          // Keep the regular QQ link available if the browser cannot open the dialog.
+          opener = null;
+        }
+      });
+    });
+
+    dialog.querySelector<HTMLButtonElement>('[data-community-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('pointerdown', (event) => {
+      backdropPointerDown = event.target === dialog && outsideDialog(event);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (backdropPointerDown && event.target === dialog && outsideDialog(event)) dialog.close();
+      backdropPointerDown = false;
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('community-open');
+      backdropPointerDown = false;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      opener = null;
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || !dialog.open) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>('button, a[href]')).filter((element) =>
+        !(element instanceof HTMLButtonElement && element.disabled)
+        && element.tabIndex >= 0
+        && element.getClientRects().length > 0
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      const active = document.activeElement;
+
+      if (!focusable.some((element) => element === active)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus({ preventScroll: true });
+      } else if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus({ preventScroll: true });
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    });
+
+    const copyWithSelection = (value: string) => {
+      const focused = document.activeElement;
+      const field = document.createElement('textarea');
+      field.value = value;
+      field.readOnly = true;
+      field.tabIndex = -1;
+      field.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;';
+      dialog.appendChild(field);
+      field.focus({ preventScroll: true });
+      field.select();
+      field.setSelectionRange(0, value.length);
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        field.remove();
+        if (dialog.open && focused instanceof HTMLElement) focused.focus({ preventScroll: true });
+      }
+      return copied;
+    };
+
+    copyButton?.addEventListener('click', async () => {
+      const value = copyButton.dataset.communityCopy || '';
+      if (!value || !status || isCopying) return;
+      isCopying = true;
+      copyButton.setAttribute('aria-busy', 'true');
+      status.textContent = '';
+      delete status.dataset.error;
+      let copied = false;
+
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+
+      if (!copied && dialog.open) copied = copyWithSelection(value);
+      isCopying = false;
+      copyButton.removeAttribute('aria-busy');
+      if (!dialog.open) return;
+      copyButton.textContent = copied ? copyButton.dataset.copiedLabel || '' : copyButton.dataset.copyLabel || '';
+      status.textContent = copied ? copyButton.dataset.copiedLabel || '' : copyButton.dataset.copyError || '';
+      status.dataset.error = String(!copied);
+    });
+  }
+</script>

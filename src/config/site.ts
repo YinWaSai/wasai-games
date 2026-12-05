@@ -26,6 +26,26 @@ export const SITE = {
   /** 联系邮箱，留空则不显示 */
   email: 'yif12138@gmail.com',
 
+  /** QQ 交流群：首页与页脚共用入口，群信息和文案统一在这里维护 */
+  community: {
+    enabled: true,
+    label: '加入交流群',
+    title: '加入 QQ 交流群',
+    description: '聊游戏、交流游玩心得，也欢迎反馈失效链接。',
+    name: '哇噻游戏库',
+    groupNumber: '1136710393',
+    url: 'https://qm.qq.com/q/i5XdzqcpRC',
+    qrImage: '/community/qq-group.jpg',
+    qrAlt: '哇噻游戏库 QQ 群二维码，群号 1136710393',
+    scanHint: '使用手机 QQ 扫码，或点击下方按钮加入',
+    numberLabel: 'QQ群号',
+    copyLabel: '复制群号',
+    copiedLabel: '群号已复制',
+    copyError: '复制失败，请长按或选中群号手动复制',
+    joinLabel: '立即加入 QQ 群',
+    closeLabel: '关闭弹窗',
+  },
+
   /** GitHub 仓库，维护页的「编辑」「新建」按钮靠它拼链接 */
   repo: {
     owner: ANALYTICS.github.owner,

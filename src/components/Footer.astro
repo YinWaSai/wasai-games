@@ -9,6 +9,9 @@ const links = SITE.footer.links;
   <div class="wrap footer-inner">
     <div>© {year} {SITE.name}{SITE.footer.copyright && ` · ${SITE.footer.copyright}`}</div>
     <div class="footer-links">
+      {SITE.community.enabled && (
+        <a class="footer-community" href={SITE.community.url} data-community-open aria-haspopup="dialog" aria-controls="community-dialog" target="_blank" rel="noopener noreferrer">{SITE.community.label}</a>
+      )}
       <a href={SITE.url} target="_blank" rel="noopener">{SITE.url.replace(/^https?:\/\//, '')}</a>
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
       {SITE.email && <a href={`mailto:${SITE.email}`}>联系站长：{SITE.email}</a>}
