@@ -21,6 +21,11 @@ downloads:
     code: XjFr
     label: 游戏本体
     size: 约 43.0 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1s4vKc9i3JArmvw7fjMN7FA?pwd=vm3z"
+    code: 'vm3z'
+    label: "游戏本体"
+    size: "约 43.0 GB"
 ---
 
 ## 用不同风格迎战恶魔

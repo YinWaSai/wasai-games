@@ -21,6 +21,11 @@ downloads:
     code: bJBx
     label: 游戏本体
     size: 约 99.3 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1DKNzcISeSHWhGsrqCInMRQ?pwd=tblo"
+    code: 'tblo'
+    label: "游戏本体"
+    size: "约 99.3 GB"
 ---
 
 ## 踏入妖魔横行的乱世

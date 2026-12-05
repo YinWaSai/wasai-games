@@ -21,6 +21,11 @@ downloads:
     code: 6pie
     label: 游戏本体
     size: 约 5.3 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1hi0BvRtoUxLR8fT2wbwXMg?pwd=ukvz"
+    code: 'ukvz'
+    label: "游戏本体"
+    size: "约 5.3 GB"
 ---
 
 ## 从一间屋子考虑生存

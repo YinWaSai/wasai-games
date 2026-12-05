@@ -21,6 +21,11 @@ downloads:
     code: Bhm7
     label: 游戏本体
     size: 约 157.2 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1NYOMorwHlKnufVY0PK9OEw?pwd=tj27"
+    code: 'tj27'
+    label: "游戏本体"
+    size: "约 157.2 GB"
 ---
 
 ## 走进变化中的禁足地

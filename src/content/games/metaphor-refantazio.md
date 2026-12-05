@@ -21,6 +21,11 @@ downloads:
     code: z3Sv
     label: 游戏本体
     size: 约 58.6 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1b_HqFrVwx_Y6KuZmpPQWZA?pwd=g55i"
+    code: 'g55i'
+    label: "游戏本体"
+    size: "约 58.6 GB"
 ---
 
 ## 成为候选人的少年

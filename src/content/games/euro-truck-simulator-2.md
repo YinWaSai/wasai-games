@@ -21,6 +21,11 @@ downloads:
     code: PTKS
     label: 游戏本体
     size: 约 39.9 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1EoXgjDjv98nkXwTqdA2Nsg?pwd=diw5"
+    code: 'diw5'
+    label: "游戏本体"
+    size: "约 39.9 GB"
 ---
 
 ## 把一趟货物送到终点

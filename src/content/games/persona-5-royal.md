@@ -21,6 +21,11 @@ downloads:
     code: STPA
     label: 游戏本体
     size: 约 43.6 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1W1iSO_ng7xgUwcHlqzoEgw?pwd=jnlg"
+    code: 'jnlg'
+    label: "游戏本体"
+    size: "约 43.6 GB"
 ---
 
 ## 过好双重身份的每一天

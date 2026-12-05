@@ -21,6 +21,11 @@ downloads:
     code: iEs7
     label: 游戏本体
     size: 约 62.7 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1CBJbDqVuGpilWCbWT8xkmg?pwd=t4sq"
+    code: 't4sq'
+    label: "游戏本体"
+    size: "约 62.7 GB"
 ---
 
 ## 重返被遗弃的地球

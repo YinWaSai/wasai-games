@@ -21,6 +21,11 @@ downloads:
     code: ckNk
     label: 游戏本体
     size: 约 21.0 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1jvkIeHYbQpyUdSOlnNTuHw?pwd=sg55"
+    code: 'sg55'
+    label: "游戏本体"
+    size: "约 21.0 GB"
 ---
 
 ## 在日常之外觉醒

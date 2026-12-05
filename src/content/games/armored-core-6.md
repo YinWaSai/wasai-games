@@ -21,6 +21,11 @@ downloads:
     code: i94z
     label: 游戏本体
     size: 约 64.9 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/10G4HlxyuIUuXh7jujlm4Aw?pwd=3tga"
+    code: '3tga'
+    label: "游戏本体"
+    size: "约 64.9 GB"
 ---
 
 ## 在钢铁战场接受委托

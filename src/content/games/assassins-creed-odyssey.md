@@ -21,6 +21,11 @@ downloads:
     code: vDDm
     label: 游戏本体
     size: 约 97.8 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1Z5LEFMl9f96VVFxQK3kDUg?pwd=rsk1"
+    code: 'rsk1'
+    label: "游戏本体"
+    size: "约 97.8 GB"
 ---
 
 ## 在城邦与海岛之间远行

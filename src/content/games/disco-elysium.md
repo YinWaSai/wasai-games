@@ -21,6 +21,11 @@ downloads:
     code: JA9k
     label: 游戏本体
     size: 约 9.4 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/125UrgXUmdcLDy_yX6JY3tQ?pwd=h5ik"
+    code: 'h5ik'
+    label: "游戏本体"
+    size: "约 9.4 GB"
 ---
 
 ## 从失忆的早晨调查自己

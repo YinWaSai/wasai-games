@@ -20,6 +20,11 @@ downloads:
     code: AeFN
     label: 游戏本体
     size: 约 108.0 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1TUnY5TOwpZLM7s9emz8cUw?pwd=lohq"
+    code: 'lohq'
+    label: "游戏本体"
+    size: "约 108.0 GB"
 ---
 
 ## 两条线索交织成噩梦

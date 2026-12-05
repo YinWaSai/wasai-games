@@ -20,6 +20,11 @@ downloads:
     code: Jdq4
     label: 游戏本体
     size: 约 0.9 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1jhA7wHMJYmlINl-GpjrwSg?pwd=tz7b"
+    code: 'tz7b'
+    label: "游戏本体"
+    size: "约 0.9 GB"
 ---
 
 ## 让落难者有地方安身

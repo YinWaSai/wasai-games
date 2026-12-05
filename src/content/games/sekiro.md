@@ -21,6 +21,11 @@ downloads:
     code: Vqzj
     label: 游戏本体
     size: 约 13.7 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1K_GDTXeeBL0JrAmyjG95Eg?pwd=zuyu"
+    code: 'zuyu'
+    label: "游戏本体 · 年度整合包（版号未标）"
+    size: "约 13.7 GB"
 ---
 
 ## 在苇名寻找少主

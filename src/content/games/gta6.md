@@ -16,6 +16,11 @@ downloads:
     url: 'https://pan.quark.cn/s/5adaabd6751c'
     code: 'p4ng'
     label: '游戏本体'
+  - disk: baidu
+    url: "https://pan.baidu.com/s/12UApMMwcLBvejYtBkl19Uw?pwd=luod"
+    code: 'luod'
+    label: "PC移植尝鲜包 · 启动器 v0.2.2"
+    size: "约 209.5 GB"
 ---
 
 《侠盗猎车手6》（Grand Theft Auto VI）是 Rockstar Games 的开放世界动作冒险游戏，也是系列的全新正统续作。官方目前只公布了 PS5 / Xbox Series X\|S 版本，**没有 PC 版**。

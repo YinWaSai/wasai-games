@@ -21,6 +21,11 @@ downloads:
     code: K5Xw
     label: 游戏本体
     size: 约 32.8 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/18Bo20byLzmmwZ2cjK97lyg?pwd=ktlj"
+    code: 'ktlj'
+    label: "游戏本体"
+    size: "约 32.8 GB"
 ---
 
 ## 在广阔宇宙留下自己的足迹

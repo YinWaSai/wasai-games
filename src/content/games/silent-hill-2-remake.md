@@ -21,6 +21,11 @@ downloads:
     code: q1Ww
     label: 游戏本体
     size: 约 37.4 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1SUKhnCXDqJwP2DxfrKpmBw?pwd=645p"
+    code: '645p'
+    label: "游戏本体 · Build.17080069（v1.07）"
+    size: "约 37.4 GB"
 ---
 
 ## 被一封信带回小镇

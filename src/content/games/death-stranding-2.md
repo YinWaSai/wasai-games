@@ -21,6 +21,11 @@ downloads:
     code: Eu6T
     label: 游戏本体
     size: 约 117.3 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1o6X-Vm7ZCSTo4TY-NyHW6g?pwd=mujx"
+    code: 'mujx'
+    label: "游戏本体"
+    size: "约 117.3 GB"
 ---
 
 ## 连接之外还有什么

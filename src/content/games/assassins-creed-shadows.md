@@ -21,6 +21,11 @@ downloads:
     code: eTeX
     label: 游戏本体
     size: 约 163.1 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1aIfwmwLvEeIKUp2NawF7PQ?pwd=lb0g"
+    code: 'lb0g'
+    label: "游戏本体"
+    size: "约 163.1 GB"
 ---
 
 ## 两种身份走进乱世

@@ -21,6 +21,11 @@ downloads:
     code: eM78
     label: 游戏本体
     size: 约 19.8 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1jxtnNDDGBqIoPlF1TTd7GA?pwd=rsvj"
+    code: 'rsvj'
+    label: "游戏本体"
+    size: "约 19.8 GB"
 ---
 
 ## 为文明选择发展方向

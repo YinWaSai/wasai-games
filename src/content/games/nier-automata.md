@@ -21,6 +21,11 @@ downloads:
     code: BDJr
     label: 游戏本体
     size: 约 32.6 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1FZ4JJZnPHYxh1YNm4A9arg?pwd=mngp"
+    code: 'mngp'
+    label: "游戏本体"
+    size: "约 32.6 GB"
 ---
 
 ## 在人类缺席的地球作战

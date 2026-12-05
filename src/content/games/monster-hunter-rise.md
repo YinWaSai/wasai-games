@@ -21,6 +21,11 @@ downloads:
     code: Pyuz
     label: 游戏本体
     size: 约 36.5 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1lGOF3n8xONpQz0bah-Wmxg?pwd=4qr4"
+    code: '4qr4'
+    label: "游戏本体"
+    size: "约 36.5 GB"
 ---
 
 ## 在原野中自由跃动

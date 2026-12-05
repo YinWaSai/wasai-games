@@ -21,6 +21,11 @@ downloads:
     code: ZTAE
     label: 游戏本体
     size: 约 56.2 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1S-uscwIYmGo97ML3oceA1Q?pwd=dftf"
+    code: 'dftf'
+    label: "游戏本体 · Build.10350970"
+    size: "约 56.2 GB"
 ---
 
 ## 铁驭与泰坦的搭档

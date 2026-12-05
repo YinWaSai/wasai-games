@@ -21,6 +21,11 @@ downloads:
     code: Aadr
     label: 游戏本体
     size: 约 84.9 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1u4UpJMxHm6SHE7x3ezA2hA?pwd=00zg"
+    code: '00zg'
+    label: "游戏本体 · Build.22413659 虚拟机版"
+    size: "约 84.9 GB"
 ---
 
 ## 让不同阵营展开征途

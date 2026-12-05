@@ -21,6 +21,11 @@ downloads:
     code: pgxV
     label: 游戏本体
     size: 约 156.8 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1mEoB6KrLgGrFiGO6vheXcw?pwd=kodw"
+    code: 'kodw'
+    label: "游戏本体 · V1.03Fix5（百度分卷包）"
+    size: "约 156.8 GB"
 ---
 
 ## 水晶秩序下的冲突

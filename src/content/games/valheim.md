@@ -21,6 +21,11 @@ downloads:
     code: 7sGD
     label: 游戏本体
     size: 约 6.2 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/16s63Fx74_ynloZeOlFbbuA?pwd=eozd"
+    code: 'eozd'
+    label: "游戏本体"
+    size: "约 6.2 GB"
 ---
 
 ## 在新的世界建立庇护所

@@ -21,6 +21,11 @@ downloads:
     code: 5nB8
     label: 游戏本体
     size: 约 50.7 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1HuKYi9PGMourwHd0tN5rBQ?pwd=cvjp"
+    code: 'cvjp'
+    label: "游戏本体"
+    size: "约 50.7 GB"
 ---
 
 ## 从囚徒走向更大的纷争

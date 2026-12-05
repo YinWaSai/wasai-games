@@ -21,6 +21,11 @@ downloads:
     code: Efzb
     label: 游戏本体
     size: 约 56.2 GB
+  - disk: baidu
+    url: "https://pan.baidu.com/s/1Sgyh30cmk3BCMrWTa2GOrw?pwd=w3q1"
+    code: 'w3q1'
+    label: "游戏本体"
+    size: "约 56.2 GB"
 ---
 
 ## 走入失控的人偶之城
