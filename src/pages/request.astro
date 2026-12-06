@@ -7,7 +7,7 @@ const copy = SITE.gameRequests;
 
 <Base title={`${copy.label} · ${SITE.name}`} description={copy.description}>
   <div class="wrap detail request-page">
-    <a class="back" href="/#all">
+    <a class="back" href="/#all" data-library-back>
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M15 18l-6-6 6-6" />
       </svg>
@@ -63,7 +63,7 @@ const copy = SITE.gameRequests;
           <p>{copy.successText}</p>
           <div class="receipt"><span>{copy.deadlineLabel}</span><strong id="request-deadline"></strong><span>{copy.receiptLabel}</span><code id="request-receipt"></code></div>
           <button class="btn" id="request-another" type="button">{copy.another}</button>
-          <a class="success-back" href="/#all">{copy.back} →</a>
+          <a class="success-back" href="/#all" data-library-back>{copy.back} →</a>
         </section>
       </div>
     </div>

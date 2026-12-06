@@ -282,6 +282,13 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-06 — 返回游戏库时恢复原浏览位置
+
+- `src/config/navigation.js`、`src/scripts/library-navigation.ts`、`src/layouts/Base.astro`：在当前标签页记住离开游戏库时的位置、游戏卡片与搜索/标签 URL；正常返回优先使用浏览器原历史记录，详情刷新保留上下文，相关游戏跳转后也可回原卡片，记录仅临时保存在当前标签页，不记录表单联系方式
+- `src/scripts/library-navigation.ts`：显式返回前统一保存恢复请求，首页每次 `pageshow`（含前进后退缓存）重新读取并校准原卡片位置，原生恢复准确时不重复滚动，避免浏览器未恢复时退回首行
+- `src/pages/{request.astro,game/[slug].astro}`：详情页和求游戏页的返回入口接入位置恢复，沿用首页搜索与标签历史状态；直接访问、存储不可用或无 JavaScript 时仍保留安全的游戏库链接，保留此前固定导航的锚点留白
+- `AGENTS.md`：记录本次返回行为修复；验证包含 `npm run build`、桌面与手机真实点击、筛选与滚动恢复、刷新和相关游戏、直接访问及降级、部署与线上核对
+
 ### 2026-12-06 — 将求游戏提示移至游戏库底部
 
 - `src/pages/index.astro`：按用户截图要求，将「没找到想玩的游戏？」及两小时回复说明移到全部游戏卡片之后、页脚之前；手机、平板和电脑统一位置，保留原入口、文案与外观

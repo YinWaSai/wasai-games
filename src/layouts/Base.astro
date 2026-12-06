@@ -60,3 +60,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.u
     {!noindex && <Analytics />}
   </body>
 </html>
+
+<script>
+  import '../scripts/library-navigation';
+</script>
