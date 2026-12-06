@@ -180,3 +180,16 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
     })();
   </script>
 </Base>
+
+<style>
+  /* Leave room for the sticky navigation when returning to the game library. */
+  #all {
+    scroll-margin-top: 84px;
+  }
+
+  @media (max-width: 560px) {
+    #all {
+      scroll-margin-top: 120px;
+    }
+  }
+</style>
