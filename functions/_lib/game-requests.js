@@ -191,6 +191,9 @@ export function validateRequestList(url) {
 }
 
 export async function listGameRequests(db, { status, page }, now = new Date()) {
+  const retentionCutoff = new Date(now.getTime() - REQUESTS.repliedRetentionDays * 24 * 60 * 60 * 1000).toISOString();
+  successful(await db.prepare(`DELETE FROM game_requests
+    WHERE status = 'replied' AND replied_at IS NOT NULL AND replied_at < ?`).bind(retentionCutoff).run());
   const where = status === 'all' ? '' : 'WHERE status = ?';
   const filter = status === 'all' ? [] : [status];
   const order = status === 'pending' ? 'ASC' : 'DESC';

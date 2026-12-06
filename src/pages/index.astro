@@ -137,6 +137,13 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
       var empty = document.getElementById('empty');
       var countEl = document.getElementById('count');
       var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-card]'));
+      var cardTags = new Map(cards.map(function (card) {
+        try {
+          return [card, new Set(JSON.parse(card.getAttribute('data-tags') || '[]'))];
+        } catch (e) {
+          return [card, new Set()];
+        }
+      }));
       var chips = Array.prototype.slice.call(document.querySelectorAll('#tag-row [data-tag]'));
       var state = { q: '', tag: '' };
       var toolbar = document.getElementById('library-toolbar');
@@ -175,7 +182,7 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
         var shown = 0;
         cards.forEach(function (card) {
           var okText = !q || (card.getAttribute('data-search') || '').indexOf(q) > -1;
-          var okTag = !state.tag || (card.getAttribute('data-tags') || '').indexOf(state.tag) > -1;
+          var okTag = !state.tag || cardTags.get(card).has(state.tag);
           var visible = okText && okTag;
           card.style.display = visible ? '' : 'none';
           if (visible) shown++;

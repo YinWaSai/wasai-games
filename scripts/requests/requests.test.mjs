@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { createGameRequest, ensureGameRequestsSchema, GAME_REQUEST_SCHEMA, listGameRequests, readRequestBody, updateGameRequest, validateGameRequest, validateRequestList } from '../../functions/_lib/game-requests.js';
+import { REQUESTS } from '../../src/config/requests.js';
 import { onRequest as submit } from '../../functions/api/game-requests.js';
 import { onRequest as manage } from '../../functions/manage/api/game-requests.js';
 import { onRequest as authenticate } from '../../functions/manage/_middleware.js';
@@ -257,6 +258,32 @@ test('admin pending-first order, counts, pages and reply/reopen state preserve d
   assert.equal(reopened.repliedAt, null);
   assert.equal(reopened.replyDueAt, due);
   assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM game_requests').get().n, 23);
+});
+
+test('admin listing removes replied requests older than retention but keeps pending and boundary records', async (t) => {
+  const { db, sqlite, env } = database(t);
+  const now = instant;
+  const cutoff = new Date(now.getTime() - REQUESTS.repliedRetentionDays * 24 * 60 * 60 * 1000);
+  const timestamps = [
+    new Date(cutoff.getTime() - 1),
+    cutoff,
+    new Date(now.getTime() - 24 * 60 * 60 * 1000),
+    new Date(cutoff.getTime() - 10 * 24 * 60 * 60 * 1000),
+  ];
+
+  for (let i = 0; i < timestamps.length; i++) {
+    const id = uuid(i + 1);
+    const response = await createGameRequest(db, validateGameRequest(valid({ id, contact: String(100000 + i) })),
+      request(valid(), { headers: { 'CF-Connecting-IP': `192.0.2.${i + 1}` } }), env.MANAGE_PASS, timestamps[i]);
+    assert.equal(response.status, 201);
+    if (i < 3) await updateGameRequest(db, { id, status: 'replied' }, timestamps[i]);
+  }
+
+  const listed = await listGameRequests(db, { status: 'all', page: 1 }, now);
+  assert.equal(listed.total, 3);
+  assert.deepEqual(new Set(listed.items.map((item) => item.id)), new Set([uuid(2), uuid(3), uuid(4)]));
+  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM game_requests WHERE status = \'pending\'').get().n, 1);
+  assert.equal(sqlite.prepare('SELECT COUNT(*) AS n FROM game_requests WHERE status = \'replied\'').get().n, 2);
 });
 
 test('admin list query validation and unavailable storage do not fabricate empty lists', async (t) => {

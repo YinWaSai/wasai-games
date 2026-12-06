@@ -9,11 +9,21 @@ import { SITE } from '../config/site';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
   noindex?: boolean;
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const { title, description = SITE.description, image, noindex = false } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+let socialImage: URL | undefined;
+if (image) {
+  try {
+    const candidate = new URL(image, SITE.url);
+    if (candidate.protocol === 'https:' || candidate.protocol === 'http:') socialImage = candidate;
+  } catch {
+    // Invalid content metadata should not produce a broken social preview URL.
+  }
+}
 ---
 
 <!doctype html>
@@ -28,10 +38,13 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.u
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0a0c11" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical.href} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {socialImage && <meta property="og:image" content={socialImage.href} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    {socialImage && <meta name="twitter:image" content={socialImage.href} />}
     <script is:inline>
       (function () {
         try {

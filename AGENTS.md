@@ -282,6 +282,17 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-06 — 完善游戏库性能、数据保留与维护工具
+
+- `astro.config.mjs`、`scripts/rehype-lazy-images.mjs`：为 Markdown 正文图片在构建期添加延迟加载与异步解码，避免影响页面封面
+- `src/components/GameCard.astro`、`src/pages/index.astro`：改用 JSON 标签列表和完整值比较，修复「生存」等短标签误匹配长标签
+- `scripts/lib/game-files.mjs`、`scripts/new-game.mjs`、`scripts/new-game.test.mjs`、`package.json`：校验 slug、将写入限制在条目目录并禁止覆盖；移除过时精选问题、误导性默认标签和示例下载链接，添加安全回归测试
+- `functions/_lib/game-requests.js`、`src/config/requests.js`、`src/config/site.ts`、`src/config/manage-requests.ts`、`docs/game-requests.md`、`scripts/requests/requests.test.mjs`：已回复请求在后台读取列表时，删除回复时间超过 90 天的记录；待回复记录保留，并向访客与站长说明保留方式
+- `src/layouts/Base.astro`、`src/pages/game/[slug].astro`：补充绝对 Open Graph 页面地址与游戏封面预览；无封面的页面使用标准摘要卡片
+- `README.md`：将已关闭的精选推荐描述更新为当前首页推荐封面和游戏库
+- 原因：降低长详情页的图片加载开销，修正标签筛选与条目创建的边界风险，缩短已处理请求中联系方式的保留时间，并改善分享预览和项目说明
+- 验证：`npm run build` 生成 108 页；`npm run test:new-game`、`npm run test:requests`、`npm run test:analytics`、`npm run test:import` 共 46 项通过；检查构建产物中的图片加载属性、标签数据和分享元信息
+
 ### 2026-12-06 — 显式放开抓取并覆盖旧规则缓存
 
 - `public/robots.txt`：仅保留 `User-agent: *` 与 `Allow: /`，明确放开本站自定义规则范围内的抓取，不再设置搜索白名单、采集黑名单或任何禁止路径

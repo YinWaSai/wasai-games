@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { SITE } from './src/config/site';
+import rehypeLazyImages from './scripts/rehype-lazy-images.mjs';
 
 export default defineConfig({
   site: SITE.url,
@@ -11,5 +12,8 @@ export default defineConfig({
   ],
   build: {
     format: 'directory',
+  },
+  markdown: {
+    rehypePlugins: [rehypeLazyImages],
   },
 });

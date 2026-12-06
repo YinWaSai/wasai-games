@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "new": "node scripts/new-game.mjs",
     "import": "node scripts/import-games.mjs",
+    "test:new-game": "node --test scripts/new-game.test.mjs",
     "test:import": "node --test scripts/import/import.test.mjs",
     "test:analytics": "node --test scripts/analytics/analytics.test.mjs",
     "test:requests": "node --test scripts/requests/requests.test.mjs"

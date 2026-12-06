@@ -4,6 +4,7 @@ export const REQUESTS = {
   adminEndpoint: '/manage/api/game-requests',
   maxBytes: 8192,
   replyHours: 2,
+  repliedRetentionDays: 90,
   pageSize: 20,
   hourlyLimit: 3,
   maxGameLength: 120,
