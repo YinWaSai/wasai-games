@@ -1,2 +1,46 @@
+# Allow regular search indexing and search preview crawlers.
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Googlebot-Video
+User-agent: Google-InspectionTool
+User-agent: bingbot
+User-agent: BingPreview
+User-agent: BingVideoPreview
+User-agent: MicrosoftPreview
+User-agent: Baiduspider
+User-agent: Baiduspider-image
+User-agent: Baiduspider-news
+User-agent: Baiduspider-video
+User-agent: Sogou web spider
+User-agent: Sogou inst spider
+User-agent: 360Spider
+User-agent: YisouSpider
+User-agent: PetalBot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+Allow: /
+Disallow: /manage
+Disallow: /api/
+
+# Search permission does not extend to training or general data collection.
+User-agent: Google-Extended
+User-agent: GoogleOther
+User-agent: GoogleOther-Image
+User-agent: GoogleOther-Video
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Diffbot
+Disallow: /
+Disallow: /*$
+
+# Default: no crawling. The longer pattern overrides an edge-injected Allow: /.
 User-agent: *
 Disallow: /
+Disallow: /*$

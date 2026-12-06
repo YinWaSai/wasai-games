@@ -282,6 +282,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-06 — 保留正规搜索引擎并限制采集爬虫
+
+- `public/robots.txt`：按用户补充要求，将上一版全禁改为允许百度、Google、必应、搜狗、360、神马、华为花瓣、DuckDuckGo、Apple 与 Yandex 的正常搜索抓取；搜索组仍禁止抓取后台与接口，其他爬虫默认禁止，训练与通用数据采集爬虫单独拒绝
+- 正式域名存在 Cloudflare 自动追加的通配 `Allow: /`；使用 RFC 9309 的更长全路径拒绝模式 `Disallow: /*$` 避免同长规则放行，保留传统 `Disallow: /`，并核对线上合并结果；没有更改 Cloudflare 管理设置
+- `AGENTS.md`：记录本次范围修正；验证包含 `npm run build`、原始与边缘合并规则的解析检查、搜索引擎允许与采集爬虫拒绝、双域名和部署结果核对。robots.txt 依赖爬虫遵守，不能强制阻止恶意或冒名抓取
+
 ### 2026-12-06 — 禁止所有爬虫抓取全站
 
 - `public/robots.txt`：按用户要求增加根路径爬虫规则，以 `User-agent: *` 和 `Disallow: /` 禁止所有遵守协议的爬虫抓取全站页面与资源；不设置例外放行
