@@ -932,7 +932,7 @@ html[data-theme='dark'] .cover-letter {
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 560px) {
   .header-inner {
     height: auto;
     flex-wrap: wrap;

@@ -1,0 +1,20 @@
+---
+import { SITE } from '../config/site';
+const copy = SITE.gameRequests;
+---
+
+<aside class="request-prompt" aria-label={copy.label}>
+  <div>
+    <strong>{copy.prompt}</strong>
+    <p>{copy.promptText}</p>
+  </div>
+  <a class="btn btn-ghost" href={copy.href}>{copy.label}<span aria-hidden="true">↗</span></a>
+</aside>
+
+<style>
+  .request-prompt { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 0 0 28px; padding: 18px 22px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--accent-soft); }
+  strong { font-size: 15px; font-weight: 650; }
+  p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+  a { flex-shrink: 0; gap: 14px; }
+  @media (max-width: 560px) { .request-prompt { align-items: flex-start; padding: 16px; gap: 12px; } p { font-size: 12px; } a { min-height: 40px; padding: 8px 12px; gap: 8px; } }
+</style>

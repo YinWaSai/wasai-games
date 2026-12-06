@@ -17,6 +17,7 @@
 - **一页看懂关键信息**：平台、版本、容量、运行说明、内容特色和截图集中展示。
 - **多种获取方式**：网盘分享或官方直链统一收纳，提取码支持点击复制。
 - **清爽的浏览体验**：支持深色 / 浅色主题、移动端浏览和 GitHub Discussions 评论。
+- **想玩什么，直接提**：求游戏表单必填联系方式，提交后 2 小时内回复；请求只供站长在受保护后台处理。
 
 ## 为什么做这个站
 
@@ -78,7 +79,7 @@ public/              favicon、封面与正文图片
 - Markdown + Zod：维护内容与校验字段
 - 原生 CSS：无 Tailwind，支持深浅色主题
 - Cloudflare Pages：托管静态站点
-- Cloudflare Pages Functions + D1：仅用于匿名统计和受保护的站长后台
+- Cloudflare Pages Functions + D1：用于匿名统计、求游戏提交和受保护的站长后台，游戏内容页面仍静态生成
 - Giscus：基于 GitHub Discussions 的评论
 
 ## 部署

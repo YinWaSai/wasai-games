@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
+import { MANAGE_REQUESTS } from '../config/manage-requests';
 
 const games = await getCollection('games', ({ data }) => !data.draft);
 const titles = Object.fromEntries(games.map((game) => [game.id, game.data.title]));
@@ -18,6 +19,40 @@ const discussionsUrl = `https://github.com/${SITE.repo.owner}/${SITE.repo.name}/
       </div>
       <a class="btn btn-ghost" href="/">回到网站 <span aria-hidden="true">↗</span></a>
     </div>
+
+    <section class="request-manager" data-request-manager aria-labelledby="requests-heading" aria-busy="true">
+      <div class="request-manager-heading">
+        <div>
+          <h2 id="requests-heading">{MANAGE_REQUESTS.title}</h2>
+          <p>{MANAGE_REQUESTS.description}</p>
+        </div>
+        <div class="request-manager-counts" aria-label={MANAGE_REQUESTS.countLabel}>
+          <span>{MANAGE_REQUESTS.pendingLabel}<strong id="requests-pending">—</strong></span>
+          <span class="request-manager-overdue">{MANAGE_REQUESTS.overdueLabel}<strong id="requests-overdue">—</strong></span>
+        </div>
+      </div>
+      <div class="request-manager-toolbar">
+        <label for="requests-filter">{MANAGE_REQUESTS.filterLabel}</label>
+        <select id="requests-filter">
+          <option value="pending">{MANAGE_REQUESTS.filters.pending}</option>
+          <option value="replied">{MANAGE_REQUESTS.filters.replied}</option>
+          <option value="all">{MANAGE_REQUESTS.filters.all}</option>
+        </select>
+        <button class="btn btn-ghost" type="button" id="requests-refresh">{MANAGE_REQUESTS.refresh}</button>
+      </div>
+      <p class="request-manager-status" id="requests-status" role="status" aria-live="polite">{MANAGE_REQUESTS.loading}</p>
+      <div class="request-manager-error" id="requests-error" role="alert" hidden>
+        <p id="requests-error-text"></p>
+        <button class="btn btn-ghost" type="button" id="requests-retry">{MANAGE_REQUESTS.retry}</button>
+      </div>
+      <p class="request-manager-empty" id="requests-empty" hidden></p>
+      <ul class="request-manager-list" id="requests-list" hidden></ul>
+      <nav class="request-manager-pagination" id="requests-pagination" aria-label={MANAGE_REQUESTS.paginationLabel} hidden>
+        <button class="btn btn-ghost" type="button" id="requests-previous">{MANAGE_REQUESTS.previous}</button>
+        <span id="requests-page"></span>
+        <button class="btn btn-ghost" type="button" id="requests-next">{MANAGE_REQUESTS.next}</button>
+      </nav>
+    </section>
 
     <div class="dashboard-toolbar">
       <div class="dashboard-period">
@@ -126,7 +161,60 @@ const discussionsUrl = `https://github.com/${SITE.repo.owner}/${SITE.repo.name}/
 
 <script>
   import '../scripts/manage';
+  import '../scripts/manage-requests';
 </script>
+
+<style>
+  .request-manager { margin: 0 0 28px; padding: 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .request-manager-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .request-manager h2 { margin: 0; font-size: 19px; line-height: 1.4; }
+  .request-manager-heading p { max-width: 650px; margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+  .request-manager-counts { display: flex; flex-shrink: 0; gap: 20px; }
+  .request-manager-counts span { display: grid; gap: 2px; color: var(--muted); font-size: 11px; }
+  .request-manager-counts strong { color: var(--text); font-size: 25px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .request-manager-overdue strong { color: var(--status-danger); }
+  .request-manager-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .request-manager-toolbar label { font-size: 12px; font-weight: 600; }
+  .request-manager-toolbar select { font: inherit; font-size: 13px; min-height: 42px; padding: 7px 28px 7px 10px; border: 1px solid var(--border); border-radius: 9px; color: var(--text); background: var(--surface-2); }
+  .request-manager-toolbar > button { margin-left: auto; }
+  .request-manager-toolbar select:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .request-manager-status { margin: 12px 0; min-height: 21px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+  .request-manager-error { padding: 14px; border: 1px solid var(--status-danger); border-radius: 10px; }
+  .request-manager-error p { color: var(--status-danger); margin: 0 0 12px; font-size: 13px; }
+  .request-manager-empty { color: var(--muted); font-size: 13px; text-align: center; padding: 18px 0; margin: 0; }
+  .request-manager-list { padding: 0; margin: 0; list-style: none; }
+  .request-manager-pagination { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .request-manager-pagination span { text-align: center; color: var(--muted); font-size: 12px; }
+  .request-manager-pagination button { flex-shrink: 0; }
+  .request-manager :global(.request-card) { padding: 18px 0; border-top: 1px solid var(--border); }
+  .request-manager :global(.request-card-heading) { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .request-manager :global(.request-card h3) { min-width: 0; margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+  .request-manager :global(.request-card-badge) { flex-shrink: 0; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); color: var(--muted); font-size: 11px; }
+  .request-manager :global(.request-card-badge.is-overdue) { color: var(--status-danger); background: color-mix(in srgb, var(--status-danger) 9%, var(--surface)); }
+  .request-manager :global(.request-card-badge.is-replied) { color: var(--status-success); background: color-mix(in srgb, var(--status-success) 9%, var(--surface)); }
+  .request-manager :global(.request-card-notes) { color: var(--text); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 10px 0; }
+  .request-manager :global(.request-card-contact) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .request-manager :global(.request-card-contact-label) { color: var(--muted); font-size: 12px; }
+  .request-manager :global(.request-card-contact-value) { min-width: 0; max-width: 100%; color: var(--text); font-size: 14px; user-select: text; overflow-wrap: anywhere; }
+  .request-manager :global(.request-card-copy) { padding: 5px 10px; font-size: 11px; min-height: 34px; }
+  .request-manager :global(.request-card-meta) { display: flex; flex-wrap: wrap; gap: 5px 20px; color: var(--muted); font-size: 11px; margin: 12px 0; }
+  .request-manager :global(.request-card-meta .is-overdue) { color: var(--status-danger); }
+  .request-manager :global(.request-card-action) { min-height: 40px; font-size: 12px; }
+  @media (max-width: 560px) {
+    .request-manager { padding: 17px 14px; }
+    .request-manager-heading { flex-direction: column; gap: 14px; }
+    .request-manager-counts { gap: 24px; }
+    .request-manager-counts span { display: flex; align-items: baseline; gap: 8px; }
+    .request-manager-counts strong { font-size: 22px; }
+    .request-manager-toolbar { gap: 8px; }
+    .request-manager-toolbar > button { font-size: 11px; padding-inline: 10px; }
+    .request-manager-pagination { gap: 6px; }
+    .request-manager-pagination button { padding-inline: 10px; font-size: 11px; }
+    .request-manager :global(.request-card-heading) { gap: 8px; }
+    .request-manager :global(.request-card h3) { font-size: 15px; }
+    .request-manager :global(.request-card-meta) { flex-direction: column; gap: 4px; }
+  }
+</style>
 
 <style is:global>
   .dashboard { padding-block: 38px 56px; }

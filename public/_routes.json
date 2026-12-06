@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/manage", "/manage/*", "/api/events"],
+  "include": ["/manage", "/manage/*", "/api/events", "/api/game-requests"],
   "exclude": []
 }

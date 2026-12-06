@@ -26,6 +26,44 @@ export const SITE = {
   /** 联系邮箱，留空则不显示 */
   email: 'yif12138@gmail.com',
 
+  /** 求游戏：入口、表单与回复承诺集中维护 */
+  gameRequests: {
+    href: '/request/',
+    label: '求游戏',
+    prompt: '没找到想玩的游戏？',
+    promptText: '告诉我们你的心愿，提交后 2 小时内回复。',
+    title: '下一款想玩的，交给我们找',
+    description: '填下游戏名称和联系方式，我们会在提交后 2 小时内与你联系。',
+    promise: '提交后 2 小时内回复',
+    promiseNote: '回复会告知查找进展或获取建议。',
+    privacy: '联系方式仅供站长回复本次请求，不会公开展示。请确保账号可被搜索、邮箱能正常收信。',
+    gameLabel: '想玩的游戏',
+    gamePlaceholder: '填写游戏中文名或英文名',
+    gameHint: '尽量填写完整名称，有版本或平台要求可写在补充说明里。',
+    contactTypeLabel: '联系方式',
+    contactLabel: '联系账号',
+    contactHints: {
+      qq: { placeholder: '填写你的 QQ 号', hint: '5–12 位 QQ 号，请允许通过 QQ 号查找你。', invalid: '请填写有效的 QQ 号（5–12 位数字）。' },
+      wechat: { placeholder: '填写你的微信号', hint: '填写微信号，非微信昵称；请开启通过微信号找到你。', invalid: '请填写有效的微信号（6–20 位，以字母开头，可含数字、下划线或短横线）。' },
+      email: { placeholder: 'you@example.com', hint: '请填写常用邮箱，并留意收件箱及垃圾邮件。', invalid: '请填写有效的邮箱地址。' },
+    },
+    notesLabel: '补充说明',
+    optional: '选填',
+    notesPlaceholder: '例如：想要的版本、游玩平台、语言或其他要求',
+    submit: '提交心愿',
+    submitting: '正在提交…',
+    successTitle: '心愿已收到',
+    successText: '我们会通过你留下的联系方式，在以下时间前回复，请留意消息。',
+    deadlineLabel: '回复截止 · 北京时间',
+    receiptLabel: '请求编号',
+    another: '再求一款游戏',
+    back: '返回游戏库',
+    noScript: '提交表单需要启用 JavaScript，也可以通过页脚邮箱联系站长。',
+    networkError: '暂时无法确认提交结果，请保留当前填写内容，稍后点击重试。',
+    unavailable: '暂时无法提交，请稍后重试，或通过页脚邮箱联系站长。',
+    invalidGame: '请填写想玩的游戏名称。',
+  },
+
   /** QQ 交流群：首页与页脚共用入口，群信息和文案统一在这里维护 */
   community: {
     enabled: true,
@@ -81,6 +119,7 @@ export const SITE = {
   nav: [
     { href: '/', label: '首页' },
     { href: '/#all', label: '全部资源' },
+    { href: '/request/', label: '求游戏' },
     { href: '/about/', label: '关于' },
   ],
 
@@ -97,6 +136,7 @@ export const SITE = {
     copyright: '',
     links: [
       { href: '/about/', label: '关于本站' },
+      { href: '/request/', label: '求游戏' },
       { href: '/manage/', label: '站长后台' },
     ],
   },

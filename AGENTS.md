@@ -34,6 +34,8 @@
 
 **用户于 2026-12-04 明确授权的例外**：站长后台可使用 Cloudflare D1 与少量统计接口，保存匿名访问与下载按钮点击；`/manage` 及其统计查询仍使用现有 `MANAGE_USER` / `MANAGE_PASS` 验证。`public/_routes.json` 将函数限定为 `/manage`、`/manage/*`、`/api/events`，普通内容页面仍由静态资源直接返回。不要将此例外扩展为内容数据库或其它业务后端。
 
+**用户于 2026-12-06 明确授权的求游戏功能例外**：允许静态 `/request/` 表单通过 `/api/game-requests` 将访客手填的游戏名称、必填联系方式和选填说明保存到现有 D1 `ANALYTICS_DB` 的独立 `game_requests` 表；联系方式只供沿用现有认证的 `/manage/api/game-requests` 读取，不进入公开页面、仓库或统计。界面承诺提交后 2 小时内回复，后台显示截止和超时提醒，由站长通过所填渠道实际回复后标记状态；不表示系统自动发送消息或保证 2 小时内上架。新增接口允许幂等初始化自身表、索引与摘要清理触发器（与 `migrations/0002_game_requests.sql` 一致），不得变动游戏内容或已有统计表。函数路由仅新增 `/api/game-requests`，游戏页面继续静态分发。
+
 ---
 
 ## 2. 快速开始
@@ -104,6 +106,7 @@ npm run new       # 交互式生成一个新条目的 .md 骨架
 | `description` | 默认 meta description |
 | `author` / `email` | 作者信息（email 留空则不渲染） |
 | `community` | QQ 交流群开关、群号、加群链接、二维码与弹窗文案，供首页和全站页脚共用 |
+| `gameRequests` | 求游戏入口、表单字段提示、联系方式说明、提交结果与 2 小时回复承诺；共享接口和限制在 `src/config/requests.js`，后台文案在 `src/config/manage-requests.ts` |
 | `hero` | 首页大标题三段：`title` + `accent`（渐变字）+ `text` |
 | `nav` | 顶部导航数组 `{ href, label }` |
 | `sections` | 首页区块标题：`featured` / `featuredNote` / `all` |
@@ -277,6 +280,15 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 ## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-06 — 增加求游戏表单与两小时回复承诺
+
+- `src/config/{site.ts,requests.js,manage-requests.ts}`、`src/components/GameRequestPrompt.astro`、`src/pages/{index.astro,request.astro}`、`src/scripts/game-request.ts`：在首页、导航和页脚增加求游戏入口，支持填写游戏、必填 QQ/微信/邮箱及选填说明；明确提交后 2 小时内回复，成功后提供请求编号与北京时间截止，提交失败保留内容并支持同编号重试
+- `functions/{_lib/game-requests.js,api/game-requests.js,manage/api/game-requests.js}`、`migrations/0002_game_requests.sql`、`public/_routes.json`：复用现有 D1 保存独立请求，联系方式只经认证后台读取；增加服务端校验、流式请求大小限制、同源限制、原子限流、幂等提交及新表自动初始化，不保存原始 IP；限流摘要超过 24 小时在后续提交时清除
+- `src/pages/manage.astro`、`src/scripts/manage-requests.ts`：新增独立于访问统计的请求面板，显示待回复/超时、联系方式、截止时间，支持筛选、分页、复制与回复状态管理；标记操作不会自动向访客发消息
+- `src/styles/global.css`：窄屏导航提前换行，适配新增求游戏入口；`package.json`、`scripts/requests/requests.test.mjs`：接入请求校验、隐私、认证、真实 SQLite、初始化及状态管理测试；`AGENTS.md`：记录用户本次授权的后台功能例外与维护方式
+- `docs/game-requests.md`、`README.md`：补充入口、回复流程与部署说明，明确站长需实际联系访客、后台标记不发送消息
+- 验证：16 项求游戏测试与 12 项统计/认证回归通过，真实本地 Pages Functions + D1 的首次建表、必填联系方式、回执、幂等及回复状态通过；浏览器检查表单校验、失败重试、后台状态与 320/390/401/430/560/1280px 深浅主题布局，执行 `npm run build`
 
 ### 2026-12-06 — 替换 GTA6 为 v0.2.3 并更新下载入口
 

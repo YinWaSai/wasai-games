@@ -10,7 +10,8 @@
     "new": "node scripts/new-game.mjs",
     "import": "node scripts/import-games.mjs",
     "test:import": "node --test scripts/import/import.test.mjs",
-    "test:analytics": "node --test scripts/analytics/analytics.test.mjs"
+    "test:analytics": "node --test scripts/analytics/analytics.test.mjs",
+    "test:requests": "node --test scripts/requests/requests.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.0",

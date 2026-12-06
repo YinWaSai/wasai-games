@@ -1,0 +1,120 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { REQUESTS } from '../config/requests.js';
+const copy = SITE.gameRequests;
+---
+
+<Base title={`${copy.label} · ${SITE.name}`} description={copy.description}>
+  <div class="wrap request-page">
+    <a class="request-back" href="/#all">← {copy.back}</a>
+    <div class="request-layout">
+      <div class="request-intro">
+        <p class="eyebrow">{copy.label}</p>
+        <h1>{copy.title}</h1>
+        <p class="intro-text">{copy.description}</p>
+        <div class="reply-promise">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><strong>{copy.promise}</strong><p>{copy.promiseNote}</p></div>
+        </div>
+      </div>
+      <div class="request-card">
+        <form id="game-request-form" action={REQUESTS.endpoint} method="post">
+          <fieldset id="game-request-fields">
+            <div class="request-field">
+              <label for="request-game">{copy.gameLabel}<span aria-hidden="true"> *</span></label>
+              <input id="request-game" name="game" required maxlength={REQUESTS.maxGameLength} placeholder={copy.gamePlaceholder} aria-describedby="request-game-hint" autocomplete="off" />
+              <small id="request-game-hint">{copy.gameHint}</small>
+            </div>
+            <div class="request-contact-row">
+              <div class="request-field">
+                <label for="request-contact-type">{copy.contactTypeLabel}<span aria-hidden="true"> *</span></label>
+                <select id="request-contact-type" name="contactType" required>
+                  {REQUESTS.contactTypes.map((type) => <option value={type.value}>{type.label}</option>)}
+                </select>
+              </div>
+              <div class="request-field">
+                <label for="request-contact">{copy.contactLabel}<span aria-hidden="true"> *</span></label>
+                <input id="request-contact" name="contact" required maxlength="254" placeholder={copy.contactHints.qq.placeholder} autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="request-contact-hint" />
+              </div>
+            </div>
+            <small class="contact-hint" id="request-contact-hint">{copy.contactHints.qq.hint}</small>
+            <div class="request-field notes-field">
+              <label for="request-notes">{copy.notesLabel}<span class="optional">{copy.optional}</span></label>
+              <textarea id="request-notes" name="notes" rows="4" maxlength={REQUESTS.maxNotesLength} placeholder={copy.notesPlaceholder}></textarea>
+            </div>
+            <div class="request-trap" aria-hidden="true" inert>
+              <label for="request-website">Website</label><input id="request-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <p class="privacy-note">{copy.privacy}</p>
+            <button class="btn request-submit" id="request-submit" type="submit" disabled>{copy.submit}<span aria-hidden="true">→</span></button>
+          </fieldset>
+          <p class="request-status" id="request-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <noscript><p class="noscript-note">{copy.noScript}</p></noscript>
+        </form>
+        <section id="request-success" class="request-success" aria-labelledby="request-success-title" hidden>
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <h2 id="request-success-title" tabindex="-1">{copy.successTitle}</h2>
+          <p>{copy.successText}</p>
+          <div class="receipt"><span>{copy.deadlineLabel}</span><strong id="request-deadline"></strong><span>{copy.receiptLabel}</span><code id="request-receipt"></code></div>
+          <button class="btn" id="request-another" type="button">{copy.another}</button>
+          <a class="success-back" href="/#all">{copy.back} →</a>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/game-request';
+</script>
+
+<style>
+  .request-page { padding-block: 36px 24px; }
+  .request-back { display: inline-block; margin-bottom: 32px; color: var(--muted); font-size: 13px; }
+  .request-back:hover, .success-back:hover { color: var(--accent-text); }
+  .request-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 64px; align-items: start; }
+  .request-intro { padding-top: 16px; }
+  .eyebrow { margin: 0 0 16px; color: var(--accent-text); font-size: 13px; font-weight: 650; }
+  h1 { max-width: 430px; margin: 0 0 20px; font-size: clamp(30px, 3.5vw, 44px); line-height: 1.35; letter-spacing: -.03em; text-wrap: balance; }
+  .intro-text { margin: 0; max-width: 390px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+  .reply-promise { display: flex; align-items: flex-start; gap: 12px; margin-top: 32px; padding: 18px; border-radius: var(--radius); background: var(--accent-soft); color: var(--accent-text); }
+  .reply-promise svg { flex-shrink: 0; margin-top: 2px; }
+  .reply-promise strong { font-size: 15px; font-weight: 650; }
+  .reply-promise p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+  .request-card { min-width: 0; padding: 30px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+  fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .request-field { display: flex; min-width: 0; flex-direction: column; gap: 8px; }
+  label { font-size: 14px; font-weight: 600; }
+  label > span { color: var(--accent-text); }
+  .optional { margin-left: 8px; color: var(--muted); font-size: 11px; font-weight: 400; }
+  input, select, textarea { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; }
+  input, select { min-height: 46px; }
+  textarea { min-height: 110px; resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  small { display: block; color: var(--muted); font-size: 11px; line-height: 1.7; }
+  .request-contact-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; margin-top: 23px; }
+  .contact-hint { margin-top: 8px; }
+  .notes-field { margin-top: 23px; }
+  .privacy-note { margin: 20px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  .request-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .request-submit { justify-content: space-between; width: 100%; min-height: 48px; }
+  button { font: inherit; }
+  button:disabled { cursor: wait; opacity: .65; }
+  .request-status { margin: 12px 0 0; color: var(--status-danger); font-size: 13px; overflow-wrap: anywhere; }
+  .request-status:empty { display: none; }
+  .noscript-note { color: var(--status-warning); font-size: 13px; }
+  .request-success { text-align: center; padding: 20px 0; }
+  .request-success[hidden] { display: none; }
+  .success-mark { display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 18px; border-radius: 50%; background: var(--accent-soft); color: var(--status-success); font-size: 27px; }
+  h2 { margin: 0 0 10px; font-size: 26px; }
+  .request-success p { color: var(--muted); font-size: 14px; }
+  .receipt { display: flex; flex-direction: column; gap: 7px; margin: 24px 0; padding: 20px; border-radius: 12px; background: var(--bg); }
+  .receipt span { color: var(--muted); font-size: 11px; }
+  .receipt strong { margin-bottom: 10px; color: var(--accent-text); font-size: 20px; }
+  .receipt code { overflow-wrap: anywhere; font-size: 11px; }
+  .success-back { display: block; margin-top: 18px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 800px) { .request-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 600px; margin-inline: auto; } .request-intro { padding: 0; } h1, .intro-text { max-width: none; } .reply-promise { margin-top: 22px; } }
+  @media (max-width: 560px) { .request-page { padding-block: 24px 10px; } .request-back { margin-bottom: 24px; } .request-card { padding: 22px 18px; border-radius: 16px; } h1 { font-size: 30px; } .request-contact-row { grid-template-columns: 88px minmax(0, 1fr); gap: 9px; } .receipt { padding: 16px 12px; } .receipt strong { font-size: 18px; } }
+</style>
