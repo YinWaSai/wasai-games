@@ -111,8 +111,8 @@ export const POPULARITY = {
     'survival-log',
     'god-of-war',
   ],
-  /** 精选区使用热门顺序中的前几款，避免再维护一套独立顺序。 */
-  featuredCount: 6,
+  /** 精选区展示数量；设为 0 时不显示该区块。 */
+  featuredCount: 0,
   /** Hero 只从有封面的已上架条目中选取。 */
   showcaseCount: 3,
 } as const;

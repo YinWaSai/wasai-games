@@ -80,8 +80,6 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
       )}
     </section>
 
-    <GameRequestPrompt />
-
     <div class="toolbar">
       <div class="search-box">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -97,6 +95,8 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
         ))}
       </div>
     </div>
+
+    <GameRequestPrompt />
 
     {featured.length > 0 && (
       <section id="featured">

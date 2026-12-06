@@ -281,6 +281,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-06 — 简化首页并下移求游戏入口
+
+- `src/config/popularity.ts`：通过现有配置关闭「精选推荐 / 编辑挑了这几个」区块，避免与全部资源重复展示；首页首屏封面与全部资源顺序继续沿用原配置
+- `src/pages/index.astro`：将「没找到想玩的游戏？」求游戏提示移至搜索与标签筛选区下方，方便检索后直接提交心愿；复用现有组件与配置文案
+- `AGENTS.md`：记录本次首页调整；验证包含 `npm run build`、桌面和手机深浅主题布局、搜索与标签筛选、部署结果及线上页面核对
+
 ### 2026-12-06 — 将详情页返回文案统一为返回游戏库
 
 - `src/config/site.ts`、`src/pages/game/[slug].astro`：按用户截图反馈，将所有游戏详情页的「返回全部资源」改为「返回游戏库」，与求游戏页共用同一配置文案；保留原有胶囊样式和 `/#all` 跳转
