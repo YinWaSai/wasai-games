@@ -13,7 +13,7 @@ cover: '/gta6/00-cover.jpg'
 unzipPassword: 'laoquzhang.com'
 downloads:
   - disk: quark
-    url: '[https://pan.quark.cn/s/0b583b133777](https://pan.quark.cn/s/7486f7780a98)'
+    url: 'https://pan.quark.cn/s/7486f7780a98'
     label: '游戏本体 + 启动器 v0.2.3'
     size: '约 209.26 GB'
   - disk: baidu
