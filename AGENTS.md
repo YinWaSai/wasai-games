@@ -281,6 +281,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-06 — 统一求游戏页返回按钮
+
+- `src/pages/request.astro`：顶部「返回游戏库」复用详情页与关于页的全局 `.back` 胶囊按钮及箭头图标，移除独立纯文本链接样式，并复用窄屏 44px 点击高度
+- 原因：修复用户反馈的返回入口外观不一致；保留文案和 `/#all` 跳转，沿用现有深浅主题与页面布局
+- `AGENTS.md`：记录本次一致性修复；验证包含 `npm run build`、桌面与手机深浅主题按钮对照、部署和线上页面核对
+
 ### 2026-12-06 — 增加求游戏表单与两小时回复承诺
 
 - `src/config/{site.ts,requests.js,manage-requests.ts}`、`src/components/GameRequestPrompt.astro`、`src/pages/{index.astro,request.astro}`、`src/scripts/game-request.ts`：在首页、导航和页脚增加求游戏入口，支持填写游戏、必填 QQ/微信/邮箱及选填说明；明确提交后 2 小时内回复，成功后提供请求编号与北京时间截止，提交失败保留内容并支持同编号重试
