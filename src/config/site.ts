@@ -128,6 +128,16 @@ export const SITE = {
     { href: '/about/', label: '关于' },
   ],
 
+  /** 首页检索区：常用标签数量与展开文案 */
+  library: {
+    searchLabel: '搜索游戏',
+    searchPlaceholder: '搜索游戏名、标签…',
+    tagsLabel: '按游戏标签筛选',
+    previewTagCount: 8,
+    expandTags: '全部标签',
+    collapseTags: '收起标签',
+  },
+
   /** 首页区块标题 */
   sections: {
     featured: '精选推荐',

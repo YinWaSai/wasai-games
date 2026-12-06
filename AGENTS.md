@@ -109,6 +109,7 @@ npm run new       # 交互式生成一个新条目的 .md 骨架
 | `gameRequests` | 求游戏入口、表单字段提示、联系方式说明、提交结果与 2 小时回复承诺；共享接口和限制在 `src/config/requests.js`，后台文案在 `src/config/manage-requests.ts` |
 | `hero` | 首页大标题三段：`title` + `accent`（渐变字）+ `text` |
 | `nav` | 顶部导航数组 `{ href, label }` |
+| `library` | 首页搜索提示、常用标签数量与全部标签展开/收起文案 |
 | `sections` | 首页区块标题：`featured` / `featuredNote` / `all` |
 | `footer` | `copyright` 文案 + `links` 数组 |
 | `theme.default` | `'auto' \| 'dark' \| 'light'`，写入 `<html data-theme-default>` |
@@ -280,6 +281,13 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 ## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-06 — 协调首页组合与三端浏览节奏
+
+- `src/pages/index.astro`：保留现有封面、按钮和资源卡片外观，压缩首页首屏的外围留白；电脑与宽屏平板并列展示文案和封面，窄屏采用紧凑标题与横滑封面，避免平板堆叠占满首屏
+- 将游戏库标题、数量、搜索与标签组织为同一检索区，求游戏提示继续位于搜索下方；统一检索到资源列表的间距，保留游戏库锚点与固定导航留白
+- `src/config/site.ts`、`src/pages/index.astro`：常用标签默认展示 8 个，提供全部标签展开与收起；保留所有标签、原搜索筛选、URL 恢复及无 JavaScript 退化，选中的冷门标签始终可访问；新文案和数量集中配置
+- `AGENTS.md`：记录本次响应式组合优化；验证包含 `npm run build`、手机/平板/电脑深浅主题、断点与横向溢出、键盘与筛选交互、部署及线上核对
 
 ### 2026-12-06 — 将全部资源统一改名为游戏库
 

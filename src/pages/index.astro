@@ -80,24 +80,6 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
       )}
     </section>
 
-    <div class="toolbar">
-      <div class="search-box">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="11" cy="11" r="7" />
-          <path d="m16.5 16.5 4 4" />
-        </svg>
-        <input type="search" id="search" placeholder="搜索游戏名、标签…" autocomplete="off" />
-      </div>
-      <div class="tag-row" id="tag-row">
-        <button class="chip" data-tag="" aria-pressed="true">全部</button>
-        {tags.map(([tag, count]) => (
-          <button class="chip" data-tag={tag} aria-pressed="false">{tag} {count}</button>
-        ))}
-      </div>
-    </div>
-
-    <GameRequestPrompt />
-
     {featured.length > 0 && (
       <section id="featured">
         <div class="section-head">
@@ -110,10 +92,34 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
       </section>
     )}
 
-    <section id="all">
-      <div class="section-head">
-        <h2>{SITE.sections.all}</h2>
-        <span id="count">{all.length} 个条目</span>
+    <section id="all" class="library">
+      <div class="library-tools">
+        <div class="toolbar" id="library-toolbar" data-preview-tags={SITE.library.previewTagCount} role="search" aria-label={SITE.library.searchLabel}>
+          <div class="section-head">
+            <h2>{SITE.sections.all}</h2>
+            <span id="count" aria-live="polite" aria-atomic="true">{all.length} 个条目</span>
+          </div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m16.5 16.5 4 4" />
+            </svg>
+            <input type="search" id="search" aria-label={SITE.library.searchLabel} placeholder={SITE.library.searchPlaceholder} autocomplete="off" />
+          </div>
+          <div class="filter-bar">
+            <div class="tag-row" id="tag-row" role="group" aria-label={SITE.library.tagsLabel}>
+              <button type="button" class="chip" data-tag="" aria-pressed="true">全部</button>
+              {tags.map(([tag, count]) => (
+                <button type="button" class="chip" data-tag={tag} aria-pressed="false">{tag} {count}</button>
+              ))}
+            </div>
+            <button type="button" class="tag-toggle" id="tag-toggle" aria-expanded="false" aria-controls="tag-row" data-expand-label={SITE.library.expandTags} data-collapse-label={SITE.library.collapseTags} hidden>
+              <span>{SITE.library.expandTags}</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </div>
+        </div>
+        <GameRequestPrompt />
       </div>
       <div class="grid" id="grid">
         {all.map((game) => <GameCard game={game} />)}
@@ -131,6 +137,36 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
       var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-card]'));
       var chips = Array.prototype.slice.call(document.querySelectorAll('#tag-row [data-tag]'));
       var state = { q: '', tag: '' };
+      var toolbar = document.getElementById('library-toolbar');
+      var tagRow = document.getElementById('tag-row');
+      var tagToggle = document.getElementById('tag-toggle');
+      var previewTagCount = Number(toolbar.getAttribute('data-preview-tags')) || 8;
+      var tagsExpanded = false;
+
+      function revealActiveTag() {
+        var activeChip = chips.find(function (chip) { return chip.getAttribute('data-tag') === state.tag; }) || chips[0];
+        var chipBounds = activeChip.getBoundingClientRect();
+        var rowBounds = tagRow.getBoundingClientRect();
+        if (chipBounds.left < rowBounds.left || chipBounds.right > rowBounds.right) {
+          tagRow.scrollLeft += chipBounds.left - rowBounds.left - 4;
+        }
+      }
+
+      function updateTags() {
+        chips.forEach(function (chip, index) {
+          chip.hidden = !tagsExpanded && index > previewTagCount && chip.getAttribute('data-tag') !== state.tag;
+        });
+        toolbar.setAttribute('data-tags-expanded', String(tagsExpanded));
+        tagToggle.hidden = chips.length <= previewTagCount + 1;
+        tagToggle.setAttribute('aria-expanded', String(tagsExpanded));
+        tagToggle.querySelector('span').textContent = tagToggle.getAttribute(tagsExpanded ? 'data-collapse-label' : 'data-expand-label');
+      }
+
+      tagToggle.addEventListener('click', function () {
+        tagsExpanded = !tagsExpanded;
+        updateTags();
+        if (!tagsExpanded) revealActiveTag();
+      });
 
       function apply() {
         var q = state.q.trim().toLowerCase();
@@ -144,10 +180,11 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
         });
         empty.hidden = shown !== 0;
         countEl.textContent = shown + ' 个条目';
+        updateTags();
         var url = new URL(location.href);
         state.q ? url.searchParams.set('q', state.q) : url.searchParams.delete('q');
         state.tag ? url.searchParams.set('tag', state.tag) : url.searchParams.delete('tag');
-        history.replaceState(null, '', url);
+        history.replaceState(history.state, '', url);
       }
 
       input.addEventListener('input', function () {
@@ -176,20 +213,90 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
           c.setAttribute('aria-pressed', String(c.getAttribute('data-tag') === state.tag));
         });
       }
+      updateTags();
       if (state.q || state.tag) apply();
+      if (state.tag) revealActiveTag();
     })();
   </script>
 </Base>
 
 <style>
-  /* Leave room for the sticky navigation when returning to the game library. */
-  #all {
-    scroll-margin-top: 84px;
+  .hero {
+    min-height: 0;
+    margin: 16px 0 28px;
+    padding: 18px 0;
+    gap: clamp(24px, 4vw, 48px);
+  }
+  .hero-copy { padding: 0; }
+  .hero h1 { margin-bottom: 16px; font-size: clamp(44px, 4.6vw, 58px); }
+  .hero-kicker { margin-bottom: 16px; }
+  .hero-actions { margin-top: 22px; }
+  .hero-showcase { height: 330px; }
+
+  .library { scroll-margin-top: 84px; }
+  .library-tools { display: grid; gap: 12px; margin-bottom: 24px; }
+  .toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px 28px; margin: 0; padding: 18px; }
+  .section-head { gap: 12px; margin: 0; white-space: nowrap; }
+  .search-box { min-width: 0; }
+  .filter-bar { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 16px; min-width: 0; }
+  .tag-row { flex: 1; min-width: 0; width: auto; flex-wrap: nowrap; overflow-x: auto; padding: 4px 4px 5px; scrollbar-width: none; }
+  .tag-row::-webkit-scrollbar { display: none; }
+  .tag-row .chip { flex: 0 0 auto; min-height: 36px; }
+  .tag-row .chip:focus-visible { outline-offset: 1px; }
+  .tag-row .chip[hidden], .tag-toggle[hidden] { display: none; }
+  .tag-toggle { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 6px; min-height: 38px; padding: 6px 0 6px 4px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+  .tag-toggle:hover { color: var(--accent-text); }
+  .tag-toggle svg { flex-shrink: 0; transition: transform 0.18s; }
+  .tag-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
+  .toolbar[data-tags-expanded='true'] .tag-row { flex-wrap: wrap; overflow: visible; }
+  .library-tools :global(.request-prompt) { margin: 0; padding: 14px 18px; }
+
+  @media (min-width: 721px) and (max-width: 1024px) {
+    .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin: 14px 0 24px; padding: 16px 0; }
+    .hero h1 { font-size: clamp(40px, 5.2vw, 52px); }
+    .hero p { font-size: 14px; }
+    .hero-actions { gap: 10px; margin-top: 18px; }
+    .hero-actions .btn { min-height: 46px; }
+    .hero-stats { gap: 8px 16px; }
+    .hero-showcase { display: block; width: 100%; height: 290px; margin: 0; padding: 0; overflow: visible; }
+    .hero-orbit { display: block; max-width: 100%; max-height: 100%; }
+    .hero-game { position: absolute; flex: initial; aspect-ratio: auto; }
+    .hero-game-1 { inset: 1% auto auto 0; width: 73%; height: 62%; }
+    .hero-game-2 { inset: 18% 0 auto auto; width: 56%; height: 47%; }
+    .hero-game-3 { inset: auto auto 0 13%; width: 59%; height: 44%; }
+    .hero-game-1 .hero-game-info, .hero-game-2 .hero-game-info { bottom: 40px; }
+    .hero-game-name { font-size: 12px; }
+    .hero-game-arrow { width: 25px; height: 25px; right: 10px; bottom: 10px; }
+  }
+
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 0 22px; padding: 24px 0 6px; }
+    .hero-kicker { margin-bottom: 12px; }
+    .hero h1 { max-width: none; margin-bottom: 12px; font-size: clamp(32px, 8.8vw, 46px); letter-spacing: -0.055em; }
+    .hero h1 span, .hero h1 em { display: inline; }
+    .hero h1 em { margin: 0 0 0 0.12em; }
+    .hero p { max-width: 38em; font-size: 14px; line-height: 1.75; }
+    .hero-actions { justify-content: flex-start; gap: 10px 12px; margin-top: 18px; }
+    .hero-actions .btn { min-height: 44px; }
+    .hero-showcase { display: flex; width: calc(100% + 18px); height: auto; margin-right: -18px; padding: 3px 18px 12px 2px; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .hero-showcase::-webkit-scrollbar { display: none; }
+    .hero-orbit { display: none; }
+    .hero-game { position: relative; inset: auto; flex: 0 0 min(64vw, 270px); width: auto; height: auto; aspect-ratio: 16 / 9; border-radius: 15px; scroll-snap-align: start; }
+    .hero-game-info { left: 13px; bottom: 12px; }
+    .hero-game-name { font-size: 13px; }
+    .hero-game-arrow { right: 11px; bottom: 10px; width: 27px; height: 27px; }
+    .toolbar { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; }
+    .section-head { justify-content: space-between; }
+    .section-head h2 { font-size: 20px; }
+    .section-head span { font-size: 12px; }
+    .search-box input { height: 44px; }
+    .filter-bar { gap: 10px; }
+    .tag-toggle { min-height: 40px; }
+    .library-tools { gap: 10px; margin-bottom: 20px; }
+    .library-tools :global(.request-prompt) { padding: 14px; }
   }
 
   @media (max-width: 560px) {
-    #all {
-      scroll-margin-top: 120px;
-    }
+    .library { scroll-margin-top: 120px; }
   }
 </style>
