@@ -123,7 +123,7 @@ export const SITE = {
   /** 顶部导航 */
   nav: [
     { href: '/', label: '首页' },
-    { href: '/#all', label: '全部资源' },
+    { href: '/#all', label: '游戏库' },
     { href: '/request/', label: '求游戏' },
     { href: '/about/', label: '关于' },
   ],
@@ -132,7 +132,7 @@ export const SITE = {
   sections: {
     featured: '精选推荐',
     featuredNote: '编辑挑了这几个',
-    all: '全部资源',
+    all: '游戏库',
   },
 
   /** 页脚 */
