@@ -281,6 +281,11 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-06 — 将详情页返回文案统一为返回游戏库
+
+- `src/config/site.ts`、`src/pages/game/[slug].astro`：按用户截图反馈，将所有游戏详情页的「返回全部资源」改为「返回游戏库」，与求游戏页共用同一配置文案；保留原有胶囊样式和 `/#all` 跳转
+- `AGENTS.md`：记录本次文案统一；验证包含 `npm run build`、全部详情页构建产物及线上页面核对
+
 ### 2026-12-06 — 统一求游戏页返回按钮
 
 - `src/pages/request.astro`：顶部「返回游戏库」复用详情页与关于页的全局 `.back` 胶囊按钮及箭头图标，移除独立纯文本链接样式，并复用窄屏 44px 点击高度

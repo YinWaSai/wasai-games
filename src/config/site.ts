@@ -1,5 +1,7 @@
 import { ANALYTICS } from './analytics.js';
 
+const BACK_TO_LIBRARY = '返回游戏库';
+
 /**
  * 站点全局配置
  * 改这里就能改全站文案、导航、主题，不用动组件代码。
@@ -25,6 +27,9 @@ export const SITE = {
   author: '哇噻',
   /** 联系邮箱，留空则不显示 */
   email: 'yif12138@gmail.com',
+
+  /** 游戏详情与求游戏页面共用的返回入口文案 */
+  backToLibrary: BACK_TO_LIBRARY,
 
   /** 求游戏：入口、表单与回复承诺集中维护 */
   gameRequests: {
@@ -57,7 +62,7 @@ export const SITE = {
     deadlineLabel: '回复截止 · 北京时间',
     receiptLabel: '请求编号',
     another: '再求一款游戏',
-    back: '返回游戏库',
+    back: BACK_TO_LIBRARY,
     noScript: '提交表单需要启用 JavaScript，也可以通过页脚邮箱联系站长。',
     networkError: '暂时无法确认提交结果，请保留当前填写内容，稍后点击重试。',
     unavailable: '暂时无法提交，请稍后重试，或通过页脚邮箱联系站长。',
