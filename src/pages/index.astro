@@ -119,12 +119,14 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
             </button>
           </div>
         </div>
-        <GameRequestPrompt />
       </div>
       <div class="grid" id="grid">
         {all.map((game) => <GameCard game={game} />)}
       </div>
       <div class="empty" id="empty" hidden>没有匹配的结果，换个关键词试试。</div>
+      <div class="library-request">
+        <GameRequestPrompt />
+      </div>
     </section>
   </div>
 
@@ -249,7 +251,8 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
   .tag-toggle svg { flex-shrink: 0; transition: transform 0.18s; }
   .tag-toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
   .toolbar[data-tags-expanded='true'] .tag-row { flex-wrap: wrap; overflow: visible; }
-  .library-tools :global(.request-prompt) { margin: 0; padding: 14px 18px; }
+  .library-request { margin-top: 28px; }
+  .library-request :global(.request-prompt) { margin: 0; padding: 14px 18px; }
 
   @media (min-width: 721px) and (max-width: 1024px) {
     .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin: 14px 0 24px; padding: 16px 0; }
@@ -293,7 +296,8 @@ const tags = [...tagCount.entries()].sort((a, b) => b[1] - a[1]);
     .filter-bar { gap: 10px; }
     .tag-toggle { min-height: 40px; }
     .library-tools { gap: 10px; margin-bottom: 20px; }
-    .library-tools :global(.request-prompt) { padding: 14px; }
+    .library-request { margin-top: 24px; }
+    .library-request :global(.request-prompt) { padding: 14px; }
   }
 
   @media (max-width: 560px) {
