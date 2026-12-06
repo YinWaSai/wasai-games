@@ -282,6 +282,12 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-06 — 禁止所有爬虫抓取全站
+
+- `public/robots.txt`：按用户要求增加根路径爬虫规则，以 `User-agent: *` 和 `Disallow: /` 禁止所有遵守协议的爬虫抓取全站页面与资源；不设置例外放行
+- `AGENTS.md`：记录本次规则与保障边界；robots.txt 是爬虫自律协议，不能强制拦截恶意采集，也不会清除已抓取的数据，实际访问拦截需另行使用 Cloudflare 防护
+- 验证包含 `npm run build`、构建产物原样复制、生产域名与 Pages 域名的规则响应及部署状态核对；页面、下载、统计与后台认证保持现状
+
 ### 2026-12-06 — 返回游戏库时恢复原浏览位置
 
 - `src/config/navigation.js`、`src/scripts/library-navigation.ts`、`src/layouts/Base.astro`：在当前标签页记住离开游戏库时的位置、游戏卡片与搜索/标签 URL；正常返回优先使用浏览器原历史记录，详情刷新保留上下文，相关游戏跳转后也可回原卡片，记录仅临时保存在当前标签页，不记录表单联系方式
