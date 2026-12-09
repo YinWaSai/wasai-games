@@ -22,6 +22,17 @@ export async function onRequest({ request, env }) {
     return jsonResponse({ error: error instanceof RangeError ? 'body-too-large' : 'invalid-event' }, error instanceof RangeError ? 413 : 400);
   }
   if (!event) return jsonResponse({ error: 'invalid-event' }, 400);
+  if (env.ANALYTICS_RATE_LIMITER) {
+    const clientIp = request.headers.get('CF-Connecting-IP');
+    if (clientIp) {
+      try {
+        const { success } = await env.ANALYTICS_RATE_LIMITER.limit({ key: clientIp });
+        if (!success) return jsonResponse({ error: 'rate-limited' }, 429);
+      } catch {
+        return jsonResponse({ error: 'analytics-unavailable' }, 503);
+      }
+    }
+  }
   try {
     await recordEvent(env.ANALYTICS_DB, event, env.MANAGE_PASS);
     return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });

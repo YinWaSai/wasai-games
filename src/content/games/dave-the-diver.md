@@ -62,4 +62,4 @@ downloads:
 
 ![游戏截图：丛林里的车队](/dave-the-diver/06-shot.jpg)
 
-![游戏截图：乌塔拉村庄](/dave-the-diver/07-shot.jpg)
+![游戏截图：乌塔拉村庄](/dave-the-diver/07-shot.webp)

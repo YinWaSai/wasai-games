@@ -68,14 +68,14 @@ downloads:
 
 ## 游戏截图
 
-![游戏截图](/dynasty-warriors-origins/02-shot.jpg)
+![游戏截图](/dynasty-warriors-origins/02-shot.webp)
 
-![游戏截图](/dynasty-warriors-origins/03-shot.jpg)
+![游戏截图](/dynasty-warriors-origins/03-shot.webp)
 
-![游戏截图](/dynasty-warriors-origins/04-shot.jpg)
+![游戏截图](/dynasty-warriors-origins/04-shot.webp)
 
-![游戏截图](/dynasty-warriors-origins/05-shot.jpg)
+![游戏截图](/dynasty-warriors-origins/05-shot.webp)
 
-![游戏截图](/dynasty-warriors-origins/06-shot.jpg)
+![游戏截图](/dynasty-warriors-origins/06-shot.webp)
 
 ![游戏截图](/dynasty-warriors-origins/07-shot.jpg)

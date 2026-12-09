@@ -5,6 +5,7 @@ import GameCard from '../../components/GameCard.astro';
 import Comments from '../../components/Comments.astro';
 import { SITE } from '../../config/site';
 import { resolveDisk } from '../../config/netdisks';
+import { POPULARITY } from '../../config/popularity';
 
 export async function getStaticPaths() {
   const all = await getCollection('games');
@@ -28,8 +29,17 @@ const items = downloads.map((d) => ({
   label: d.label || d.name || resolveDisk(d.disk, d.name).name,
 }));
 
+const popularityRank = new Map(POPULARITY.order.map((slug, index) => [slug, index]));
+const sharedTagCount = (candidate: (typeof games)[number]) =>
+  candidate.data.tags.reduce((count, tag) => count + Number(tags.includes(tag)), 0);
 const related = games
-  .filter((g) => g.id !== game.id && g.data.tags.some((t) => tags.includes(t)))
+  .filter((candidate) => candidate.id !== game.id && sharedTagCount(candidate) > 0)
+  .sort((a, b) =>
+    sharedTagCount(b) - sharedTagCount(a) ||
+    (popularityRank.get(a.id) ?? POPULARITY.order.length) - (popularityRank.get(b.id) ?? POPULARITY.order.length) ||
+    a.data.title.localeCompare(b.data.title, 'zh-CN') ||
+    a.id.localeCompare(b.id, 'en')
+  )
   .slice(0, 3);
 
 const dateLabel = updated
@@ -127,13 +137,13 @@ const dateLabel = updated
       if (!btn) return;
       var text = btn.getAttribute('data-copy') || '';
 
-      function done() {
+      function showStatus(message, copied) {
         if (btn.getAttribute('data-orig') === null) {
           btn.setAttribute('data-orig', btn.innerHTML);
         }
         var original = btn.getAttribute('data-orig');
-        btn.classList.add('copied');
-        btn.textContent = '已复制';
+        btn.classList.toggle('copied', copied);
+        btn.textContent = message;
         clearTimeout(Number(btn.dataset.timer || 0));
         btn.dataset.timer = String(
           setTimeout(function () {
@@ -141,6 +151,14 @@ const dateLabel = updated
             btn.innerHTML = original;
           }, 1400)
         );
+      }
+
+      function done() {
+        showStatus('已复制', true);
+      }
+
+      function failed() {
+        showStatus('复制失败，请手动复制', false);
       }
 
       function fallback() {
@@ -151,9 +169,11 @@ const dateLabel = updated
         document.body.appendChild(ta);
         ta.select();
         try {
-          document.execCommand('copy');
-          done();
-        } catch (err) {}
+          if (document.execCommand('copy')) done();
+          else failed();
+        } catch (err) {
+          failed();
+        }
         document.body.removeChild(ta);
       }
 

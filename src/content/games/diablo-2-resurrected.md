@@ -61,9 +61,9 @@ downloads:
 
 ## 游戏截图
 
-![游戏截图](/diablo-2-resurrected/02-shot.jpg)
+![游戏截图](/diablo-2-resurrected/02-shot.webp)
 
-![游戏截图](/diablo-2-resurrected/03-shot.jpg)
+![游戏截图](/diablo-2-resurrected/03-shot.webp)
 
 ![游戏截图](/diablo-2-resurrected/04-shot.jpg)
 
@@ -71,4 +71,4 @@ downloads:
 
 ![游戏截图](/diablo-2-resurrected/06-shot.jpg)
 
-![游戏截图](/diablo-2-resurrected/07-shot.jpg)
+![游戏截图](/diablo-2-resurrected/07-shot.webp)

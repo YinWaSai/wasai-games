@@ -71,8 +71,8 @@ downloads:
 
 ![游戏截图：角色外观自定义界面](/cyberpunk-2077/04-shot.jpg)
 
-![游戏截图：NCPD 警车追逐](/cyberpunk-2077/05-shot.jpg)
+![游戏截图：NCPD 警车追逐](/cyberpunk-2077/05-shot.webp)
 
-![游戏截图：街头撞车现场](/cyberpunk-2077/06-shot.jpg)
+![游戏截图：街头撞车现场](/cyberpunk-2077/06-shot.webp)
 
 ![游戏截图：夜之城街头霓虹](/cyberpunk-2077/07-shot.jpg)

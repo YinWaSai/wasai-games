@@ -41,7 +41,10 @@
 ```bash
 npm install
 npm run dev       # http://localhost:4321
+npm run audit:content  # 查看超过 90 天未复核的上架条目
 ```
+
+提交改动前可运行 `npm test` 执行回归测试，再运行 `npm run build` 检查生产构建。
 
 生产构建：
 
@@ -85,6 +88,8 @@ public/              favicon、封面与正文图片
 ## 部署
 
 推送到 `main` 后由 Cloudflare Pages 自动构建，构建命令为 `npm run build`，输出目录为 `dist`。
+
+可选地，在 Cloudflare Pages 的 Functions bindings 中为 `/api/events` 添加 Rate Limiting binding，名称设为 `ANALYTICS_RATE_LIMITER`。可从每个 IP 每分钟 120 次开始观察和调整。函数使用 Cloudflare 提供的客户端地址限流，不会把 IP 写入 D1；生产与 Preview 环境都需添加 binding。未添加时，统计仍按现有逻辑运行。
 
 如果你喜欢这个项目，欢迎访问网站、提交条目建议，或者在 GitHub 点一个 ⭐。
 

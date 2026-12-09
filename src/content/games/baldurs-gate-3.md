@@ -54,9 +54,9 @@ downloads:
 
 ## 游戏截图
 
-![游戏截图](/baldurs-gate-3/02-shot.jpg)
+![游戏截图](/baldurs-gate-3/02-shot.webp)
 
-![游戏截图](/baldurs-gate-3/03-shot.jpg)
+![游戏截图](/baldurs-gate-3/03-shot.webp)
 
 ![游戏截图](/baldurs-gate-3/04-shot.jpg)
 
@@ -66,4 +66,4 @@ downloads:
 
 ![游戏截图](/baldurs-gate-3/07-shot.jpg)
 
-![游戏截图](/baldurs-gate-3/08-shot.jpg)
+![游戏截图](/baldurs-gate-3/08-shot.webp)

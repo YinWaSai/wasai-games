@@ -61,7 +61,7 @@ downloads:
 
 ## 游戏截图
 
-![游戏截图](/hogwarts-legacy/02-shot.jpg)
+![游戏截图](/hogwarts-legacy/02-shot.webp)
 
 ![游戏截图](/hogwarts-legacy/03-shot.jpg)
 

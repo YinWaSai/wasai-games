@@ -270,6 +270,7 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 - 生产环境绑定 D1 `ANALYTICS_DB` → `wasai-games-analytics`，初始表结构见 `migrations/0001_analytics.sql`；不把凭据写入仓库
 - 页面访问与下载按钮点击从接入后累计；UV 按匿名浏览器标识去重，下载点击不等于网盘下载完成。报表支持今日、7/30/90 天，统一北京时间，原始明细自动保留 120 天
 - 匿名浏览器标识经服务端 HMAC 后保存；不保存 IP、完整 User-Agent 或 URL 查询参数；仅正式域名采集，后台、404、本地和预览页不采集，遵从浏览器 DNT/GPC
+- `/api/events` 可绑定 Cloudflare Rate Limiting binding `ANALYTICS_RATE_LIMITER`，使用 `CF-Connecting-IP` 做边缘限流，不把 IP 写入 D1。生产与 Preview 都需配置 binding，并在 Cloudflare 为该 binding 设定限额；未绑定时维持当前统计行为
 - 评论经 GitHub 公开只读 REST 接口读取，包含回复，缓存 5 分钟，无需额外令牌；上游不可用时显示不可用，不能假装是 0
 - Cloudflare Pages「出故障时自动打开/关闭」必须设为 **Fail closed**，防止函数免费额度耗尽时将后台静态文件公开
 - `npm run build` 会把生成的后台 HTML 从 `dist/manage` 移入忽略的 `functions/_generated/admin-html.js`，由已认证的 `functions/manage/index.js` 返回；不得将后台 HTML 重新作为公开静态资产发布（编码路径可能绕过资产路由）
@@ -281,6 +282,17 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 ## 11. 变更记录
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
+
+### 2026-12-09 — 增加内容复核、图片优化与回归检查
+
+- `scripts/audit-content.mjs`、`scripts/lib/content-audit.mjs`、`scripts/content-audit.test.mjs`、`package.json`、`README.md`：新增 90 天内容时效巡检和 `npm test` 汇总命令；巡检只报告上架条目，不自动改内容或下架。按 2026-12-09 检查时，103 个上架条目中 54 个待人工复核；文档说明可选的 Cloudflare Pages Rate Limiting binding 配置
+- `.github/workflows/ci.yml`：在 Pull Request 和推送 `main` 时使用 `.nvmrc` 的 Node 版本运行全部测试与生产构建
+- `src/pages/game/[slug].astro`、`functions/api/events.js`：相关游戏按共享标签数、首页推荐顺序及标题稳定排序；旧剪贴板接口返回失败时明确提示手动复制；统计接口支持可选的 Cloudflare Rate Limiting binding，按客户端地址限流且不写入 D1。实际启用还需在 Cloudflare Pages 配置 binding
+- `scripts/analytics/analytics.test.mjs`：验证绑定限流触发时返回 429，并在 D1 写入前阻断事件
+- `public/{baldurs-gate-3,cyberpunk-2077,dave-the-diver,diablo-2-resurrected,dynasty-warriors-origins,forza-horizon-5,hogwarts-legacy,mount-and-blade-2,rdr2,resident-evil-requiem}/`：将 22 张正文 JPG 转为 1440px WebP，沿用导入工具的质量参数并同步更新 10 个游戏条目；图片总量从约 14.08 MB 降至 4.24 MB，交流群二维码保留原图
+- 原因：让站长更容易发现需要复核的旧条目，减少详情页图片传输量，避免回归测试漏跑，并改善复制失败提示与相关推荐
+- 验证：最终 `npm test` 的 49 项测试全部通过；`npm run build` 成功生成 108 页；检查 24 处 WebP 内容引用及其源文件和构建产物路径均存在，首页生成 103 张游戏卡片。巡检在 2026-12-09 报告 54 个待复核条目
+
 
 ### 2026-12-06 — 完善游戏库性能、数据保留与维护工具
 

@@ -70,7 +70,7 @@ downloads:
 
 ![游戏截图](/resident-evil-requiem/04-shot.jpg)
 
-![游戏截图](/resident-evil-requiem/05-shot.jpg)
+![游戏截图](/resident-evil-requiem/05-shot.webp)
 
 ![游戏截图](/resident-evil-requiem/06-shot.jpg)
 

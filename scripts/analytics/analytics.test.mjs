@@ -77,6 +77,24 @@ test('bots are ignored and missing configuration never fabricates success', asyn
   assert.equal((await collect({ request: request(), env: {} })).status, 503);
 });
 
+test('configured edge rate limiter blocks valid event writes by Cloudflare client address', async () => {
+  let writes = 0;
+  let key;
+  const env = {
+    MANAGE_PASS: 'test-secret',
+    ANALYTICS_DB: { prepare() { return { bind() { return this; }, async run() { writes += 1; return { success: true }; } }; } },
+    ANALYTICS_RATE_LIMITER: { async limit(input) { key = input.key; return { success: false }; } },
+  };
+  const response = await collect({
+    request: request(validEvent(), { headers: { 'CF-Connecting-IP': '203.0.113.8' } }),
+    env,
+  });
+
+  assert.equal(response.status, 429);
+  assert.equal(key, '203.0.113.8');
+  assert.equal(writes, 0);
+});
+
 test('event IDs are idempotent; period UV deduplicates browsers across days', async (t) => {
   const { db, sqlite } = database();
   t.after(() => sqlite.close());

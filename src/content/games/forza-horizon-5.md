@@ -9,7 +9,7 @@ version: 'V1.688.109'
 updated: 2026-12-04
 featured: false
 badge: '全 DLC'
-cover: '/forza-horizon-5/00-cover.jpg'
+cover: '/forza-horizon-5/00-cover.webp'
 unzipPassword: 'laoquzhang.com'
 downloads:
   - disk: quark
@@ -25,7 +25,7 @@ downloads:
 
 《极限竞速：地平线5》把地平线嘉年华搬到了墨西哥。这是系列历史上最大、地貌也最杂的一张地图——沙漠、丛林、老城、废墟、海滩、峡谷，还有一座终年积雪的火山。
 
-![极限竞速 地平线5](/forza-horizon-5/00-cover.jpg)
+![极限竞速 地平线5](/forza-horizon-5/00-cover.webp)
 
 ## 这一版有什么
 
@@ -55,10 +55,10 @@ downloads:
 
 ![游戏截图](/forza-horizon-5/02-shot.jpg)
 
-![游戏截图](/forza-horizon-5/03-shot.jpg)
+![游戏截图](/forza-horizon-5/03-shot.webp)
 
-![游戏截图](/forza-horizon-5/04-shot.jpg)
+![游戏截图](/forza-horizon-5/04-shot.webp)
 
-![游戏截图](/forza-horizon-5/05-shot.jpg)
+![游戏截图](/forza-horizon-5/05-shot.webp)
 
 ![游戏截图](/forza-horizon-5/06-shot.jpg)

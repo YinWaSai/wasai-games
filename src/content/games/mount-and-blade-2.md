@@ -9,7 +9,7 @@ version: 'Build.26566465'
 updated: 2026-12-04
 featured: false
 badge: '全 DLC'
-cover: '/mount-and-blade-2/00-cover.jpg'
+cover: '/mount-and-blade-2/00-cover.webp'
 unzipPassword: 'laoquzhang.com'
 downloads:
   - disk: quark
@@ -27,7 +27,7 @@ downloads:
 
 《骑马与砍杀2：霸主》是中世纪战斗模拟游戏，也是《战团》的续作。故事发生在前作 200 年前，战斗系统和卡拉迪亚世界都做了扩展。
 
-![骑马与砍杀2 霸主](/mount-and-blade-2/00-cover.jpg)
+![骑马与砍杀2 霸主](/mount-and-blade-2/00-cover.webp)
 
 ## 这一版有什么
 
