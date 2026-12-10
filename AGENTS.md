@@ -283,6 +283,13 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-10 — GTA6 改用本站夸克分享并移除来源分享
+
+- `src/content/games/gta6.md`：将 v0.2.8 下载入口替换为本站账号转存后新建的永久夸克分享，移除未转存的百度和迅雷来源链接
+- `docs/baidu-downloads.md`：更正 GTA6 分享记录，注明百度新版目录已转存但新分享接口返回 `errno=20013`，以及夸克已生成本站自有分享；旧夸克启动器版本仍留在账号目录，等待登录网盘网页后清理
+- 原因：遵循用户要求先转存到自有网盘再重新分享，避免网站继续指向来源分享
+- 验证：`npm run build` 成功生成 108 页；检查 GTA6 构建页含新夸克分享和 v0.2.8，旧夸克、百度、迅雷来源链接均已移除。构建仍输出既有 `Duplicate id "gta6"` 警告
+
 ### 2026-12-10 — 更新 GTA6 v0.2.8 内容与网盘
 
 - `src/content/games/gta6.md`：按当前更新补入游戏文件 V1.0.2.1、启动器整合版 v0.2.8、LarpCity v1.3.0、ReVIctory v0.10.0 及 Foxhound 移除信息；将旧百度、夸克链接换成最新百度、夸克、迅雷分享，补充尝鲜版限制并移除 v0.2.3 启动器截图引用

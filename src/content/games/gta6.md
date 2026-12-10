@@ -13,15 +13,7 @@ cover: '/gta6/00-cover.jpg'
 unzipPassword: 'laoquzhang.com'
 downloads:
   - disk: quark
-    url: 'https://pan.quark.cn/s/0b583b133777'
-    label: '尝鲜整合包（启动器 v0.2.8）'
-  - disk: baidu
-    url: 'https://pan.baidu.com/s/1A65iVuVR4tzHRTJD00ka5w?pwd=kfd5'
-    code: 'kfd5'
-    label: '尝鲜整合包（启动器 v0.2.8）'
-  - disk: xunlei
-    url: 'https://pan.xunlei.com/s/VP7HuVj7Rkr-8jkZmAK_KtSCA1?pwd=dgkb'
-    code: 'dgkb'
+    url: 'https://pan.quark.cn/s/de7267d83aee'
     label: '尝鲜整合包（启动器 v0.2.8）'
 ---
 
