@@ -1,66 +1,57 @@
 ---
 title: '侠盗猎车手6 完整版'
-summary: 'Windows 移植尝鲜包，含游戏本体与四款启动器，更新至 v0.2.3。'
+summary: 'Windows 移植尝鲜包，含 Xbox 游戏文件与启动器，整合版更新至 v0.2.8。'
 tags: ['开放世界', '动作', 'PC 移植']
 platforms: ['Windows']
 license: '社区移植（非官方）'
 size: ''
-version: '启动器 v0.2.3'
-updated: 2026-12-06
+version: '游戏文件 V1.0.2.1 / 启动器 v0.2.8'
+updated: 2026-12-10
 featured: false
 badge: 'PC 移植'
 cover: '/gta6/00-cover.jpg'
 unzipPassword: 'laoquzhang.com'
 downloads:
   - disk: quark
-    url: 'https://pan.quark.cn/s/7486f7780a98'
-    label: '游戏本体 + 启动器 v0.2.3'
-    size: '约 209.26 GB'
+    url: 'https://pan.quark.cn/s/0b583b133777'
+    label: '尝鲜整合包（启动器 v0.2.8）'
   - disk: baidu
-    url: 'https://pan.baidu.com/s/1e2MgEI7L4R1V2AIJhG6nSA?pwd=d9fm'
-    code: 'd9fm'
-    label: '游戏本体 + 启动器 v0.2.3'
-    size: '约 207.82 GB'
+    url: 'https://pan.baidu.com/s/1A65iVuVR4tzHRTJD00ka5w?pwd=kfd5'
+    code: 'kfd5'
+    label: '尝鲜整合包（启动器 v0.2.8）'
+  - disk: xunlei
+    url: 'https://pan.xunlei.com/s/VP7HuVj7Rkr-8jkZmAK_KtSCA1?pwd=dgkb'
+    code: 'dgkb'
+    label: '尝鲜整合包（启动器 v0.2.8）'
 ---
 
-这份《侠盗猎车手6》（Grand Theft Auto VI）资源包含游戏本体和 Windows 移植启动器，适合了解社区移植进展、尝试不同运行方案。
+这份《侠盗猎车手6》（Grand Theft Auto VI）资源包含 Xbox 游戏文件和 Windows 移植启动器。游戏文件版本为 V1.0.2.1，启动器整合版更新至 v0.2.8。
 
-**移植仍处于早期实验阶段**，可能出现低帧率、画面异常或程序退出。本站没有运行游戏验证性能，实际体验取决于硬件、驱动与启动器版本。
+**移植仍处于早期尝试阶段**，可能出现低帧率、画面异常、卡顿、黑屏或程序退出。本站没有运行游戏验证性能，实际体验取决于硬件、驱动与启动器版本。
 
 ![《侠盗猎车手6》封面海报](/gta6/00-cover.jpg)
 
-## 12 月 6 日更新
+## 12 月 10 日更新
 
-启动器整合版更新至 **v0.2.3**，新增 **CNF-Larp**，可在同一界面选择四款移植项目。这里的版本号指启动器整合包，不代表游戏本体版本。
+启动器整合版更新至 **v0.2.8**。本次更新包括 **LarpCity v1.3.0**，加入分段着色器缓存、修复约 30 分钟后崩溃和车身闪烁问题，更新说明称加载速度约提升至 4 倍；新增 **ReVIctory v0.10.0**，带独立界面，整合启动器会自动将程序放入游戏目录；**Foxhound** 已从整合包移除。
 
-![v0.2.3 启动器界面与 CNF-Larp 选项](/gta6/01-launcher-v023.webp)
+下载页标注为尝鲜版，主要用于体验启动、菜单和序章，游戏过程中可能卡顿或黑屏。启动器版本与游戏文件版本分别维护。
 
-## 包里都有什么
+## 网盘目录说明
 
 ### GAME —— 游戏本体
 
 存放游戏本体，建议先下载并解压，保留生成的「Grand Theft Auto VI」目录。
 
-### 启动器目录 —— Windows 移植启动器
+### PLAY —— Windows 移植启动器
 
-存放移植启动器，网盘中可能标为 PLAY 或 PAL。选择 v0.2.3 解压后，指定 GAME 中的本体目录。后续只更新启动器时，可继续使用已解压的本体。
-
-## 四款移植项目
-
-| 项目 | 选择说明 |
-|---|---|
-| **CNF-Larp** | 本次新增，提供 Series X / Series S 运行选项，以及 DLSS、FSR 等图形设置。 |
-| **Darner** | 原名 VIctory-NVIDIA；进入游戏后可用 F1 打开中文设置，F2 查看性能提示，F3 查看详细帧率。 |
-| **Foxhound** | 面向 NVIDIA 显卡的图形优化方案，包含 DLSS、帧生成相关尝试。 |
-| **Mandy** | Leonida 的社区延续项目，采用静态重编译与 Vulkan 渲染方案。 |
-
-不同方案的兼容情况可能不同，可结合显卡与运行结果选择；表中的功能介绍不代表本机性能保证。
+存放 Windows 移植启动器。解压后，选择 GAME 中的游戏本体目录即可尝试启动。后续只更新启动器时，可继续使用已解压的本体。
 
 ## 怎么跑起来
 
 ### 第一步：解压本体和启动器
 
-分别解压 GAME 中的游戏本体和启动器目录中的 v0.2.3，再运行对应的「移植启动器.exe」。
+分别解压 GAME 中的游戏本体和 PLAY 中选择的移植启动器，再运行对应的「移植启动器.exe」。
 
 ### 第二步：指定游戏目录
 

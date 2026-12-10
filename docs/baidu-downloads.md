@@ -1,6 +1,8 @@
 # 百度网盘下载渠道 — 2026-12-05
 
-当前 103 款上架游戏中，69 款已提供本站账号的百度网盘永久分享。本次在原有 40 款基础上，按网站热门顺序新增 29 款，保留全部夸克渠道、正文和原版本字段。
+截至 2026-12-05，103 款上架游戏中有 69 款提供本站账号的百度网盘永久分享。本次在原有 40 款基础上，按网站热门顺序新增 29 款，保留全部夸克渠道、正文和原版本字段。
+
+2026-12-10 更新：GTA6 的旧账号分享已删除，游戏条目已改用当前公开分享页提供的百度、夸克和迅雷链接。新链接不属于本站账号转存清单，因此从下方当前账号分享表移除 GTA6；历史 69 条报备 Excel 未修改。
 
 按用户本轮要求，沿 src/config/popularity.ts 的现有顺序依次转存，首次容量不足即停止，不跳过大游戏去处理后面的小游戏。下一款「蝙蝠侠：阿卡姆骑士」的文件约 53.72 GB，含转存预留需 53.86 GB；检查时剩余 23.20 GB，差额约 30.66 GB，因此该款及其后共 34 款不再转存或生成分享。
 
@@ -27,7 +29,6 @@ GTA6 更新至启动器 v0.2.3。核对来源后复用完全相同的本体分�
 
 | 游戏 | 百度渠道版本或标签 | 本站账号永久分享 | 提取码 | 文件数 | 容量 GB | 批次 |
 |---|---|---|---|---:|---:|---|
-| [侠盗猎车手6 完整版](https://wasai.dpdns.org/game/gta6/) | PC移植尝鲜包 · 启动器 v0.2.3 | [打开](https://pan.baidu.com/s/1e2MgEI7L4R1V2AIJhG6nSA?pwd=d9fm) | d9fm | 51 | 207.82 | 2026-12-06 更新 |
 | [艾尔登法环 黄金树幽影](https://wasai.dpdns.org/game/elden-ring/) | V1.17.2 | [打开](https://pan.baidu.com/s/13ABffVAmaDcthVHWeCSipA?pwd=lndf) | lndf | 18 | 72.76 | 原有 |
 | [博德之门3 豪华版](https://wasai.dpdns.org/game/baldurs-gate-3/) | V4.1.1.7631656 | [打开](https://pan.baidu.com/s/10Avh9JAraCqtOd0ndihjEw?pwd=oq0w) | oq0w | 33 | 134.54 | 原有 |
 | [赛博朋克2077 终极典藏版](https://wasai.dpdns.org/game/cyberpunk-2077/) | V2.5Hix | [打开](https://pan.baidu.com/s/1YWsm1xDmZBKOUpqmSVrULA?pwd=fkqv) | fkqv | 21 | 84.35 | 原有 |

@@ -283,6 +283,14 @@ gh api graphql -f query='query{repository(owner:"OWNER",name:"REPO"){discussionC
 
 > 新记录加在最上面。格式：`### YYYY-MM-DD — 一句话标题`，下面列改动与原因。
 
+### 2026-12-10 — 更新 GTA6 v0.2.8 内容与网盘
+
+- `src/content/games/gta6.md`：按当前更新补入游戏文件 V1.0.2.1、启动器整合版 v0.2.8、LarpCity v1.3.0、ReVIctory v0.10.0 及 Foxhound 移除信息；将旧百度、夸克链接换成最新百度、夸克、迅雷分享，补充尝鲜版限制并移除 v0.2.3 启动器截图引用
+- `public/gta6/01-launcher-v023.webp`：删除过期启动器截图
+- `docs/baidu-downloads.md`：从本站账号现行分享清单移除已删除的 GTA6 旧分享，说明网站已改用外部当前分享并保留历史报备表
+- 原因：让游戏条目与最新可用版本、分享入口和尝鲜版实际说明一致，避免继续展示已替换的分享
+- 验证：`npm run build` 成功生成 108 页；检查 GTA6 构建页确认三条新网盘入口与提取码、v0.2.8 更新说明和尝鲜版提示均已输出，旧分享地址与过期截图引用已移除。构建仍显示既有 `Duplicate id "gta6"` 警告，页面正常生成
+
 ### 2026-12-09 — 增加内容复核、图片优化与回归检查
 
 - `scripts/audit-content.mjs`、`scripts/lib/content-audit.mjs`、`scripts/content-audit.test.mjs`、`package.json`、`README.md`：新增 90 天内容时效巡检和 `npm test` 汇总命令；巡检只报告上架条目，不自动改内容或下架。按 2026-12-09 检查时，103 个上架条目中 54 个待人工复核；文档说明可选的 Cloudflare Pages Rate Limiting binding 配置
